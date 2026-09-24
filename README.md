@@ -1,6 +1,8 @@
 # iw-skills
 
-Authoritative source for InfoWest's custom Claude Code skills, distributed as a private plugin marketplace. Edit skills here, commit, and everyone who has the packs installed picks up the update.
+Skills for organizations that need the work to stay specific, checked, and fit to publish. These skills were made to make sure that no AI slop gets out: each one carries the real procedure, the names, and the check, so a document, a change, or an API call does not ship as generic filler.
+
+The same layout fits other skills an organization adds later. Put the skill in the pack it belongs to, add a row to that pack's table, and everyone who has the pack installed picks up the update.
 
 ![A stern network engineer on the phone in a NOC: "I have a very particular set of skills. I will find your ONT. I will check its light levels. And I will ack your alert."](assets/particular-set-of-skills.jpg)
 
@@ -44,11 +46,11 @@ The tables below list every skill in each pack.
 
 | Skill | Use it for |
 |---|---|
-| iw-brand-guidelines | InfoWest and Fiber Fast Homes colors, fonts and logo rules for any document, deck or email |
+| iw-brand-guidelines | Organization colors, fonts and logo rules for any document, deck or email |
 | iw-docx | Branded Word documents: create, edit, review |
 | iw-pptx | Branded PowerPoint decks: create, edit, review |
 | iw-internal-comms | SOPs, NOC incident reports, maintenance notices, post-mortems, change requests |
-| iw-clickup | InfoWest's ClickUp workspace: IDs, custom fields, task types and team workflows |
+| iw-clickup | The organization's ClickUp workspace: IDs, custom fields, task types and team workflows |
 | nexonia-expense-report | Monthly Nexonia card report: code lines from prior months, find receipts in email, attach them, submit |
 | nexonia-approvals | Pre-screen Nexonia expense reports waiting on you, flag what to question, approve or return on your word |
 | iw-skill-improve | Turn a session's lessons into an MR that fixes or adds a skill (contributors) |
@@ -57,16 +59,16 @@ The tables below list every skill in each pack.
 
 | Skill | Use it for |
 |---|---|
-| calix-smx-api | Calix SMx: OLTs, ONTs, PON provisioning (InfoWest and FFH) |
-| calix-cloud-api | Calix Cloud: subscriber routers, Wi-Fi clients, QoE (InfoWest and FFH) |
+| calix-smx-api | Calix SMx: OLTs, ONTs, PON provisioning for each organization |
+| calix-cloud-api | Calix Cloud: subscriber routers, Wi-Fi clients, QoE for each organization |
 | calix-axos-olt | Working directly on AXOS E7 OLTs over CLI, NETCONF or SNMP |
-| plume-api | FFH's Plume Wi-Fi: pods, gateways, customer locations |
+| plume-api | Plume Wi-Fi for the organization: pods, gateways, customer locations |
 | cnmaestro-api | Cambium cnMaestro: live PMP 450, ePMP and cnWave fleet |
 | cnheat-api | cnHeat coverage predictions and "can we serve this address?" |
 | tarana | Tarana BN/RN status and link health from telemetry |
 | tarana-deploy | Planning, installing and bringing up Tarana sites |
-| uisp-api | Ubiquiti UISP: InfoWest wireless servers and FFH's UBNT OLTs/ONUs |
-| librenms-api | LibreNMS SNMP data: device status, ports, RF levels, PON light (InfoWest, AireBeam, FFH) |
+| uisp-api | Ubiquiti UISP for the organization: wireless servers and UBNT OLTs/ONUs |
+| librenms-api | LibreNMS SNMP data: device status, ports, RF levels, PON light across the organization's instances |
 | icinga-api | What's down right now, ack alerts, schedule downtime |
 | iw-ap-outage-triage | Runbook for one AP or tower radio that dropped: scope, timeline, power vs hang vs fiber, recovery |
 | pagerduty-api | Incidents, on-call, ack/resolve, PagerDuty config |
@@ -75,7 +77,7 @@ The tables below list every skill in each pack.
 | kentik-api | Flow data: top talkers, transit vs peering, traffic alerts |
 | netbox-api | NetBox IPAM: prefixes, sites, circuits, IP allocation |
 | lumen-api | Lumen DevCenter APIs: circuit inventory vs bills (Intacct, NetBox), order tracking, traffic (Kentik) vs cost, router-config circuit audit and weekly drift, invoice PDFs, trouble tickets (drafted from our own down alerts), Icinga downtime for Lumen maintenance, ticket, maintenance and inventory webhooks |
-| iw-cisco-routers | InfoWest's Cisco ASR/NCS routers: bench, ZTP, XR, routing conventions |
+| iw-cisco-routers | The organization's Cisco ASR/NCS routers: bench, ZTP, XR, routing conventions |
 | iw-network-logs | SNMP traps and router, switch, firewall and radio syslog in Elasticsearch |
 | netsapiens-api | VoIP: CDRs, queues, DIDs, phone registrations, voicemail |
 
@@ -84,7 +86,7 @@ The tables below list every skill in each pack.
 | Skill | Use it for |
 |---|---|
 | vetro-api | Vetro FiberMap: features, plans, exports, imports, naming, footage reports |
-| iw-conduit-map | Turn an RMP design or civil plan PDF into an InfoWest 11x17 conduit map |
+| iw-conduit-map | Turn an RMP design or civil plan PDF into the organization's 11x17 conduit map |
 | iw-conduit-records | Confirm conduit is in the ground and who placed it; rank conduit build targets |
 | iw-pet-qa | Manager verification of a PET against the Vetro plan and ClickUp task |
 | iw-pet-finalize | Get a Vetro Plan Estimate export ready to post as a PET |
@@ -94,16 +96,16 @@ The tables below list every skill in each pack.
 
 | Skill | Use it for |
 |---|---|
-| sonar-api | Sonar billing and CRM: accounts, services, payments, tickets (InfoWest and FFH) |
+| sonar-api | Sonar billing and CRM: accounts, services, payments, tickets for each organization |
 | ams-db | The legacy AMS MySQL database |
-| iw-postgres | InfoWest's Postgres: queries, schema, RLS, PostGIS |
+| iw-postgres | The organization's Postgres: queries, schema, RLS, PostGIS |
 | n8n-api | n8n workflows: inspect, deploy, publish, debug executions |
 | pipedrive-api | Pipedrive sales CRM: deals, leads, pipelines |
 | bamboohr-api | BambooHR: directory, time off, timesheets |
 | busybusy-api | busybusy crew hours, time entries, clock-in locations |
-| linxup-api | FFH's Linxup fleet GPS: truck locations, trips, mileage |
-| samsara-api | InfoWest's Samsara fleet telematics: vehicle locations, trips, idling, safety |
-| sage-intacct-api | Sage Intacct: InfoWest's books, inventory, stock on hand |
+| linxup-api | The organization's Linxup fleet GPS: truck locations, trips, mileage |
+| samsara-api | The organization's Samsara fleet telematics: vehicle locations, trips, idling, safety |
+| sage-intacct-api | Sage Intacct: the organization's books, inventory, stock on hand |
 | iw-google-users | Google Workspace bulk-user CSVs from BambooHR |
 | iw-browser-handoff | Testing web UIs in a browser someone is watching |
 | iw-research | Private research repos: vendor specs, legacy schemas, discovery notes |
@@ -201,7 +203,7 @@ Everyone needs git access to `git.infowest.dev` before the install step. Use an 
 SSH works for the initial install, Claude Code's background marketplace refresh, and pushing contributions. The commands are identical on macOS, Linux, Windows Git Bash, and Windows PowerShell:
 
 ```bash
-ssh-keygen -t ed25519 -C "you@infowest.com"     # accept the default path; a passphrase is optional
+ssh-keygen -t ed25519 -C "you@example.com"     # accept the default path; a passphrase is optional
 cat ~/.ssh/id_ed25519.pub                        # PowerShell: Get-Content ~\.ssh\id_ed25519.pub
 ```
 
@@ -302,7 +304,7 @@ Restart Claude Code (or run `/reload-plugins`) after installing. Run `/plugin` t
 
 ## Update
 
-If you're signed in to Claude Code with the InfoWest org account, org policy registers this marketplace with auto-update: new commits download in the background and apply on your next launch (or `/reload-plugins`). It registers the marketplace only; no packs are installed for you, so still install the packs for your role. Otherwise, or to pull a change right away:
+If you're signed in to Claude Code with the organization account, org policy registers this marketplace with auto-update: new commits download in the background and apply on your next launch (or `/reload-plugins`). It registers the marketplace only; no packs are installed for you, so still install the packs for your role. Otherwise, or to pull a change right away:
 
 ```bash
 claude plugin marketplace update infowest
@@ -349,9 +351,9 @@ Running Claude Code inside **WSL**? `~/.claude` may not exist there — see the 
 
 Precedence: exported environment variables always win over the file (override path with `INFOWEST_ENV`). Also supported: a `./.env` in the working directory for preseem, which supplies `PRESEEM_API_KEY` only (other names there, including `PRESEEM_BASE_URL`, are ignored).
 
-`calix-smx-api`, `calix-cloud-api`, `plume-api`, `cnmaestro-api` and `netbox-api` have their instances built in, so the env file only needs credentials for them. Set `SMX_<SLUG>_URL`, `CNMAESTRO_<SLUG>_URL`, `PLUME_<SLUG>_API_HOST` or `NETBOX_<SLUG>_URL` (InfoWest's own NetBox keeps `NETBOX_URL`) only to override a URL or add an instance; there is no separate instances file.
+`calix-smx-api`, `calix-cloud-api`, `plume-api`, `cnmaestro-api` and `netbox-api` have their instances built in, so the env file only needs credentials for them. Set `SMX_<SLUG>_URL`, `CNMAESTRO_<SLUG>_URL`, `PLUME_<SLUG>_API_HOST` or `NETBOX_<SLUG>_URL` (the organization's own NetBox keeps `NETBOX_URL`) only to override a URL or add an instance; there is no separate instances file.
 
-`bequant-api` has InfoWest's BQN built in and needs only `BQN_USER`/`BQN_PASSWORD`. `BQN_URL` overrides its address, and `BQN_<SLUG>_URL`/`_USER`/`_PASSWORD` add another, chosen with `--instance <slug>`.
+`bequant-api` has the organization's BQN built in and needs only `BQN_USER`/`BQN_PASSWORD`. `BQN_URL` overrides its address, and `BQN_<SLUG>_URL`/`_USER`/`_PASSWORD` add another, chosen with `--instance <slug>`.
 
 **Desktop app users:** the app doesn't read PowerShell profiles on Windows, and on macOS it reads your shell profile only for `PATH`. If you need an override such as `INFOWEST_ENV`, put it under `"env"` in `~/.claude/settings.json` (or set it as a Windows user environment variable) rather than in `.bashrc`, `.zshrc`, or `$PROFILE`.
 
@@ -371,12 +373,12 @@ Ask NetOps for read-only credentials per system; `env.example` and each skill's 
   chmod 600 ~/.config/infowest/.env
   ```
 
-  The CLIs still auto-load `~/.config/infowest/.env` from the **WSL** home (e.g. `/root/.config/infowest/.env`), not the Windows one — keep the file on the Linux side. `ls -la ~/.config/infowest/.env` confirms it. Alternatively `export CLAUDE_CONFIG_DIR=/mnt/c/Users/<you>/.claude` in your WSL shell profile so `~/.claude`-style paths in IW docs work as written.
+  The CLIs still auto-load `~/.config/infowest/.env` from the **WSL** home (e.g. `/root/.config/infowest/.env`), not the Windows one — keep the file on the Linux side. `ls -la ~/.config/infowest/.env` confirms it. Alternatively `export CLAUDE_CONFIG_DIR=/mnt/c/Users/<you>/.claude` in your WSL shell profile so `~/.claude`-style paths in these docs work as written.
 - Per-skill tool needs beyond Python are listed under [Extra tools for specific skills](#extra-tools-for-specific-skills).
 
 ## Skills show up by name only
 
-Claude Code reserves about 1% of the context window for the list of installed skills. When that list overflows, it drops the descriptions of your least-used skills first. Claude still sees the name, but without a description it picks the skill only when you name the system ("check Sonar for…"). Install many plugins and most InfoWest skills hit this until you've used them.
+Claude Code reserves about 1% of the context window for the list of installed skills. When that list overflows, it drops the descriptions of your least-used skills first. Claude still sees the name, but without a description it picks the skill only when you name the system ("check Sonar for…"). Install many plugins and most of these skills hit this until you've used them.
 
 To fix it, give the listing more room in `~/.claude/settings.json`:
 
