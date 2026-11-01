@@ -1,0 +1,25 @@
+definitions:
+  user_groups:
+    type: array
+    default: []
+    maxItems: 64
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          maxLength: 64
+          pattern: ^[\w\-]{1,64}$
+        desc:
+          type: string
+        source_subnets:
+          type: array
+          items:
+            type: string
+            description: >-
+              single item as all or list of subnet/IP - 192.168.1.0/24 or
+              192.168.1.1
+          maxItems: 100

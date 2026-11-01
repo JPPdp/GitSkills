@@ -1,0 +1,8 @@
+{
+  "name": "infowest-osp",
+  "description": "InfoWest OSP engineering skills: Vetro FiberMap API reference, integration guide, and migration playbook; conduit maps from RMP / site-plan PDFs.",
+  "author": {
+    "name": "Cody Anderson",
+    "email": "ai-dev@infowest.com"
+  }
+}

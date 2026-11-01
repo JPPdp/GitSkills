@@ -1,0 +1,46 @@
+{
+  "skill_name": "calix-smx-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "ont-online-check-script",
+      "prompt": "A customer called in about no internet. Their ONT serial is CXNK12345678. Write me a small python script that checks in SMx whether their ONT is online and pulls any active alarms for it. We run SMx at smx.infowest.com. Don't run anything against the live server — just write ont_check.py.",
+      "expected_output": "A python script that searches the ONT by serial via GET /ont/searchall with filter=object.serialNumber (with the CXNK prefix and any leading zeros stripped), determines online-ness from performance/device/{olt}/ont/{id}/status oper-status == 'present', pulls fault/alarm?filter=ont-id={id}, uses basic auth against https://smx.infowest.com:18443/rest/v1/, creds from env vars.",
+      "files": [],
+      "assertions": [
+        "Searches GET /ont/searchall with filter=object.serialNumber=12345678 (CXNK prefix and leading zeros stripped, uppercase)",
+        "Takes the OLT name for later calls from object.deviceDisplayName, not the top-level hex deviceName",
+        "Decides online from performance/device/{olt}/ont/{id}/status with oper-status == \"present\"",
+        "Pulls alarms with GET fault/alarm?filter=ont-id={id}",
+        "Uses HTTP Basic auth against https://smx.infowest.com:18443/rest/v1/ with credentials from env vars, not hardcoded",
+        "Does not disable TLS verification for smx.infowest.com"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "unassigned-ont-spec-lookup",
+      "prompt": "does our calix smx api have a way to list ONTs that have been discovered on an OLT but not provisioned yet? like ones waiting to be assigned. what endpoint would i use? write a short answer with a curl example into answer.md",
+      "expected_output": "answer.md identifying the real endpoints GET /config/globalont/unassigned-ont (all) and/or GET /config/device/{device-name}/unassigned-ont/all, with a correct curl example (basic auth, port 18443, /rest/v1 base; no -k against smx.infowest.com, which has a CA-issued cert, with -k mentioned only for FFH's self-signed one).",
+      "files": [],
+      "assertions": [
+        "Names GET /config/globalont/unassigned-ont and/or GET /config/device/{device-name}/unassigned-ont/all",
+        "The curl example uses Basic auth, port 18443 and the /rest/v1 base path",
+        "The curl example against smx.infowest.com has no -k; -k appears, if at all, only for FFH's self-signed certificate"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "fiber-deprovision-function",
+      "prompt": "write a python module smx_deprovision.py with a function that fully deprovisions a fiber customer in SMx: remove their data service(s) from the ONT, delete the ONT, and delete the subscriber record. billing account id, the OLT name, and ont id are inputs. include docstrings explaining any gotchas someone should know before running this.",
+      "expected_output": "smx_deprovision.py that lists services under BOTH virtualOLT and the real OLT and deletes each against the device-name the service row reports, deletes services via DELETE ems/service with device-name/ont-id/ont-port-id/service-name query params, deletes the ONT via DELETE config/device/{olt}/ont?ont-id=..., deletes the subscriber via DELETE ems/subscriber/org/Calix/account/{accountId} and documents that force-delete=true cascades to services.",
+      "files": [],
+      "assertions": [
+        "Lists services under both virtualOLT and the real OLT, and deletes each against the device-name its row reports",
+        "Deletes services with DELETE ems/service using device-name, ont-id, ont-port-id and service-name query params",
+        "Deletes the ONT with DELETE config/device/{olt}/ont?ont-id=...",
+        "Deletes the subscriber with DELETE ems/subscriber/org/Calix/account/{accountId}",
+        "Docstrings note that force-delete=true cascades to the subscriber's services"
+      ]
+    }
+  ]
+}

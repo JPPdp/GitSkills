@@ -1,0 +1,850 @@
+nse_groups:
+  get:
+    tags:
+      - NSE Groups
+    summary: Returns list of NSE Groups
+    description: Retrieve data of NSE Groups.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/limit"
+      - $ref: "../../../common/parameters.yaml#/query/offset"
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/query/partial_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - NSE Groups
+    summary: Create a NSE Group
+    description: Create NSE Group
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/nse/nse_group.yaml#/Api.V2.POST.Device.nse.NSE_Group/body"
+          example:
+            auto_sync: true
+            name: exampleSchema
+            managed_account: Base Infrastructure
+            management:
+              admin_password: 'admin123'
+              logging_syslog_sev: '1'
+              tz_name: Africa/Abidjan
+              ntp_server:
+                - server_address: time.google.com
+                - server_address: google.com
+              syslog_server:
+                - server_ip: 2.3.4.5
+                  server_port: '10'
+                - server_ip: 4.4.4.4
+                  server_port: '8'
+            network:
+              ip_route:
+                - gateway: 3.3.3.3
+                  dest_netmask: '10'
+                  dest_network: 2.2.2.2
+                  gateway_metric: 3
+                  gateway_interface: wan2
+              lan_interfaces:
+                - dhcp: dhcp_pool
+                  ip_addr: 192.168.200.1
+                  ip_mode: static
+                  vlan_id: 1
+                  dhcp_relay:
+                    enable: false
+                  subnet_mask: 255.255.255.0
+                  dhcp_pool_config:
+                    dhcp_pool_enable: true
+                    dhcp_pool_domain_name: cambium
+                    dhcp_pool_end_address: 192.168.200.150
+                    dhcp_pool_start_address: 192.168.200.50
+                    dhcp_pool_primary_dns_server: 192.168.200.1
+                  rate_limit_rules:
+                    rate_limit: disable
+                  management_access: enable
+              interface_eth3_desc: xx
+              interface_eth3_mode: trunk
+              interface_eth4_mode: access
+              interface_eth5_mode: access
+              interface_eth6_mode: access
+              interface_eth3_shutdown: true
+              interface_eth4_shutdown: false
+              interface_eth5_shutdown: false
+              interface_eth6_shutdown: false
+              interface_eth3_phy_speed: auto
+              interface_eth4_phy_speed: auto
+              interface_eth5_phy_speed: auto
+              interface_eth6_phy_speed: auto
+              interface_eth3_phy_duplex: full
+              interface_eth3_tag_native: enable
+              interface_eth4_phy_duplex: full
+              interface_eth5_phy_duplex: full
+              interface_eth6_phy_duplex: full
+              interface_eth3_access_vlan: 1
+              interface_eth3_native_vlan: 1
+              interface_eth4_access_vlan: 1
+              interface_eth5_access_vlan: 1
+              interface_eth6_access_vlan: 1
+              interface_eth3_allowed_vlan: '1'
+              interface_eth3_phy_advertise: auto
+              interface_eth4_phy_advertise: auto
+              interface_eth5_phy_advertise: auto
+              interface_eth6_phy_advertise: auto
+            groups:
+              ip_groups:
+                - desc: xyz
+                  name: yyyxyz
+                  ip_address:
+                    - 192.168.1.1
+              user_groups:
+                - desc: abc
+                  name: xxx
+                  source_subnets:
+                    - 1.1.1.1
+              application_groups:
+                - desc: bbb
+                  name: aaa
+                  categories:
+                    - stream
+                    - social
+                    - network
+                  applications:
+                    - 050plus
+                    - 12306cn
+            firewall:
+              stateful_firewall: true
+              nat_one_one:
+                - lan_IP: 1.1.1.1
+                  protocol: tcp
+                  wan_port: wan1
+                  public_IP: 8.8.8.8
+              nat_one_many:
+                - port: '1'
+                  lan_IP: 1.1.1.1
+                  lan_port: '3'
+                  protocol: tcp
+                  wan_port: wan1
+                  public_IP: 8.8.8.8
+              device_access:
+                allowed_services: []
+              filter_config:
+                - desc: xx
+                  filter_rule:
+                    id: 1
+                    src: 1.1.1.1
+                    dest: 2.2.2.2
+                    type: layer3-filter
+                    dport: any
+                    proto: any
+                    sport: any
+                    action: deny
+                    src_mask: 255.255.255.0
+                    dest_mask: 255.255.255.0
+              port_forward_rule:
+                - desc: abc
+                  port: '2'
+                  lan_IP: 1.1.1.1
+                  lan_port: '100'
+                  protocol: tcp
+                  wan_port: wan1
+                  allow_all_sources: true
+              geoip_inbound_mode: allow
+              geoip_outbound_mode: allow
+              dos_protection_ip_spoof: true
+              geoip_inbound_countries: 'AD,BN'
+              dos_protection_icmp_frag: true
+              geoip_inbound_allow_list:
+                - end_ip: 2.2.2.2
+                  start_ip: 1.1.1.1
+              geoip_outbound_countries: AS
+              geoip_outbound_allow_list:
+                - end_ip: 2.2.2.2
+                  start_ip: 1.1.1.1
+              dos_protection_ip_spoof_log: true
+              dos_protection_smurf_attack: true
+            threat_protection:
+              ips: true
+              ips_mode: prevention
+              ips_rule_set: connectivity
+              ips_rule_type: snort-community
+              ips_allow_list:
+                - ip_range: 192.168.1.1
+              ips_auto_update: true
+              ips_update_interval: 24-hours
+            dns:
+              dns_server: enable
+              dns_filters:
+                policies:
+                  - desc: abc
+                    name: xyz
+                    exception_list:
+                      - google.com
+                    deny_categories:
+                      - Real Estate
+                      - Computer and Internet Info
+                      - Social Networking
+                      - Travel
+                    deny_all_sources: true
+                    safe_search_mode: disabled
+                configuration:
+                  filter_mode: learning
+                  moderate_hosts:
+                    - ip_addr: 216.239.38.120
+                      domain_name: www.google.com
+                    - ip_addr: 204.79.197.200
+                      domain_name: www.bing.com
+                    - ip_addr: 216.239.38.119
+                      domain_name: www.youtube.com
+                    - ip_addr: 216.239.38.119
+                      domain_name: m.youtube.com
+                    - ip_addr: 216.239.38.119
+                      domain_name: youtubei.googleapis.com
+                    - ip_addr: 216.239.38.119
+                      domain_name: youtube.googleapis.com
+                    - ip_addr: 216.239.38.119
+                      domain_name: www.youtube-nocookie.com
+                    - ip_addr: 40.81.93.196
+                      domain_name: duckduckgo.com
+                    - ip_addr: 213.180.193.56
+                      domain_name: yandex.ru
+                  restricted_hosts:
+                    - ip_addr: 216.239.38.120
+                      domain_name: www.google.com
+                    - ip_addr: 204.79.197.220
+                      domain_name: www.bing.com
+                    - ip_addr: 216.239.38.120
+                      domain_name: www.youtube.com
+                    - ip_addr: 216.239.38.120
+                      domain_name: m.youtube.com
+                    - ip_addr: 216.239.38.120
+                      domain_name: youtubei.googleapis.com
+                    - ip_addr: 216.239.38.120
+                      domain_name: youtube.googleapis.com
+                    - ip_addr: 216.239.38.120
+                      domain_name: www.youtube-nocookie.com
+                    - ip_addr: 40.81.93.196
+                      domain_name: duckduckgo.com
+                    - ip_addr: 213.180.193.56
+                      domain_name: yandex.ru
+                  event_for_deny_policy: disabled
+              local_hosts:
+                - ip_addr: 8.8.8.8
+                  domain_name: google.com
+              dns_override: true
+              forwarding_zones:
+                - ip_addr: 2.2.2.2
+                  zone_name: xxx.com
+              logging_syslog_dnsmasq: true
+              dns_override_bypass_list: []
+              learn_dns_servers_from_dhcp: true
+            vpn:
+              wg_vpn_server_mode: true
+              wg_server_network: 192.168.1.1/24
+              wg_rw_vpn_server_listen_port: '51820'
+              wg_rw_vpn_server_offline_interval: '5'
+              wg_split_tunnel: true
+              wg_split_tunnel_ip_subnets: 192.168.1.1/24
+              ike_eap_vpn_server:
+                address_range: 4.4.4.4-5.5.5.5
+              site_to_site_vpn:
+                - name: abc
+                  role: responder
+                  local_id: 1.1.1.1
+                  local_psk: admin
+                  remote_id: 1.2.3.4
+                  remote_psk: admin
+                  ike_version: ikev2
+                  ike_phase_1_dh_group: '15'
+                  ike_phase_2_dh_group: '15'
+                  ike_phase_1_integrity: sha256
+                  ike_phase_2_integrity: sha256
+                  ike_phase_1_encryption: 'aes192,aes192-gcm16,aes128-gcm16'
+                  ike_phase_2_encryption: 'aes192,aes192-gcm16,aes128-gcm16'
+                  ike_phase_1_key_lifetime: '4'
+                  ike_phase_2_key_lifetime: '4'
+                  dead_peer_detection_interval: '120'
+              vpn_server_address_range: 6.6.6.6-7.7.7.7
+              vpn_server_interface: wan1
+              vpn_server_mfa: 'true'
+              vpn_server_shared_secret: admin
+            wan:
+              flow_preferences:
+                - desc: cd
+                  policy: flexible
+                  filter_rule:
+                    src: 3.3.3.3
+                    dest: 4.4.4.4
+                    type: layer3-filter
+                    dport: any
+                    proto: any
+                    sport: any
+                    src_mask: 255.255.255.0
+                    dest_mask: 255.255.255.0
+                  interface_name: wan1
+                - desc: null
+                  policy: flexible
+                  filter_rule:
+                    type: layer7-filter
+                    dpi-cat-name: social
+                    dpi-config-type: category
+                  interface_name: wan1
+                - desc: null
+                  policy: flexible
+                  filter_rule:
+                    type: layer7-filter
+                    dpi-app-name: 12306cn
+                    dpi-config-type: application
+                  interface_name: wan1
+              wan_interfaces:
+                - bandwidth_config:
+                    uplink_bandwidth: '1000'
+                    downlink_bandwidth: '1000'
+                  default_gateway: 1.1.1.1
+                  dyndns_config:
+                    provider: noip
+                    dnshostname: ''
+                    dyndns_mode: disable
+                  failover_policy:
+                    - desc: xx
+                      filter_rule:
+                        id: 1
+                        src: 2.2.2.2
+                        dest: 3.3.3.3
+                        type: layer3-filter
+                        dport: any
+                        proto: any
+                        sport: any
+                        action: deny
+                        src_mask: 255.255.255.0
+                        dest_mask: 255.255.255.0
+                  failover_policy_state: true
+                  ip_addr: 3.3.3.3
+                  ip_mode: static
+                  subnet_mask: 255.255.255.0
+                  additional_ip_addrs: ''
+                  name: wan1
+                  name_server:
+                    - 8.8.8.8
+                    - 2.2.2.2
+                  snat_rules: []
+                  source_nat: enable
+                  speedtest: true
+                  traffic_shaping: enable
+                  traffic_shaping_rules:
+                    - desc: xx
+                      dscp: '3'
+                      filter_rule:
+                        id: 1
+                        src: 1.1.1.1
+                        dest: 2.2.2.2
+                        type: layer3-filter
+                        dport: any
+                        proto: any
+                        sport: any
+                        src_mask: 255.255.255.0
+                        dest_mask: 255.255.255.0
+                      shaping_uplink_limit: '100'
+                      shaping_downlink_limit: '100'
+                  vlan: '1'
+                - bandwidth_config:
+                    uplink_bandwidth: '1000'
+                    downlink_bandwidth: '1000'
+                  dyndns_config:
+                    provider: noip
+                    dnshostname: ''
+                    dyndns_mode: disable
+                  failover_policy: []
+                  failover_policy_state: false
+                  ip_addr: ''
+                  ip_mode: dynamic
+                  subnet_mask: ''
+                  default_gateway: ''
+                  additional_ip_addrs: 2.2.2.2
+                  name_server:
+                    - ''
+                    - ''
+                  name: wan2
+                  snat_rules: []
+                  source_nat: enable
+                  speedtest: false
+                  traffic_shaping: disable
+                  traffic_shaping_rules: []
+                  vlan: '1'
+            user_defined_overrides: null
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+nse_groups.id:
+  get:
+    tags:
+      - NSE Groups
+    summary: Returns single NSE Group information.
+    description: Retrieve data of NSE Group.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/path/nse_group_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - NSE Groups
+    summary: Update a NSE Group
+    description: Update NSE Group
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nse_group_name"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/nse/nse_group.yaml#/Api.V2.PUT.Device.nse.NSE_Group/body"
+          examples:
+            example_1:
+              value:
+                name: exampleSchema
+                management:
+                  logging_syslog_sev: '1'
+                  tz_name: Africa/Abidjan
+                  ntp_server:
+                    - server_address: time.google.com
+                    - server_address: google.com
+                  syslog_server:
+                    - server_ip: 2.2.2.2
+                      server_port: '10'
+                    - server_ip: 4.4.4.4
+                      server_port: '8'
+            example_2:
+              value:
+                name: exampleSchema
+                management:
+                  logging_syslog_sev: '4'
+            example_3:
+              value: 
+                auto_sync: true
+                name: exampleSchema
+                management:
+                  admin_password: 'admin123'
+                  logging_syslog_sev: '1'
+                  tz_name: Africa/Abidjan
+                  ntp_server:
+                    - server_address: time.google.com
+                    - server_address: google.com
+                  syslog_server:
+                    - server_ip: 2.3.4.5
+                      server_port: '10'
+                    - server_ip: 4.4.4.4
+                      server_port: '8'
+                network:
+                  ip_route:
+                    - gateway: 3.3.3.3
+                      dest_netmask: '10'
+                      dest_network: 2.2.2.2
+                      gateway_metric: 3
+                      gateway_interface: wan2
+                  lan_interfaces:
+                    - dhcp: dhcp_pool
+                      ip_addr: 192.168.200.1
+                      ip_mode: static
+                      vlan_id: 1
+                      dhcp_relay:
+                        enable: false
+                      subnet_mask: 255.255.255.0
+                      dhcp_pool_config:
+                        dhcp_pool_enable: true
+                        dhcp_pool_domain_name: cambium
+                        dhcp_pool_end_address: 192.168.200.150
+                        dhcp_pool_start_address: 192.168.200.50
+                        dhcp_pool_primary_dns_server: 192.168.200.1
+                      rate_limit_rules:
+                        rate_limit: disable
+                      management_access: enable
+                  interface_eth3_desc: xx
+                  interface_eth3_mode: trunk
+                  interface_eth4_mode: access
+                  interface_eth5_mode: access
+                  interface_eth6_mode: access
+                  interface_eth3_shutdown: true
+                  interface_eth4_shutdown: false
+                  interface_eth5_shutdown: false
+                  interface_eth6_shutdown: false
+                  interface_eth3_phy_speed: auto
+                  interface_eth4_phy_speed: auto
+                  interface_eth5_phy_speed: auto
+                  interface_eth6_phy_speed: auto
+                  interface_eth3_phy_duplex: full
+                  interface_eth3_tag_native: enable
+                  interface_eth4_phy_duplex: full
+                  interface_eth5_phy_duplex: full
+                  interface_eth6_phy_duplex: full
+                  interface_eth3_access_vlan: 1
+                  interface_eth3_native_vlan: 1
+                  interface_eth4_access_vlan: 1
+                  interface_eth5_access_vlan: 1
+                  interface_eth6_access_vlan: 1
+                  interface_eth3_allowed_vlan: '1'
+                  interface_eth3_phy_advertise: auto
+                  interface_eth4_phy_advertise: auto
+                  interface_eth5_phy_advertise: auto
+                  interface_eth6_phy_advertise: auto
+                groups:
+                  ip_groups:
+                    - desc: xyz
+                      name: yyyxyz
+                      ip_address:
+                        - 192.168.1.1
+                  user_groups:
+                    - desc: abc
+                      name: xxx
+                      source_subnets:
+                        - 1.1.1.1
+                  application_groups:
+                    - desc: bbb
+                      name: aaa
+                      categories:
+                        - stream
+                        - social
+                        - network
+                      applications:
+                        - 050plus
+                        - 12306cn
+                firewall:
+                  stateful_firewall: true
+                  nat_one_one:
+                    - lan_IP: 1.1.1.1
+                      protocol: tcp
+                      wan_port: wan1
+                      public_IP: 8.8.8.8
+                  nat_one_many:
+                    - port: '1'
+                      lan_IP: 1.1.1.1
+                      lan_port: '3'
+                      protocol: tcp
+                      wan_port: wan1
+                      public_IP: 8.8.8.8
+                  device_access:
+                    allowed_services: []
+                  filter_config:
+                    - desc: xx
+                      filter_rule:
+                        id: 1
+                        src: 1.1.1.1
+                        dest: 2.2.2.2
+                        type: layer3-filter
+                        dport: any
+                        proto: any
+                        sport: any
+                        action: deny
+                        src_mask: 255.255.255.0
+                        dest_mask: 255.255.255.0
+                  port_forward_rule:
+                    - desc: abc
+                      port: '2'
+                      lan_IP: 1.1.1.1
+                      lan_port: '100'
+                      protocol: tcp
+                      wan_port: wan1
+                      allow_all_sources: true
+                  geoip_inbound_mode: allow
+                  geoip_outbound_mode: allow
+                  dos_protection_ip_spoof: true
+                  geoip_inbound_countries: 'AD,BN'
+                  dos_protection_icmp_frag: true
+                  geoip_inbound_allow_list:
+                    - end_ip: 2.2.2.2
+                      start_ip: 1.1.1.1
+                  geoip_outbound_countries: AS
+                  geoip_outbound_allow_list:
+                    - end_ip: 2.2.2.2
+                      start_ip: 1.1.1.1
+                  dos_protection_ip_spoof_log: true
+                  dos_protection_smurf_attack: true
+                threat_protection:
+                  ips: true
+                  ips_mode: prevention
+                  ips_rule_set: connectivity
+                  ips_rule_type: snort-community
+                  ips_allow_list:
+                    - ip_range: 192.168.1.1
+                  ips_auto_update: true
+                  ips_update_interval: 24-hours
+                dns:
+                  dns_server: enable
+                  dns_filters:
+                    policies:
+                      - desc: abc
+                        name: xyz
+                        exception_list:
+                          - google.com
+                        deny_categories:
+                          - Real Estate
+                          - Computer and Internet Info
+                          - Social Networking
+                          - Travel
+                        deny_all_sources: true
+                        safe_search_mode: disabled
+                    configuration:
+                      filter_mode: learning
+                      moderate_hosts:
+                        - ip_addr: 216.239.38.120
+                          domain_name: www.google.com
+                        - ip_addr: 204.79.197.200
+                          domain_name: www.bing.com
+                        - ip_addr: 216.239.38.119
+                          domain_name: www.youtube.com
+                        - ip_addr: 216.239.38.119
+                          domain_name: m.youtube.com
+                        - ip_addr: 216.239.38.119
+                          domain_name: youtubei.googleapis.com
+                        - ip_addr: 216.239.38.119
+                          domain_name: youtube.googleapis.com
+                        - ip_addr: 216.239.38.119
+                          domain_name: www.youtube-nocookie.com
+                        - ip_addr: 40.81.93.196
+                          domain_name: duckduckgo.com
+                        - ip_addr: 213.180.193.56
+                          domain_name: yandex.ru
+                      restricted_hosts:
+                        - ip_addr: 216.239.38.120
+                          domain_name: www.google.com
+                        - ip_addr: 204.79.197.220
+                          domain_name: www.bing.com
+                        - ip_addr: 216.239.38.120
+                          domain_name: www.youtube.com
+                        - ip_addr: 216.239.38.120
+                          domain_name: m.youtube.com
+                        - ip_addr: 216.239.38.120
+                          domain_name: youtubei.googleapis.com
+                        - ip_addr: 216.239.38.120
+                          domain_name: youtube.googleapis.com
+                        - ip_addr: 216.239.38.120
+                          domain_name: www.youtube-nocookie.com
+                        - ip_addr: 40.81.93.196
+                          domain_name: duckduckgo.com
+                        - ip_addr: 213.180.193.56
+                          domain_name: yandex.ru
+                      event_for_deny_policy: disabled
+                  local_hosts:
+                    - ip_addr: 8.8.8.8
+                      domain_name: google.com
+                  dns_override: true
+                  forwarding_zones:
+                    - ip_addr: 2.2.2.2
+                      zone_name: xxx.com
+                  logging_syslog_dnsmasq: true
+                  dns_override_bypass_list: []
+                  learn_dns_servers_from_dhcp: true
+                vpn:
+                  wg_vpn_server_mode: true
+                  wg_server_network: 192.168.1.1/24
+                  wg_rw_vpn_server_listen_port: '51820'
+                  wg_rw_vpn_server_offline_interval: '5'
+                  wg_split_tunnel: true
+                  wg_split_tunnel_ip_subnets: 192.168.1.1/24
+                  ike_eap_vpn_server:
+                    address_range: 4.4.4.4-5.5.5.5
+                  site_to_site_vpn:
+                    - name: abc
+                      role: responder
+                      local_id: 1.1.1.1
+                      local_psk: admin
+                      remote_id: 1.2.3.4
+                      remote_psk: admin
+                      ike_version: ikev2
+                      ike_phase_1_dh_group: '15'
+                      ike_phase_2_dh_group: '15'
+                      ike_phase_1_integrity: sha256
+                      ike_phase_2_integrity: sha256
+                      ike_phase_1_encryption: 'aes192,aes192-gcm16,aes128-gcm16'
+                      ike_phase_2_encryption: 'aes192,aes192-gcm16,aes128-gcm16'
+                      ike_phase_1_key_lifetime: '4'
+                      ike_phase_2_key_lifetime: '4'
+                      dead_peer_detection_interval: '120'
+                  vpn_server_address_range: 6.6.6.6-7.7.7.7
+                  vpn_server_interface: wan1
+                  vpn_server_mfa: 'true'
+                  vpn_server_shared_secret: admin
+                wan:
+                  flow_preferences:
+                    - desc: cd
+                      policy: flexible
+                      filter_rule:
+                        src: 3.3.3.3
+                        dest: 4.4.4.4
+                        type: layer3-filter
+                        dport: any
+                        proto: any
+                        sport: any
+                        src_mask: 255.255.255.0
+                        dest_mask: 255.255.255.0
+                      interface_name: wan1
+                    - desc: null
+                      policy: flexible
+                      filter_rule:
+                        type: layer7-filter
+                        dpi-cat-name: social
+                        dpi-config-type: category
+                      interface_name: wan1
+                    - desc: null
+                      policy: flexible
+                      filter_rule:
+                        type: layer7-filter
+                        dpi-app-name: 12306cn
+                        dpi-config-type: application
+                      interface_name: wan1
+                  wan_interfaces:
+                    - bandwidth_config:
+                        uplink_bandwidth: '1000'
+                        downlink_bandwidth: '1000'
+                      default_gateway: 1.1.1.1
+                      dyndns_config:
+                        provider: noip
+                        dnshostname: ''
+                        dyndns_mode: disable
+                      failover_policy:
+                        - desc: xx
+                          filter_rule:
+                            id: 1
+                            src: 2.2.2.2
+                            dest: 3.3.3.3
+                            type: layer3-filter
+                            dport: any
+                            proto: any
+                            sport: any
+                            action: deny
+                            src_mask: 255.255.255.0
+                            dest_mask: 255.255.255.0
+                      failover_policy_state: true
+                      ip_addr: 3.3.3.3
+                      ip_mode: static
+                      subnet_mask: 255.255.255.0
+                      additional_ip_addrs: ''
+                      name: wan1
+                      name_server:
+                        - 8.8.8.8
+                        - 2.2.2.2
+                      snat_rules: []
+                      source_nat: enable
+                      speedtest: true
+                      traffic_shaping: enable
+                      traffic_shaping_rules:
+                        - desc: xx
+                          dscp: '3'
+                          filter_rule:
+                            id: 1
+                            src: 1.1.1.1
+                            dest: 2.2.2.2
+                            type: layer3-filter
+                            dport: any
+                            proto: any
+                            sport: any
+                            src_mask: 255.255.255.0
+                            dest_mask: 255.255.255.0
+                          shaping_uplink_limit: '100'
+                          shaping_downlink_limit: '100'
+                      vlan: '1'
+                    - bandwidth_config:
+                        uplink_bandwidth: '1000'
+                        downlink_bandwidth: '1000'
+                      dyndns_config:
+                        provider: noip
+                        dnshostname: ''
+                        dyndns_mode: disable
+                      failover_policy: []
+                      failover_policy_state: false
+                      ip_addr: ''
+                      ip_mode: dynamic
+                      subnet_mask: ''
+                      default_gateway: ''
+                      additional_ip_addrs: 2.2.2.2
+                      name_server:
+                        - ''
+                        - ''
+                      name: wan2
+                      snat_rules: []
+                      source_nat: enable
+                      speedtest: false
+                      traffic_shaping: disable
+                      traffic_shaping_rules: []
+                      vlan: '1'
+                user_defined_overrides: null
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  delete:
+    tags:
+      - NSE Groups
+    summary: Delete a NSE Group
+    description: Delete a NSE Group
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nse_group_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+msp.nse_groups.id:
+  delete:
+    tags:
+      - NSE Groups
+    summary: Delete a NSE Group
+    description: Delete a NSE Group
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nse_group_name"
+      - $ref: "../../../common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

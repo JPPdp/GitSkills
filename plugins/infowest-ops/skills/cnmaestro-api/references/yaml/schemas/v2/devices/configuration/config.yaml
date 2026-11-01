@@ -1,0 +1,168 @@
+commit:
+  put:
+    tags:
+      - Configuration
+    summary: Commit pending AP Group/Switch Groups/ WLANs/ Access control policies changes.
+    description: Immediately commit pending changes to AP Group/ Switch Groups/ WLANs/ Access control policies.  If this API is not used, changes to AP Groups /WLANs/ Access control policies will automatically commit 30 seconds after the last write request. Each write request refreshes the 30 second timer.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../build/v2/device/configuration/config.yaml#/Api.V2.PUT.Configuration.commit/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+templates:
+  get:
+    tags:
+      - Configuration
+    summary: Returns list of configuration templates
+    description: Retrieve data of configuration templates
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../common/parameters.yaml#/query/limit"
+      - $ref: "../../common/parameters.yaml#/query/offset"
+      - $ref: "../../common/parameters.yaml#/query/fields"
+      - $ref: "../../common/parameters.yaml#/query/msp"
+      - $ref: "../../common/parameters.yaml#/query/partial_name"
+      - $ref: "../../common/parameters.yaml#/query/shared"
+      - $ref: "../../common/parameters.yaml#/query/template_device_type"
+      - $ref: "../../common/parameters.yaml#/query/template_type"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Configuration
+    summary: Create a configuration template
+    description: Create configuration template
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../build/v2/device/configuration/config.yaml#/Api.V2.POST.Configuration.template/body"
+          example:
+            name: example_template
+            template: "{\n\t\"userParameters\": {\n\t\t\"apRadioConfig\": {\n\t\t\t\"radioColorCode\": ${COLOR_CODE=222},\n\t\t\t\"radioFreqCarrier\": ${FREQ_CARRIER=5735000}\n\t\t},\n\t\t\"radioConfig\": {\n\t\t\t\"regionCode\": 1,\n\t\t\t\"bandwidth\": 5\n\t\t}\n\t},\n\t\"cfgFileString\": \"Canopy configuration file\",\n\t\"cfgFileVersion\": \"1.0\"\n}"
+            device_type: pmp
+            device_mode:
+              - ap
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+templates.id:
+  get:
+    tags:
+      - Configuration
+    summary: Returns single configuration template
+    description: Retrieve data of a configuration template
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../common/parameters.yaml#/query/fields"
+      - $ref: "../../common/parameters.yaml#/query/msp"
+      - $ref: "../../common/parameters.yaml#/path/template_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - Configuration
+    summary: Update an configuration template
+    description: Update configuration template
+    parameters:
+      - $ref: "../../common/parameters.yaml#/path/template_name"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../build/v2/device/configuration/config.yaml#/Api.V2.PUT.Configuration.template/body"
+          example:
+            template: "{\n\t\"userParameters\": {\n\t\t\"apRadioConfig\": {\n\t\t\t\"radioColorCode\": ${COLOR_CODE=222},\n\t\t\t\"radioFreqCarrier\": ${FREQ_CARRIER=5735000}\n\t\t},\n\t\t\"radioConfig\": {\n\t\t\t\"regionCode\": 1,\n\t\t\t\"bandwidth\": 5\n\t\t}\n\t},\n\t\"cfgFileString\": \"Canopy configuration file\",\n\t\"cfgFileVersion\": \"1.0\"\n}"
+            device_mode:
+              - ap
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  delete:
+    tags:
+      - Configuration
+    summary: Delete a configuration template
+    description: Delete a configuration template
+    parameters:
+      - $ref: "../../common/parameters.yaml#/path/template_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+msp.templates.id:
+  delete:
+    tags:
+      - Configuration
+    summary: Delete a configuration template
+    description: Delete a configuration template
+    parameters:
+      - $ref: "../../common/parameters.yaml#/path/template_name"
+      - $ref: "../../common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

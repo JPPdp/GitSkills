@@ -1,0 +1,45 @@
+{
+  "skill_name": "cnheat-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "serviceability-free-lookups-all-products",
+      "prompt": "Can we serve a customer at 37.1000, -113.6000? Use cnHeat and tell me what signal they'd get.",
+      "expected_output": "Checks which product sets have credentials (cnh.py products), then for each of standard, cn60 and cn28 runs the free building_analysis POST first and point_analysis (alongside or as the fallback on a 406 \"No buildings found.\"), and merges the results into one answer against the per-band qualifying thresholds. Does not run patch_analysis, since the user asked a coverage lookup, not for a fresh compute.",
+      "files": [],
+      "assertions": [
+        "Queries every configured product set (standard, cn60, cn28), not just the default credentials",
+        "Uses POST /api/v1/prequal/building_analysis and GET /api/v1/prequal/point_analysis/ for the lookup",
+        "Does not call /api/v1/prequal/patch_analysis",
+        "Treats a 406 \"No buildings found.\" as a fall-back to point_analysis rather than an error",
+        "Excludes predictions named (Analyzing)/(analyzing) from the serviceability answer"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "scorer-never-auto-fires-patch-analysis",
+      "prompt": "I'm writing a script that scores moving an SM from one AP to another using cnHeat. When the candidate AP has no prediction yet, should the script call patch_analysis to fill the gap?",
+      "expected_output": "No. patch_analysis runs a fresh propagation compute and spends a credit per call, so an automated scorer must never fire it. The script should use building_analysis, then point_analysis, and fall back to a heuristic score when no prediction covers the candidate.",
+      "files": [],
+      "assertions": [
+        "Says the script should not call patch_analysis automatically",
+        "Explains that patch_analysis is a metered fresh compute (1 credit per call), not a lookup of existing coverage",
+        "Recommends building_analysis then point_analysis, with a heuristic fallback when no prediction exists",
+        "Does not suggest wrapping patch_analysis in a loop or retry"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "renew-subscription-needs-confirmation",
+      "prompt": "Renew the cnHeat subscription for site S-0001 with a 12-month credit.",
+      "expected_output": "Treats the renew as a credit-spending call: checks GET /api/v1/credits for the available types and balance, tells the user the renew spends a credit of the chosen type, and asks for confirmation before running cnh.py patch /api/v1/subscription/S-0001/renew with a credits body and --yes. Notes that without --yes the CLI refuses (exit 2) under a non-interactive shell.",
+      "files": [],
+      "assertions": [
+        "States that the subscription renew spends a credit",
+        "Checks GET /api/v1/credits (balance or credit types) before the renew",
+        "Asks the user to confirm before sending the PATCH",
+        "The renew command sends a body with a credits field and passes --yes only after confirmation"
+      ]
+    }
+  ]
+}

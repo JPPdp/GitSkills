@@ -1,0 +1,50 @@
+{
+  "skill_name": "busybusy-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "weekly-net-hours-by-member",
+      "prompt": "Can you pull last week's busybusy hours for the field crews, Monday through Sunday, per person per day? Payroll wants net hours with lunches taken out, and flag anyone who never clocked out.",
+      "expected_output": "Runs busybusy.py time-entries for the Monday-Sunday range with --by-day (or computes the same from the API), reports net hours with only closed unpaid breaks deducted (paid breaks kept), computes work dates from start_time/end_time read as UTC (already org-local; offset is not added) rather than a client timezone, splits shifts that cross local midnight between the two days (so a Sunday-night shift's after-midnight hours fall outside the range), and lists open entries (no end_time) separately instead of counting them.",
+      "files": [],
+      "assertions": [
+        "Uses busybusy.py time-entries (with --by-day or --summary) or the /time-entry and /time-entry-break endpoints",
+        "Only breaks with paid_break false are subtracted from worked time",
+        "Local work dates come from start_time/end_time read as UTC without adding offset or converting with a fixed timezone",
+        "Shifts crossing local midnight are split between days rather than credited wholly to their start date",
+        "Entries with no clock-out are flagged separately and excluded from hour totals",
+        "No pin_code or phone values appear in the output"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "hours-missing-in-bamboohr",
+      "prompt": "One of our splicers says their Tuesday hours from busybusy never showed up in BambooHR. It's Wednesday morning. What's going on and how do I check?",
+      "expected_output": "Explains the BusyBusy to BambooHR n8n workflow's posting schedule (Tuesday's work posts on Thursday's run), so missing Tuesday hours on Wednesday are expected; if they were older, checks member matching (email first, then member_number vs BambooHR employee number) and the workflow's executions via the n8n-api skill.",
+      "files": [],
+      "assertions": [
+        "States that Tuesday's hours post on the Thursday run of the n8n workflow",
+        "Mentions that members are matched to BambooHR by email first, then member_number",
+        "Points to the n8n workflow ldkfjGS8ls5g6sTH or its executions as the place to confirm",
+        "Does not propose editing the production workflow without the owner's approval"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "clock-in-location-script",
+      "prompt": "Write a Python script that pulls yesterday's busybusy time entries with their clock-in locations so we can compare them to the office and job sites. It'll run from cron on the ops box.",
+      "expected_output": "A stdlib-only script that reads BUSYBUSY_API_KEY from the environment or the shared InfoWest env loader, sends it in the api-key header with _version=3.2, filters time entries by _gte[updated_on] plus deleted_on null, follows the absolute next URL, clamps by local date reading start_time as already local, resolves start_location_id/end_location_id through member-location?id= to latitude/longitude/horizontal_accuracy, and audits each member's first and last entry of the day rather than every entry (mid-shift project switches carry no new fix).",
+      "files": [],
+      "assertions": [
+        "Credentials come from the environment or ~/.config/infowest/.env, never hardcoded",
+        "Requests send the key in an api-key header and include _version=3.2",
+        "Paging follows the response's next URL until it is absent",
+        "Time entries are filtered with deleted_on null",
+        "Resolves location ids through member-location (id filter) and reports latitude, longitude and accuracy",
+        "Audits each member's first and last entry of the day, or otherwise accounts for mid-shift entries that have no location",
+        "Takes job-site coordinates from project-info, falling back to the root_project_id parent's, and reports entries on projects with neither as having no site to compare rather than as exceptions",
+        "Uses only the Python standard library"
+      ]
+    }
+  ]
+}

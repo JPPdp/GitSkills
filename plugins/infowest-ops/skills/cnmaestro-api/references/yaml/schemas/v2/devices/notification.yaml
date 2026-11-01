@@ -1,0 +1,84 @@
+alarms:
+  get:
+    tags:
+      - Alarms
+    summary: Returns list of active alarms.
+    description: Retrieve active alarm data.
+    producers:
+      - application/json
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/severity'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+alarms.history:
+  get:
+    tags:
+      - Alarms
+    summary: Returns list of alarms.
+    description: Retrieve active and historical alarm data including Base infrastructure and all managed accounts.
+    producers:
+      - application/json
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/severity'
+      - $ref: '../common/parameters.yaml#/query/state'
+      - $ref: '../common/parameters.yaml#/query/start_time'
+      - $ref: '../common/parameters.yaml#/query/stop_time'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+events:
+  get:
+    tags:
+      - Events
+    summary: Returns list of events.
+    description: Retrieve event log from all managed accounts including Base infrastructure.
+    producers:
+      - application/json
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/severity'
+      - $ref: '../common/parameters.yaml#/query/start_time'
+      - $ref: '../common/parameters.yaml#/query/stop_time'
+      - $ref: '../common/parameters.yaml#/query/code'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+

@@ -1,0 +1,478 @@
+openapi: 3.0.2
+info:
+  title: Service Inventory API
+  description: Inventory for active internet services.
+  version: 1.0.0
+security:
+  - BearerAuth: []
+paths:
+  /customer/v1/services:
+    get:
+      tags:
+        - Inventory Services
+      summary: Get active services.
+      description: Retrieve a list of active services.
+      operationId: GetList
+      parameters:
+        - name: customerNumber
+          in: query
+          description: A Lumen-defined customer ID, also known as a BusOrg number.
+          required: true
+          schema:
+            minLength: 1
+            type: string
+          example: 1-ABCDE
+        - name: productCode
+          in: query
+          description: |
+            The product code as defined by Lumen. <br><br> If you do not know the product code, check the response and take note of the value of the <code>items.productSpecification.id</code> attribute.
+          required: false
+          schema:
+            type: string
+          example: 718
+        - name: productName
+          in: query
+          description: The product name as defined by Lumen.
+          required: false
+          schema:
+            type: string
+          example: Internet On-Demand
+        - name: billingAccountNumber
+          in: query
+          description: A unique identifier for the billing account.
+          required: false
+          schema:
+            type: string
+          example: 5-123ABC45
+        - name: offset
+          in: query
+          description: The number of items to skip before returning the results
+          schema:
+            minimum: 0
+            type: integer
+            format: int32
+            default: 0
+        - name: limit
+          in: query
+          description: The number of items to return
+          schema:
+            minimum: 1
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: OK. The request retrieves the list of active services.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPortalResponse'
+        default:
+          description: Default error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+  /customer/v1/services/details:
+    get:
+      tags:
+        - Inventory Services
+      summary: Get service details.
+      description: Retrieve details about a specified service.
+      operationId: GetDetails
+      parameters:
+        - name: serviceId
+          in: query
+          description: Unique identifier of the service.
+          required: true
+          schema:
+            minLength: 1
+            type: string
+          example: AB/XXXX/123456/LVLC
+        - name: customerNumber
+          in: query
+          description: A Lumen-defined customer ID, also known as a BusOrg number.
+          required: true
+          schema:
+            minLength: 1
+            type: string
+          example: 1-ABCDE
+        - name: productCode
+          in: query
+          description: |
+            The product code as defined by Lumen.  <br><br> If you do not know the product code, check the response and take note of the value of the <code>items.productSpecification.id</code> attribute.
+          required: false
+          schema:
+            type: string
+          example: 718
+        - name: billingAccountNumber
+          in: query
+          description: A unique identifier for the billing account.
+          required: false
+          schema:
+            type: string
+          example: 5-123ABC45
+        - name: offset
+          in: query
+          description: The number of items to skip before returning the results.
+          schema:
+            minimum: 0
+            type: integer
+            format: int32
+            default: 0
+        - name: limit
+          in: query
+          description: The number of items to return.
+          schema:
+            minimum: 1
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: OK. The request retrieves details about the specified service.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPortalDetailResponse'
+        default:
+          description: Default error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+components:
+  schemas:
+    PaginatedPortalResponse:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/PortalService'
+    PaginatedPortalDetailResponse:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/PortalServiceDetail'
+    PortalServiceDetail:
+      allOf:
+        - $ref: '#/components/schemas/PortalService'
+        - type: object
+          properties:
+            serviceComponents:
+              type: array
+              items:
+                $ref: '#/components/schemas/InventoryServiceComponentsData'
+            relatedServices:
+              type: array
+              items:
+                $ref: '#/components/schemas/InventoryRelatedServicesData'
+            trunkGroups:
+              type: array
+              items:
+                $ref: '#/components/schemas/InventorytrunkGroups'
+    PortalService:
+      type: object
+      properties:
+        serviceId:
+          type: string
+          example: 135244b8-4462-48e2-ab8f-50q79br29753f
+        status:
+          type: string
+          description: Status of the serviceId
+          example: Active
+        productSpecification:
+          type: object
+          properties:
+            id:
+              type: string
+              example: '58548'
+            name:
+              type: string
+              example: MultiCloud Gateway Standard
+            typeCode:
+              type: string
+              example: MULTI-CLOUD GATEWAY
+            subFamilyName:
+              type: string
+              example: IP
+        billing:
+          type: object
+          properties:
+            customerNumber:
+              type: string
+              example: '15182'
+            customerName:
+              type: string
+              example: UAT-PISO-Test Account
+            billingAccount:
+              type: string
+              example: 5-2QXNKSPY
+            billingAccountName:
+              type: string
+              example: SB_REQ_PENDING
+        place:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryPlaceData'
+        productCharacteristics:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryCharacteristicData'
+    InventoryPlaceData:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '14320161'
+        fullAddress:
+          type: string
+          example: 1200 LARIMER ST, DENVER, CO, 80204, USA
+        locationName:
+          type: string
+          example: 'null'
+        type:
+          type: string
+          example: A
+        masterSiteId:
+          type: string
+          example: PL0001197968
+        buildingCLLICode:
+          type: string
+          example: KAUK5501
+        latitude:
+          type: string
+          description: Latitude of the location.
+          example: '29.520991'
+        longitude:
+          type: string
+          description: Longitude of the location.
+          example: '-98.503042'
+    InventoryTrunkData:
+      type: object
+      properties:
+        name:
+          type: string
+          example: VCID
+        valueType:
+          type: string
+          example: Single Line Text
+        value:
+          type: object
+          example: QRT-24086965
+    InventoryCharacteristicData:
+      type: object
+      properties:
+        name:
+          type: string
+          example: id
+        valueType:
+          type: string
+          example: Single Line Text
+        value:
+          type: object
+          example: 14320161,21373601
+    InventoryRelatedServices:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Related Service ID
+        valueType:
+          type: string
+          example: Single Line Text
+        value:
+          type: object
+          example: NC/KXFN/214432/LVLC
+    InventoryProductCharacteristics:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Product
+        valueType:
+          type: string
+          example: Single Line Text
+        value:
+          type: object
+          example: IP Port
+    InventoryComponentData:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '29539906'
+        name:
+          type: string
+          example: Internet Access-Internet
+        piid:
+          type: string
+          example: 'null'
+    InventoryRelatedServiceData:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '29539906'
+        productCharacteristics:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryCharacteristicData'
+    InventoryLocationAccessData:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '29539906'
+        serviceCharacteristics:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryCharacteristicData'
+    InventoryServiceComponentsData:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '1465901450'
+        name:
+          type: string
+          example: Dedicated Internet Access
+        piid:
+          type: string
+          example: 67AWMC-26-A-0025
+        aliasName:
+          type: string
+          example: Internet
+        status:
+          type: string
+          example: Active
+    InventoryRelatedServicesData:
+      type: object
+      properties:
+        id:
+          type: string
+          example: NC/KXFN/214432/LVLC
+        productCharacteristics:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryRelatedServices'
+    InventorytrunkGroups:
+      type: object
+      properties:
+        id:
+          type: string
+          example: MRW-54318756
+        productCharacteristics:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryTrunkData'
+    ProblemDetail:
+      required:
+        - type
+      type: object
+      properties:
+        type:
+          type: string
+          description: |
+            A URI reference that uniquely identifies the problem type only in the context of the provided API. Opposed to the specification in RFC-9457, it is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
+          format: uri-reference
+          example: /problems/uri-reference
+          default: about:blank
+        title:
+          type: string
+          description: |
+            A short summary of the problem type. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
+          example: Title of the error situation
+        status:
+          maximum: 600
+          exclusiveMaximum: true
+          minimum: 100
+          type: integer
+          description: |
+            The HTTP status code generated by the origin server for this occurrence of the problem.
+          format: int32
+        detail:
+          type: string
+          description: |
+            A human readable explanation specific to this occurrence of the problem that is helpful to locate the problem and give advice on how to proceed. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
+          example: Description of the error situation
+        instance:
+          type: string
+          description: |
+            A URI reference that identifies the specific occurrence of the problem, e.g. by adding a fragment identifier or sub-path to the problem type. May be used to locate the root of this problem in the source code.
+          format: uri-reference
+          example: /some/uri-reference#specific-occurrence-context
+        errors:
+          type: array
+          description: |
+            Array that describes the details of multiple related errors.  Each member is an object containing "detail" to describe the issue and "pointer" to locate the problem within the request's content using a JSON Pointer.
+          items:
+            $ref: '#/components/schemas/ErrorDetail'
+    ErrorDetail:
+      type: object
+      properties:
+        detail:
+          type: string
+          example: Invalid productCode.
+        pointer:
+          type: string
+          example: productCode
+    Pagination:
+      required:
+        - limit
+        - offset
+        - total
+      type: object
+      properties:
+        offset:
+          $ref: '#/components/schemas/offset'
+        limit:
+          $ref: '#/components/schemas/limit'
+        total:
+          $ref: '#/components/schemas/total'
+    offset:
+      type: integer
+      description: |
+        The offset of the items returned (as set in the query or by default)
+      format: int32
+    limit:
+      type: integer
+      description: |
+        The maximum number of items in the response (as set in the query or by default).
+      format: int32
+    total:
+      type: integer
+      description: |
+        The total number of items available to return.
+      format: int32
+      example: 25
+  parameters:
+    offsetQuery:
+      name: offset
+      in: query
+      description: The number of items to skip before returning the results
+      schema:
+        minimum: 0
+        type: integer
+        format: int32
+        default: 0
+    limitQuery:
+      name: limit
+      in: query
+      description: The number of items to return
+      schema:
+        minimum: 1
+        type: integer
+        format: int32
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

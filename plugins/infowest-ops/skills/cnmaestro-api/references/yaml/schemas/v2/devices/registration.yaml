@@ -1,0 +1,36 @@
+devices.cnwave60.replace_node:
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Perform Replace Node
+    description: Performs Replace Node With Given Node
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/registration.yaml#/Api.V2.PUT.Device.cnwave60.Replace_Node/body"
+          examples:
+            Cloud:
+              value:
+                msn: "0000000000"
+                managed_account: msp
+              summary: Cloud
+            NOC:
+              value:
+                  mac: 00:00:00:00:00:00
+                  managed_account: msp
+              summary: NOC
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

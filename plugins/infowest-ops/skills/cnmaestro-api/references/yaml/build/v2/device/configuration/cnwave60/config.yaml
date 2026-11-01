@@ -1,0 +1,110 @@
+Api.V2.GET.Device.cnwave60.Config_devices:
+  parameters:
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.Device.cnwave60.Config_devices:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    properties: {}
+Api.V2.GET.Network.cnwave60.Config_network:
+  parameters:
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.Network.cnwave60.Config_network:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    properties: {}
+Api.V2.PUT.Network.cnwave60.Config_network_optimization:
+  parameters:
+    - in: path
+      name: type
+      schema:
+        type: string
+        enum:
+          - controlSuperframeAllocation
+          - dpaZoneAllocation
+          - clearNodeAutoConfig
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      clearUserConfig:
+        type: boolean
+        description: >-
+          Clear user configuration. Application only for
+          controlSuperframeAllocation
+      nodes:
+        type: array
+        description: Name of nodes for which auto overrides needs to be cleared
+        maxItems: 1000
+        uniqueItems: true
+        items:
+          type: string
+      configPaths:
+        type: string
+        description: Configuration path to clear. Applicable only for clearNodeAutoConfig
+Api.V2.GET.Network.cnwave60.Config_controller:
+  parameters:
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.Network.cnwave60.Config_controller:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    properties: {}

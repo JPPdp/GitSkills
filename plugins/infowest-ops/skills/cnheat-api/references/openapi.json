@@ -1,0 +1,4404 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "cnHeat\u2122 API",
+    "version": "1.0",
+    "description": "This API allows you to interact directly with cnHeat\u2122 without using the GUI,\nenabling you to automate your workflows,\nintegrate seamlessly with other tools,\nand exchange data efficiently across different platforms.\n\nDesigned with flexibility and scalability in mind,\nthe cnHeat\u2122 API provides a robust set of RESTful endpoints,\nallowing you to perform operations programmatically,\nstreamline repetitive tasks, and create custom integrations.\n\nThe implementation leverages OAuth 2.0 for authentication.\nAuthentication is managed with a client id and a client secret\nwhich can be generated under project configuration in cnHeat\u2122.\n"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "smheat.radioCoverage": {
+        "type": "object",
+        "properties": {
+          "radio": {
+            "description": "The uuid for the radio.",
+            "type": "string"
+          },
+          "radioname": {
+            "description": "The name for the radio.",
+            "type": "string"
+          },
+          "site": {
+            "description": "The uuid for the site.",
+            "type": "string"
+          },
+          "sitename": {
+            "description": "The name for the site.",
+            "type": "string"
+          },
+          "signal_strength(dBm)": {
+            "description": "Best signal strength (RSL) for this radio.",
+            "type": "integer"
+          },
+          "coverage(pct)": {
+            "description": "Percentage pixels covered with the SM patch.",
+            "type": "number"
+          }
+        }
+      },
+      "smheat.radioResult": {
+        "type": "object",
+        "description": "Provides the coverage and signal strength for a specific radio",
+        "properties": {
+          "coverage(pct)": {
+            "description": "Coverage as a percentage of pixels coverage by the SM patch",
+            "type": "number"
+          },
+          "signal_strength(dBm)": {
+            "description": "Best signal strength",
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://api.cnheat.airspan.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/antennas?frequency={frequency}": {
+      "get": {
+        "summary": "List Antennas",
+        "description": "Fetch supported antennas for a frequency",
+        "tags": [
+          "antenna"
+        ],
+        "parameters": [
+          {
+            "name": "frequency",
+            "in": "query",
+            "description": "frequency value in GHz",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "float",
+              "minimum": 2.3,
+              "maximum": 74.52,
+              "description": "Frequency value in GHz (2.3 to 74.52 GHz)"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the antenna list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "description": "Number of antenna returned in the results"
+                    },
+                    "objects": {
+                      "type": "array",
+                      "description": "Array of antenna objects",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Antenna UUID"
+                          },
+                          "antenna": {
+                            "type": "string",
+                            "description": "Antenna Description"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "count": 2,
+                      "objects": [
+                        {
+                          "antenna": "CN-cnWave 28 GHz BTS Sector(80\u00b0)-23.0dBi (25687-28312)V",
+                          "id": "0af5e56a-3f85-40e2-b3b1-f68bf10f1b90"
+                        },
+                        {
+                          "antenna": "CN-cnWave 28 GHz BTS Sector(80)-23.0dBi (25687-28312)H",
+                          "id": "0af5e56a-3f85-40e2-b3b1-f68bf10f1b90"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Frequency Not Provided": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Missing frequency in request."
+                    }
+                  },
+                  "Invalid frequency value.": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Invalid frequency value."
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/credits": {
+      "get": {
+        "summary": "Read credits",
+        "description": "Fetch credits available for a project",
+        "tags": [
+          "credits"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the credits list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "acredit0": {
+                      "type": "integer",
+                      "description": "Free credit for /patch_analysis"
+                    },
+                    "acredit$": {
+                      "type": "integer",
+                      "description": "Paid credit for /patch_analysis"
+                    },
+                    "credit3": {
+                      "type": "integer",
+                      "description": "Count for 3-month credit for Macro Site"
+                    },
+                    "credit12": {
+                      "type": "integer",
+                      "description": "Count for 12-month credit for Macro Site"
+                    },
+                    "credit36": {
+                      "type": "integer",
+                      "description": "Count for 36-month credit for Macro Site"
+                    },
+                    "ucredit3": {
+                      "type": "integer",
+                      "description": "Count for 3-months credit for MicroPOP Site"
+                    },
+                    "ucredit12": {
+                      "type": "integer",
+                      "description": "Count for 12-month credit for MicroPOP Site"
+                    },
+                    "ucredit36": {
+                      "type": "integer",
+                      "description": "Count for 36-month credit for MicroPOP Site"
+                    },
+                    "ecredit1": {
+                      "type": "integer",
+                      "description": "Count for 1-month movable credit for Tower Eval"
+                    },
+                    "ecreditx": {
+                      "type": "integer",
+                      "description": "Count for 1-month fixed credit for Tower Eval"
+                    },
+                    "credit3_60": {
+                      "type": "integer",
+                      "description": "Count for 3-month credit for 60GHz"
+                    },
+                    "credit12_60": {
+                      "type": "integer",
+                      "description": "Count for 12-month credit for 60GHz"
+                    },
+                    "credit36_60": {
+                      "type": "integer",
+                      "description": "Count for 36-month credit for 60GHz"
+                    },
+                    "pcredit12": {
+                      "type": "integer",
+                      "description": "Count for 12-month credit for Pico Site"
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "acredit0": 100,
+                      "acredit$": 5000,
+                      "credit3": 999,
+                      "credit12": 999,
+                      "credit36": 999,
+                      "ecredit1": 999,
+                      "ecreditx": 999,
+                      "pcredit12": 9999,
+                      "ucredit3": 999,
+                      "ucredit12": 999,
+                      "ucredit36": 999
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predictions": {
+      "get": {
+        "summary": "Read predictions",
+        "description": "Fetch active predictions for a project",
+        "tags": [
+          "predictions"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the prediction list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "description": "Number of predictions"
+                    },
+                    "objects": {
+                      "type": "array",
+                      "description": "Array of prediction objects",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category": {
+                            "type": "string",
+                            "description": "either heatmap prediction or towereval prediction",
+                            "enum": [
+                              "heatmap",
+                              "towereval"
+                            ]
+                          },
+                          "id": {
+                            "type": "string",
+                            "description": "UUID of the prediction"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the prediction"
+                          },
+                          "site_id": {
+                            "type": "string",
+                            "description": "UUID of prediction's site"
+                          },
+                          "site_name": {
+                            "type": "string",
+                            "description": "Name of prediction's site"
+                          },
+                          "submitted": {
+                            "type": "string",
+                            "description": "Submission time of prediction"
+                          },
+                          "radios": {
+                            "type": "array",
+                            "description": "Array of radios included",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "antenna": {
+                                  "type": "string",
+                                  "description": "UUID of the antenna"
+                                },
+                                "azimuth": {
+                                  "type": "number",
+                                  "description": "Horizontal bearing of antenna peak of beam"
+                                },
+                                "foliage_tuning": {
+                                  "type": "number",
+                                  "description": "User NLOS Tuning"
+                                },
+                                "frequency(ghz)": {
+                                  "type": "number",
+                                  "description": "Frequency value of the radio",
+                                  "format": "float"
+                                },
+                                "height(m)": {
+                                  "type": "string",
+                                  "description": "Height of the radio above ground level"
+                                },
+                                "height_rooftop(m)": {
+                                  "type": "string",
+                                  "description": "Height of the radio above clutter level"
+                                },
+                                "id": {
+                                  "type": "string",
+                                  "description": "UUID of the radio"
+                                },
+                                "lat": {
+                                  "type": "number",
+                                  "description": "Latitude of the radio",
+                                  "format": "float",
+                                  "minimum": -90.0,
+                                  "maximum": 90.0
+                                },
+                                "lon": {
+                                  "type": "number",
+                                  "description": "Longitude of the radio",
+                                  "format": "float",
+                                  "minimum": -180.0,
+                                  "maximum": 180.0
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "description": "Name of the radio"
+                                },
+                                "radius(m)": {
+                                  "type": "string",
+                                  "description": "Range of the prediction from the radio"
+                                },
+                                "sm_gain(dbi)": {
+                                  "type": "string",
+                                  "description": "Antenna gain"
+                                },
+                                "tilt": {
+                                  "type": "string",
+                                  "description": "Mechanical tilt of the radio"
+                                },
+                                "txclearance(m)": {
+                                  "type": "string",
+                                  "description": "Radius around the radio where any obstructions are ignored"
+                                },
+                                "txpower(dbm)": {
+                                  "type": "string",
+                                  "description": "Transmit power of the radio"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "count": 1,
+                      "objects": [
+                        {
+                          "category": "heatmap",
+                          "id": "74b48f54-4dd5-4628-b253-02f8d835106f",
+                          "name": "My Prediction 1",
+                          "radios": [
+                            {
+                              "antenna": "b7eb5e25-2151-4a24-8091-51813713b31b",
+                              "azimuth": 0,
+                              "foliage_tuning": 0,
+                              "frequency(ghz)": 2.45,
+                              "height(m)": 6.1,
+                              "height_rooftop(m)": 0,
+                              "id": "3d4e3261-823a-466e-9ed5-dd21cf7e08b5",
+                              "lat": 33.87194,
+                              "lon": -98.412177,
+                              "name": "Radio-001",
+                              "radius(m)": 320,
+                              "sm_gain(dbi)": 20,
+                              "tilt": 0,
+                              "txclearance(m)": 9.14,
+                              "txpower(dbm)": 28.5
+                            }
+                          ],
+                          "site_id": "a143c067-65bf-4190-bc35-956297dd26f1",
+                          "site_name": "My Site 1",
+                          "submitted": "Mon, 17 Mar 2025 05:24:13 GMT"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Submit prediction",
+        "description": "Submit a prediction to this project",
+        "tags": [
+          "predictions"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "name of the prediction"
+                  },
+                  "subscribers": {
+                    "type": "string",
+                    "description": "Comma-separated email addresses to receive prediction completion information"
+                  },
+                  "radio_list": {
+                    "type": "array",
+                    "description": "Array of radios' UUIDs",
+                    "items": {
+                      "type": "string",
+                      "description": "UUID of radio"
+                    }
+                  },
+                  "install_height": {
+                    "type": "integer",
+                    "description": "SM/CPE install height in feet between 0-329 ft",
+                    "minimum": 0,
+                    "maximum": 329
+                  },
+                  "install_reference": {
+                    "type": "string",
+                    "description": "Install Reference, must be 'Clutter' or 'Ground'",
+                    "enum": [
+                      "Clutter",
+                      "Ground"
+                    ]
+                  },
+                  "los_only": {
+                    "type": "boolean",
+                    "description": "Applicable for MicroPOP sites. When set to true, it allows to run beyond the 5km/3.1mi max by turning off the NLOS calculations and running a LOS-only prediction.",
+                    "default": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "radio_list"
+                ]
+              },
+              "examples": {
+                "Regular Submission": {
+                  "value": {
+                    "name": "My Prediction",
+                    "radio_list": [
+                      "0e620bbf-f5e4-40b4-8afc-604100a2c302",
+                      "a143c067-65bf-4190-bc35-956297dd26f1"
+                    ]
+                  }
+                },
+                "Tower Eval Submission": {
+                  "value": {
+                    "name": "My Prediction",
+                    "install_height": 10,
+                    "install_reference": "Ground",
+                    "radio_list": [
+                      "1e620bbf-f5e4-40b4-8afc-604100a2c302",
+                      "b143c067-65bf-4190-bc35-956297dd26f1"
+                    ]
+                  }
+                },
+                "MicroPOP LOS Only Submission": {
+                  "value": {
+                    "name": "My Prediction",
+                    "los_only": true,
+                    "radio_list": [
+                      "1e620bbf-f5e4-40b4-8afc-604100a2c302",
+                      "b143c067-65bf-4190-bc35-956297dd26f1"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully submitted the prediction.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The UUID for the new site"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "POST Response": {
+                    "value": {
+                      "id": "df461b62-aa55-4769-284a-2acd61abffa1",
+                      "response": "Prediction submitted."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Invalid Name": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Name cannot be blank and can contain only letters, numbers and (-_|@/ ) [parentheses included]"
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predictions/jobmanagement": {
+      "get": {
+        "summary": "Show Job Management",
+        "description": "Provides details of predictions that have been submitted.",
+        "tags": [
+          "predictions"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the prediction list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "description": "Number of predictions"
+                    },
+                    "objects": {
+                      "type": "array",
+                      "description": "Array of prediction objects",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category": {
+                            "type": "string",
+                            "description": "either heatmap prediction or towereval prediction"
+                          },
+                          "estimated": {
+                            "type": "string",
+                            "description": "Estimated/Actual completion time of prediction",
+                            "format": "date-time"
+                          },
+                          "id": {
+                            "type": "string",
+                            "description": "UUID of the prediction"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the prediction"
+                          },
+                          "site_id": {
+                            "type": "string",
+                            "description": "UUID of prediction's site"
+                          },
+                          "site_name": {
+                            "type": "string",
+                            "description": "Name of prediction's site"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Status of prediction"
+                          },
+                          "submitted": {
+                            "type": "string",
+                            "description": "Submission time of prediction",
+                            "format": "date-time"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "count": 1,
+                      "objects": [
+                        {
+                          "category": "heatmap",
+                          "estimated": "Tue, 17 Mar 2025 15:48:01 GMT",
+                          "id": "74b48f54-4dd5-4628-b253-02f8d835106f",
+                          "name": "My Prediction 1",
+                          "site_name": "My Site 1",
+                          "status": "success",
+                          "submitted": "Mon, 17 Mar 2025 05:24:13 GMT"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prediction/{prediction_id}/rename": {
+      "patch": {
+        "summary": "Rename prediction",
+        "description": "Update prediction's name",
+        "tags": [
+          "predictions"
+        ],
+        "parameters": [
+          {
+            "name": "prediction_id",
+            "in": "path",
+            "description": "The ID of the prediction to be deleted",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "New name for the prediction"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully renamed the prediction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals success)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "PATCH Response": {
+                    "value": {
+                      "status": "success"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing name": {
+                    "value": {
+                      "status": "failure",
+                      "response": "New name for prediction not provided."
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prediction/{prediction_id}": {
+      "delete": {
+        "summary": "Delete a prediction",
+        "description": "Delete prediction from this project",
+        "tags": [
+          "predictions"
+        ],
+        "parameters": [
+          {
+            "name": "prediction_id",
+            "in": "path",
+            "description": "The ID of the prediction to be deleted",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully deleted the prediction",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals success)"
+                    }
+                  }
+                },
+                "examples": {
+                  "DELETE Response": {
+                    "value": {
+                      "status": "success"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure",
+                      "response": "An error occurred."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prequal/patch_analysis": {
+      "post": {
+        "summary": "Search an area for coverage",
+        "description": "Provide statistics on whether a given location is covered or not.\n\nThis endpoint offers 100 free credits every month. To use it beyond that point, you will need to purchase credits.\n\nWe offer 5,000 credits for $250 through part number HT-SUB-API-5K.\n",
+        "tags": [
+          "prequal"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "description": "Latitude of the location of interest",
+                    "format": "float",
+                    "minimum": -90.0,
+                    "maximum": 90.0
+                  },
+                  "lon": {
+                    "type": "number",
+                    "description": "Longitude of the location of interest",
+                    "format": "float",
+                    "minimum": -180.0,
+                    "maximum": 180.0
+                  },
+                  "patch_radius(m)": {
+                    "type": "integer",
+                    "description": "The patch radius (in metres). Default 10",
+                    "minimum": 1,
+                    "maximum": 60
+                  },
+                  "max_distance(m)": {
+                    "type": "integer",
+                    "description": "Maximum distance to consider (in metres). Default 30000",
+                    "minimum": 1,
+                    "maximum": 30000
+                  },
+                  "prop_mode": {
+                    "type": "string",
+                    "description": "Propagation Selection. \"los\"/\"nlos\". Default \"nlos\"",
+                    "enum": [
+                      "los",
+                      "nlos"
+                    ]
+                  },
+                  "micro_los_mode": {
+                    "type": "string",
+                    "description": "MicroLOS Mode. \"on\"/\"off\"/\"mixed\". Default \"off\"",
+                    "enum": [
+                      true,
+                      false,
+                      "mixed"
+                    ]
+                  },
+                  "signal_cutoff(dBm)": {
+                    "type": "integer",
+                    "description": "Minimum RSL to consider (-dBm). Default -100",
+                    "minimum": -100,
+                    "maximum": -40
+                  },
+                  "height_above_clutter(m)": {
+                    "type": "number",
+                    "description": "Height for the SM calculation, above clutter (DSM) in metres. Default -1",
+                    "format": "float",
+                    "minimum": -1.0,
+                    "maximum": 80.0
+                  },
+                  "height_above_ground(m)": {
+                    "type": "number",
+                    "description": "Height for the SM calculation, above ground (DTM) in metres. Default -1",
+                    "format": "float",
+                    "minimum": -1.0,
+                    "maximum": 80.0
+                  },
+                  "report_signal_percentile(pct)": {
+                    "type": "integer",
+                    "description": "Find the signal strength (dBm) where report_signal_percentile % pixels are equal to or greater the signal strength. Default 1",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "radiolist": {
+                    "type": "array",
+                    "description": "List of radios' UUIDs to process",
+                    "items": {
+                      "type": "string",
+                      "description": "UUID of radio"
+                    }
+                  }
+                },
+                "required": [
+                  "lat",
+                  "lon"
+                ]
+              },
+              "examples": {
+                "All Radios": {
+                  "value": {
+                    "lat": 35.039577,
+                    "lon": -97.949822,
+                    "patch_radius(m)": 20,
+                    "max_distance(m)": 13000,
+                    "prop_mode": "nlos",
+                    "micro_los_mode": "mixed",
+                    "signal_cutoff(dBm)": -76,
+                    "height_above_clutter(m)": 4,
+                    "height_above_ground(m)": 10,
+                    "report_signal_percentile(pct)": 98
+                  }
+                },
+                "User Provided Radio List": {
+                  "value": {
+                    "lat": 35.039577,
+                    "lon": -97.949822,
+                    "patch_radius(m)": 20,
+                    "max_distance(m)": 13000,
+                    "prop_mode": "nlos",
+                    "micro_los_mode": "on",
+                    "signal_cutoff(dBm)": -76,
+                    "height_above_clutter(m)": 4,
+                    "height_above_ground(m)": 10,
+                    "report_signal_percentile(pct)": 98,
+                    "radiolist": [
+                      "df461b62-aa55-4769-284a-2acd61abffa1",
+                      "8cb4ed9b-8d59-f140-7de0-aebbcfb3afa3"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the coverage details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "summary": {
+                      "type": "object",
+                      "description": "Summary of the results",
+                      "properties": {
+                        "coverage": {
+                          "type": "object",
+                          "description": "Most los and nlos coverage through a radio",
+                          "properties": {
+                            "los": {
+                              "type": "object",
+                              "allOf": [
+                                {
+                                  "$ref": "#/components/schemas/smheat.radioCoverage"
+                                }
+                              ]
+                            },
+                            "nlos": {
+                              "type": "object",
+                              "allOf": [
+                                {
+                                  "$ref": "#/components/schemas/smheat.radioCoverage"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "strongest": {
+                          "type": "object",
+                          "description": "Best los and nlos coverage through a radio",
+                          "properties": {
+                            "los": {
+                              "type": "object",
+                              "allOf": [
+                                {
+                                  "$ref": "#/components/schemas/smheat.radioCoverage"
+                                }
+                              ]
+                            },
+                            "nlos": {
+                              "type": "object",
+                              "allOf": [
+                                {
+                                  "$ref": "#/components/schemas/smheat.radioCoverage"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "sites": {
+                      "type": "array",
+                      "description": "Results for all sites and radios.",
+                      "items": {
+                        "type": "object",
+                        "description": "Provides the coverage information for a site.",
+                        "properties": {
+                          "id": {
+                            "description": "The uuid for the site.",
+                            "type": "string"
+                          },
+                          "name": {
+                            "description": "Name for this site.",
+                            "type": "string"
+                          },
+                          "radios": {
+                            "description": "List of radios with their coverage results.",
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "description": "The uuid for the radio.",
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "description": "The name for the radio.",
+                                  "type": "string"
+                                },
+                                "los": {
+                                  "type": "object",
+                                  "description": "LOS results (coverage, signal strength) for the radio.",
+                                  "allOf": [
+                                    {
+                                      "$ref": "#/components/schemas/smheat.radioResult"
+                                    }
+                                  ]
+                                },
+                                "nlos": {
+                                  "type": "object",
+                                  "description": "NLOS results (coverage, signal strength) for the radio.",
+                                  "allOf": [
+                                    {
+                                      "$ref": "#/components/schemas/smheat.radioResult"
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Covered": {
+                    "value": {
+                      "summary": {
+                        "coverage": {
+                          "los": {
+                            "radio": "558f968e-3d52-42c3-9a87-010e1b700dca",
+                            "radioname": "Radio-001",
+                            "site": "62a0807d-39f9-4e38-9c80-93d2e6bb2afe",
+                            "sitename": "Site-002",
+                            "signal_strength(dBm)": -53,
+                            "coverage(pct)": 10.18
+                          },
+                          "nlos": {
+                            "radio": "eae220f3-ee0c-407d-815b-e2ae03660401",
+                            "radioname": "Radio-008",
+                            "site": "f63b3c72-91a4-4f83-b5f8-c45e631634ed",
+                            "sitename": "Site-003",
+                            "signal_strength(dBm)": -38,
+                            "coverage(pct)": 100
+                          }
+                        },
+                        "strongest": {
+                          "los": {
+                            "radio": "f069a2d4-d2af-4842-8342-016969178ef1",
+                            "radioname": "Radio-006",
+                            "site": "62a0807d-39f9-4e38-9c80-93d2e6bb2afe",
+                            "sitename": "Site-002",
+                            "signal_strength(dBm)": -39,
+                            "coverage(pct)": 7.72
+                          },
+                          "nlos": {
+                            "radio": "eae220f3-ee0c-407d-815b-e2ae03660401",
+                            "radioname": "Radio-008",
+                            "site": "f63b3c72-91a4-4f83-b5f8-c45e631634ed",
+                            "sitename": "Site-003",
+                            "signal_strength(dBm)": -38,
+                            "coverage(pct)": 100
+                          }
+                        }
+                      },
+                      "sites": [
+                        {
+                          "id": "6dc6423d-1bfb-43ec-b781-cbe21a161563",
+                          "name": "Site-001",
+                          "radios": [
+                            {
+                              "id": "b6e4f134-1fc2-4bb1-81a8-d77e8030f817",
+                              "name": "Radio-001",
+                              "los": {
+                                "coverage(pct)": 0,
+                                "signal_strength(dBm)": -255
+                              },
+                              "nlos": {
+                                "coverage(pct)": 3.5,
+                                "signal_strength(dBm)": -75
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "62a0807d-39f9-4e38-9c80-93d2e6bb2afe",
+                          "name": "Site-002",
+                          "radios": [
+                            {
+                              "id": "4183c882-bb22-4032-a00a-4f56f14e6526",
+                              "name": "Radio-010",
+                              "los": {
+                                "coverage(pct)": 5.49,
+                                "signal_strength(dBm)": -53
+                              },
+                              "nlos": {
+                                "coverage(pct)": 0,
+                                "signal_strength(dBm)": -255
+                              }
+                            },
+                            {
+                              "id": "558f968e-3d52-42c3-9a87-010e1b700dca",
+                              "name": "Radio-002",
+                              "los": {
+                                "coverage(pct)": 10.18,
+                                "signal_strength(dBm)": -53
+                              },
+                              "nlos": {
+                                "coverage(pct)": 100,
+                                "signal_strength(dBm)": -53
+                              }
+                            },
+                            {
+                              "id": "f069a2d4-d2af-4842-8342-016969178ef1",
+                              "name": "Radio-006",
+                              "los": {
+                                "coverage(pct)": 7.72,
+                                "signal_strength(dBm)": -39
+                              },
+                              "nlos": {
+                                "coverage(pct)": 100,
+                                "signal_strength(dBm)": -39
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "f63b3c72-91a4-4f83-b5f8-c45e631634ed",
+                          "name": "Site-003",
+                          "radios": [
+                            {
+                              "id": "508a0631-c96b-4b27-b6e8-ffc542e186bc",
+                              "name": "Radio-004",
+                              "los": {
+                                "coverage(pct)": 0.32,
+                                "signal_strength(dBm)": -255
+                              },
+                              "nlos": {
+                                "coverage(pct)": 100,
+                                "signal_strength(dBm)": -51
+                              }
+                            },
+                            {
+                              "id": "73dd1196-3e01-4fa4-85ff-b7fc6bea2dbd",
+                              "name": "Radio-001",
+                              "los": {
+                                "coverage(pct)": 0.32,
+                                "signal_strength(dBm)": -255
+                              },
+                              "nlos": {
+                                "coverage(pct)": 100,
+                                "signal_strength(dBm)": -55
+                              }
+                            },
+                            {
+                              "id": "eae220f3-ee0c-407d-815b-e2ae03660401",
+                              "name": "Radio-008",
+                              "los": {
+                                "coverage(pct)": 0,
+                                "signal_strength(dBm)": -255
+                              },
+                              "nlos": {
+                                "coverage(pct)": 100,
+                                "signal_strength(dBm)": -38
+                              }
+                            },
+                            {
+                              "id": "f8058eb2-c726-420f-93bd-96db15b4d3b2",
+                              "name": "Radio-005",
+                              "los": {
+                                "coverage(pct)": 0,
+                                "signal_strength(dBm)": -255
+                              },
+                              "nlos": {
+                                "coverage(pct)": 100,
+                                "signal_strength(dBm)": -42
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "response": {
+                      "type": "string",
+                      "description": "A descriptive error message."
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Status message (typically 'failure')."
+                    }
+                  }
+                },
+                "examples": {
+                  "Insufficient credits": {
+                    "value": {
+                      "response": "Insufficient credits.",
+                      "status": "failure"
+                    }
+                  },
+                  "No towers found within range": {
+                    "value": {
+                      "response": "No towers found within range",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid/Missing Latitude": {
+                    "value": {
+                      "response": "Invalid/Missing value for latitude (lat).",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid/Missing Longitude": {
+                    "value": {
+                      "response": "Invalid/Missing value for longitude (lon).",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid height_above_ground(m)": {
+                    "value": {
+                      "response": "Invalid value for height_above_ground(m), should be a numeric value in the range [0, 80], -1 to disable it.",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid height_above_clutter(m)": {
+                    "value": {
+                      "response": "Invalid value for height_above_clutter(m), should be a numeric value in the range [0, 80]. -1 to disable it.",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid patch_radius(m)": {
+                    "value": {
+                      "response": "Invalid value for patch_radius(m), should be a numeric value in the range [1, 60].",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid max_distance(m)": {
+                    "value": {
+                      "response": "Invalid value for max_distance(m), should be a numeric value in the range [1, 30000].",
+                      "status": "failure"
+                    }
+                  },
+                  "No height value provided": {
+                    "value": {
+                      "response": "At least one of the height values should be provided.",
+                      "status": "failure"
+                    }
+                  },
+                  "Both height values provided as -1": {
+                    "value": {
+                      "response": "At least one of the height values should be positive.",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid prop_mode": {
+                    "value": {
+                      "response": "Invalid value for prop_mode, should be 'los' or 'nlos'",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid report_signal_percentile(pct)": {
+                    "value": {
+                      "response": "Invalid value for report_signal_percentile(pct), should be an integer in the range [1, 100].",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid type for radiolist": {
+                    "value": {
+                      "response": "radiolist should be an array.",
+                      "status": "failure"
+                    }
+                  },
+                  "Empty radiolist": {
+                    "value": {
+                      "response": "radiolist should not be empty.",
+                      "status": "failure"
+                    }
+                  },
+                  "Radio from an inactive site": {
+                    "value": {
+                      "response": "Radio is expired now.",
+                      "status": "failure"
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "response": "An error occurred.",
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unreachable server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "response": {
+                      "type": "string",
+                      "description": "A descriptive error message."
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Status message (typically 'failure')."
+                    }
+                  }
+                },
+                "examples": {
+                  "Unreachable server": {
+                    "value": {
+                      "response": "Failed after retries. Please try again later.",
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prequal/building_analysis": {
+      "post": {
+        "summary": "Search a rooftop for coverage. (Dependent on the rooftop existing in our database.)",
+        "description": "Provide statistics on whether a given rooftop is covered or not.",
+        "tags": [
+          "prequal"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "description": "Latitude of the location of interest",
+                    "format": "float",
+                    "minimum": -90.0,
+                    "maximum": 90.0
+                  },
+                  "lon": {
+                    "type": "number",
+                    "description": "Longitude of the location of interest",
+                    "format": "float",
+                    "minimum": -180.0,
+                    "maximum": 180.0
+                  },
+                  "height_above_clutter(ft)": {
+                    "type": "integer",
+                    "description": "Height for the SM calculation (0-255), above clutter (DSM) in feet. Default -1"
+                  },
+                  "height_above_ground(ft)": {
+                    "type": "integer",
+                    "description": "Height for the SM calculation (0-255), above ground (DTM) in feet. Default -1"
+                  }
+                },
+                "required": [
+                  "lat",
+                  "lon"
+                ]
+              },
+              "examples": {
+                "Both Heights": {
+                  "value": {
+                    "lat": 35.001059,
+                    "lon": -97.948424,
+                    "height_above_clutter(ft)": 4,
+                    "height_above_ground(ft)": 10
+                  }
+                },
+                "Only Height Above Clutter": {
+                  "value": {
+                    "lat": 35.001059,
+                    "lon": -97.948424,
+                    "height_above_clutter(ft)": 4,
+                    "height_above_ground(ft)": -1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the coverage details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "summary": {
+                      "type": "object",
+                      "description": "summary of max los and nlos signal",
+                      "properties": {
+                        "los": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "Name of the prediction"
+                            },
+                            "prediction_id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "description": "Unique identifier for the prediction with best signal level."
+                            },
+                            "signal_strength(dBm)": {
+                              "type": "number",
+                              "description": "Best LOS signal level."
+                            }
+                          }
+                        },
+                        "nlos": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "Name of the prediction"
+                            },
+                            "prediction_id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "description": "Unique identifier for the prediction with best signal level."
+                            },
+                            "signal_strength(dBm)": {
+                              "type": "number",
+                              "description": "Best NLOS signal level."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "coverage": {
+                      "type": "array",
+                      "description": "Array of predictions covering the location",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "Unique identifier for the prediction."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the prediction"
+                          },
+                          "max_los": {
+                            "type": "number",
+                            "description": "Best LOS signal level."
+                          },
+                          "max_nlos": {
+                            "type": "number",
+                            "description": "Best NLOS signal level."
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Covered": {
+                    "value": {
+                      "summary": {
+                        "los": {
+                          "prediction_id": "f015ef59-d63b-463e-83b1-94fa184af571",
+                          "name": "Prediction 1",
+                          "signal_strength(dBm)": -44
+                        },
+                        "nlos": {
+                          "prediction_id": "f015ef59-d63b-463e-83b1-94fa184af571",
+                          "name": "Prediction 1",
+                          "signal_strength(dBm)": -44
+                        }
+                      },
+                      "coverage": [
+                        {
+                          "id": "f015ef59-d63b-463e-83b1-94fa184af571",
+                          "name": "Prediction 1",
+                          "max_los": -44,
+                          "max_nlos": -44
+                        },
+                        {
+                          "id": "2aff427c-0757-46b7-83c8-165d9933948c",
+                          "name": "Prediction 2",
+                          "max_los": -47,
+                          "max_nlos": -47
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "response": {
+                      "type": "string",
+                      "description": "A descriptive error message."
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Status message (typically 'failure')."
+                    }
+                  }
+                },
+                "examples": {
+                  "No buildings found": {
+                    "value": {
+                      "response": "No buildings found.",
+                      "status": "failure"
+                    }
+                  },
+                  "No predictions found": {
+                    "value": {
+                      "response": "No predictions found.",
+                      "status": "failure"
+                    }
+                  },
+                  "No coverage found": {
+                    "value": {
+                      "response": "No coverage found.",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid/Missing Latitude": {
+                    "value": {
+                      "response": "Invalid/Missing value for latitude (lat).",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid/Missing Longitude": {
+                    "value": {
+                      "response": "Invalid/Missing value for longitude (lon).",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid height_above_ground(ft)": {
+                    "value": {
+                      "response": "Invalid value for height_above_ground(ft).",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid height_above_clutter(ft)": {
+                    "value": {
+                      "response": "Invalid value for height_above_clutter(ft).",
+                      "status": "failure"
+                    }
+                  },
+                  "No height value provided": {
+                    "value": {
+                      "response": "At least one of the height values should be provided.",
+                      "status": "failure"
+                    }
+                  },
+                  "Both height values provided as -1": {
+                    "value": {
+                      "response": "At least one of the height values should be positive.",
+                      "status": "failure"
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "response": "An error occurred.",
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prequal/point_analysis/": {
+      "get": {
+        "summary": "Retrieve site and prediction information relevant to a provided point on the map. (Similar to left-clicking on the map in the UI.)",
+        "description": "Provide receive level and SM height values computed by the generated predictions at the provided location.",
+        "tags": [
+          "prequal"
+        ],
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "description": "Latitude of the location of interest",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "description": "Longitude of the location of interest",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "float"
+            }
+          },
+          {
+            "name": "unit",
+            "in": "query",
+            "description": "The unit of measurement for height and distance values.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "m",
+                "ft"
+              ],
+              "default": "ft"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the information for the provided location.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "clutter": {
+                      "type": "number",
+                      "format": "float",
+                      "description": "Clutter height at the specified point (9999 means no value)."
+                    },
+                    "sites": {
+                      "type": "array",
+                      "description": "An array of nearby sites with their respective predictions.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "distance": {
+                            "type": "number",
+                            "format": "float",
+                            "description": "Distance from the analysis point to the site."
+                          },
+                          "site_id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "Unique identifier for the site."
+                          },
+                          "site_name": {
+                            "type": "string",
+                            "description": "Name of the site."
+                          },
+                          "predictions": {
+                            "type": "array",
+                            "description": "List of predictions for the site providing coverage.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "prediction_id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "description": "Unique identifier for the prediction."
+                                },
+                                "prediction_name": {
+                                  "type": "string",
+                                  "description": "Name of the prediction model."
+                                },
+                                "los_height": {
+                                  "type": "number",
+                                  "format": "float",
+                                  "description": "Required Line-of-Sight (LOS) height (above clutter) (9999 means no value)."
+                                },
+                                "los_signal": {
+                                  "type": "integer",
+                                  "description": "Signal strength for LOS (-255 means no signal)."
+                                },
+                                "nlos_heights": {
+                                  "type": "object",
+                                  "description": "Required heights (above ground) for various Non-Line-of-Sight (NLOS) signal strengths.",
+                                  "additionalProperties": {
+                                    "type": "number",
+                                    "format": "float",
+                                    "description": "Heights for various signal levels between -90 to -42 (9999 means no value)."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "clutter": 10,
+                  "sites": [
+                    {
+                      "distance": 0.04,
+                      "site_id": "f63b3c72-91a4-4f83-b5f8-c45e631634ed",
+                      "site_name": "Site 1",
+                      "predictions": [
+                        {
+                          "prediction_id": "f015ef59-d63b-463e-83b1-94fa184af571",
+                          "prediction_name": "Chickasha-003-3GHz",
+                          "los_height": 23,
+                          "los_signal": -59,
+                          "nlos_heights": {
+                            "-42": 9999,
+                            "-48": 9999,
+                            "-54": 9999,
+                            "-60": 33,
+                            "-66": 29,
+                            "-72": 20,
+                            "-78": 13,
+                            "-84": 0,
+                            "-90": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "Status message (typically 'forbidden')."
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error, such as a missing required parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "response": {
+                      "type": "string",
+                      "description": "A descriptive error message."
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Status message (typically 'failure')."
+                    }
+                  }
+                },
+                "examples": {
+                  "Invalid/Missing Latitude": {
+                    "value": {
+                      "response": "Invalid/Missing value for latitude (lat).",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid/Missing Longitude": {
+                    "value": {
+                      "response": "Invalid/Missing value for longitude (lon).",
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid Unit": {
+                    "value": {
+                      "response": "Invalid value for unit, should be 'ft' or 'm'.",
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/radios/{site_id}": {
+      "get": {
+        "summary": "Read Radios",
+        "description": "Fetch radios for a site",
+        "tags": [
+          "radios"
+        ],
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "description": "The ID of the site for which radios are to be fetched",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the radio list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "description": "Number of radios"
+                    },
+                    "objects": {
+                      "type": "array",
+                      "description": "Array of radio objects",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "UUID of the radio"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the radio"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "count": 1,
+                      "objects": [
+                        {
+                          "id": "edbe1b80-5751-448f-bfae-f1e5d2c6f5ac",
+                          "name": "My Radio 1"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/radio/{site_id}": {
+      "post": {
+        "summary": "Create Radio",
+        "description": "Add a radio to this site",
+        "tags": [
+          "radios"
+        ],
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "description": "The ID of the site for which radios are to be fetched",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "antenna": {
+                    "type": "string",
+                    "description": "UUID of the antenna"
+                  },
+                  "azimuth": {
+                    "type": "number",
+                    "description": "Horizontal bearing of antenna peak of beam"
+                  },
+                  "foliage_tuning": {
+                    "type": "number",
+                    "description": "User NLOS Tuning"
+                  },
+                  "frequency(ghz)": {
+                    "type": "number",
+                    "description": "Frequency value of the radio",
+                    "format": "float"
+                  },
+                  "height(m)": {
+                    "type": "string",
+                    "description": "Height of the radio above ground level"
+                  },
+                  "height_rooftop(m)": {
+                    "type": "string",
+                    "description": "Height of the radio above clutter level"
+                  },
+                  "lat": {
+                    "type": "number",
+                    "description": "Latitude of the radio. When not provided, it is inherited from the site.",
+                    "format": "float"
+                  },
+                  "lon": {
+                    "type": "number",
+                    "description": "Longitude of the radio. When not provided, it is inherited from the site.",
+                    "format": "float"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the radio. When not provided, it is auto-computed."
+                  },
+                  "radius(m)": {
+                    "type": "string",
+                    "description": "Range of the prediction from the radio"
+                  },
+                  "sm_gain(dbi)": {
+                    "type": "string",
+                    "description": "Antenna gain"
+                  },
+                  "tilt": {
+                    "type": "string",
+                    "description": "Mechanical tilt of the radio"
+                  },
+                  "txclearance(m)": {
+                    "type": "string",
+                    "description": "Radius around the radio where any obstructions are ignored"
+                  },
+                  "txpower(dbm)": {
+                    "type": "string",
+                    "description": "Transmit power of the radio"
+                  }
+                },
+                "required": [
+                  "antenna",
+                  "azimuth",
+                  "foliage_tuning",
+                  "frequency(ghz)",
+                  "height(m)",
+                  "height_rooftop(m)",
+                  "radius(m)",
+                  "sm_gain(dbi)",
+                  "tilt",
+                  "txclearance(m)",
+                  "txpower(dbm)"
+                ]
+              },
+              "examples": {
+                "Create Radio": {
+                  "value": {
+                    "antenna": "c0a42308-c084-42b6-bed9-9b23ef442308",
+                    "azimuth": 0,
+                    "foliage_tuning": 0,
+                    "frequency(ghz)": 5.8,
+                    "height(m)": 45,
+                    "height_rooftop(m)": 0,
+                    "lat": 34.615136,
+                    "lon": -98.549208,
+                    "radius(m)": 12874.752,
+                    "sm_gain(dbi)": 20,
+                    "tilt": 0,
+                    "txclearance(m)": 9.144,
+                    "txpower(dbm)": 18
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully created radio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The UUID for the new site"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "POST Response": {
+                    "value": {
+                      "id": "df461b62-aa55-4769-284a-2acd61abffa1",
+                      "response": "Radio Created."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Please review your API request."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/radio/{radio_id}": {
+      "get": {
+        "summary": "Read Radio Details",
+        "description": "Fetch radio configuration",
+        "tags": [
+          "radios"
+        ],
+        "parameters": [
+          {
+            "name": "radio_id",
+            "in": "path",
+            "description": "The ID of the radio for which details are to be fetched",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the radio configuration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "antenna": {
+                      "type": "string",
+                      "description": "UUID of the antenna"
+                    },
+                    "azimuth": {
+                      "type": "number",
+                      "description": "Horizontal bearing of antenna peak of beam"
+                    },
+                    "created": {
+                      "type": "string",
+                      "description": "Creation time of the radio",
+                      "format": "date-time"
+                    },
+                    "foliage_tuning": {
+                      "type": "number",
+                      "description": "User NLOS Tuning"
+                    },
+                    "frequency(ghz)": {
+                      "type": "number",
+                      "description": "Frequency value of the radio",
+                      "format": "float"
+                    },
+                    "height(m)": {
+                      "type": "string",
+                      "description": "Height of the radio above ground level"
+                    },
+                    "height_rooftop(m)": {
+                      "type": "string",
+                      "description": "Height of the radio above clutter level"
+                    },
+                    "lat": {
+                      "type": "number",
+                      "description": "Latitude of the radio",
+                      "format": "float"
+                    },
+                    "lon": {
+                      "type": "number",
+                      "description": "Longitude of the radio",
+                      "format": "float"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Name of the radio"
+                    },
+                    "radius(m)": {
+                      "type": "string",
+                      "description": "Range of the prediction from the radio"
+                    },
+                    "site_id": {
+                      "type": "string",
+                      "description": "UUID of the site"
+                    },
+                    "sm_gain(dbi)": {
+                      "type": "string",
+                      "description": "Antenna gain"
+                    },
+                    "tilt": {
+                      "type": "string",
+                      "description": "Mechanical tilt of the radio"
+                    },
+                    "txclearance(m)": {
+                      "type": "string",
+                      "description": "Radius around the radio where any obstructions are ignored"
+                    },
+                    "txpower(dbm)": {
+                      "type": "string",
+                      "description": "Transmit power of the radio"
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "antenna": "4b6b2308-c0a4-42b6-bed9-9b23ef4819a6",
+                      "azimuth": 0,
+                      "created": "Mon, 17 Mar 2025 05:47:11 GMT",
+                      "foliage_tuning": 0,
+                      "frequency(ghz)": 5.8,
+                      "height(m)": 45,
+                      "height_rooftop(m)": 0,
+                      "lat": 33.676767,
+                      "lon": -98.545454,
+                      "name": "My Radio 1",
+                      "radius(m)": 12874.752,
+                      "site_id": "872ab758-a802-418f-bddf-601e223ac07e",
+                      "sm_gain(dbi)": 20,
+                      "tilt": 0,
+                      "txclearance(m)": 9.144,
+                      "txpower(dbm)": 18
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  },
+                  "Invalid UUID": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Radio not found."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update Radio",
+        "description": "Update radio configuration",
+        "tags": [
+          "radios"
+        ],
+        "parameters": [
+          {
+            "name": "radio_id",
+            "in": "path",
+            "description": "The ID of the radio to be updated",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "antenna": {
+                    "type": "string",
+                    "description": "UUID of the antenna"
+                  },
+                  "azimuth": {
+                    "type": "number",
+                    "description": "Horizontal bearing of antenna peak of beam"
+                  },
+                  "foliage_tuning": {
+                    "type": "number",
+                    "description": "User NLOS Tuning"
+                  },
+                  "frequency(ghz)": {
+                    "type": "number",
+                    "description": "Frequency value of the radio",
+                    "format": "float"
+                  },
+                  "height(m)": {
+                    "type": "string",
+                    "description": "Height of the radio above ground level"
+                  },
+                  "height_rooftop(m)": {
+                    "type": "string",
+                    "description": "Height of the radio above clutter level"
+                  },
+                  "lat": {
+                    "type": "number",
+                    "description": "Latitude of the radio",
+                    "format": "float"
+                  },
+                  "lon": {
+                    "type": "number",
+                    "description": "Longitude of the radio",
+                    "format": "float"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the radio"
+                  },
+                  "radius(m)": {
+                    "type": "string",
+                    "description": "Range of the prediction from the radio"
+                  },
+                  "sm_gain(dbi)": {
+                    "type": "string",
+                    "description": "Antenna gain"
+                  },
+                  "tilt": {
+                    "type": "string",
+                    "description": "Mechanical tilt of the radio"
+                  },
+                  "txclearance(m)": {
+                    "type": "string",
+                    "description": "Radius around the radio where any obstructions are ignored"
+                  },
+                  "txpower(dbm)": {
+                    "type": "string",
+                    "description": "Transmit power of the radio"
+                  }
+                },
+                "required": [
+                  "antenna",
+                  "azimuth",
+                  "foliage_tuning",
+                  "frequency(ghz)",
+                  "height(m)",
+                  "height_rooftop(m)",
+                  "radius(m)",
+                  "sm_gain(dbi)",
+                  "tilt",
+                  "txclearance(m)",
+                  "txpower(dbm)"
+                ]
+              },
+              "examples": {
+                "Update Radio": {
+                  "value": {
+                    "antenna": "c0a42308-c084-42b6-bed9-9b23ef442308",
+                    "azimuth": 0,
+                    "foliage_tuning": 0,
+                    "frequency(ghz)": 5.8,
+                    "height(m)": 45,
+                    "height_rooftop(m)": 0,
+                    "lat": 34.615136,
+                    "lon": -98.549208,
+                    "radius(m)": 12874.752,
+                    "sm_gain(dbi)": 20,
+                    "tilt": 0,
+                    "txclearance(m)": 9.144,
+                    "txpower(dbm)": 18
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully updated the radio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals success)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "PATCH Response": {
+                    "value": {
+                      "status": "success",
+                      "response": "Radio details updated."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a radio",
+        "description": "Delete this radio",
+        "tags": [
+          "radios"
+        ],
+        "parameters": [
+          {
+            "name": "radio_id",
+            "in": "path",
+            "description": "The ID of the radio to be deleted",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully deleted the radio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals success)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "DELETE Response": {
+                    "value": {
+                      "status": "success",
+                      "response": "Radio deleted."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Please review your API request."
+                    }
+                  },
+                  "Incorrect Radio ID": {
+                    "status": "failure",
+                    "response": "Radio and/or Site not found."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sites": {
+      "get": {
+        "summary": "Read sites",
+        "description": "Fetch active sites for a project",
+        "tags": [
+          "sites"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the sites list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "description": "Number of active sites returned in the results"
+                    },
+                    "objects": {
+                      "type": "array",
+                      "description": "Array of site objects",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Site UUID"
+                          },
+                          "lat": {
+                            "type": "number",
+                            "description": "Site's Latitude",
+                            "format": "float"
+                          },
+                          "lon": {
+                            "type": "number",
+                            "description": "Site's Longitude",
+                            "format": "float"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the Site"
+                          },
+                          "created": {
+                            "type": "string",
+                            "description": "Creation Date of the Site"
+                          },
+                          "expiration": {
+                            "type": "string",
+                            "description": "Expiry Date of the Site"
+                          },
+                          "subscription_start": {
+                            "type": "string",
+                            "description": "Start date of current subscription"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "macro/micro/towereval"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "count": 1,
+                      "objects": [
+                        {
+                          "created": "01-01-2025",
+                          "expiration": "01-01-2028",
+                          "id": "8cb4ed9b-8d59-f140-7de0-aebbcfb3afa3",
+                          "lat": 33.060606,
+                          "lon": -98.545454,
+                          "name": "My Site",
+                          "subscription_start": "01-06-2024",
+                          "type": "macro"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create site",
+        "description": "Add a new site to this project",
+        "tags": [
+          "sites"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Name for the Site"
+                  },
+                  "lat": {
+                    "type": "number",
+                    "description": "Site's Latitude",
+                    "format": "float"
+                  },
+                  "lon": {
+                    "type": "number",
+                    "description": "Site's Longitude",
+                    "format": "float"
+                  },
+                  "credits": {
+                    "type": "string",
+                    "description": "Credit type to be used (refer /credits for list of available credits)"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lat",
+                  "lon",
+                  "credits"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully added the site",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The UUID for the new site"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "POST Response": {
+                    "value": {
+                      "id": "df461b62-aa55-4769-284a-2acd61abffa1",
+                      "response": "Site created."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing parameters": {
+                    "value": {
+                      "response": "Mandatory values are not provided."
+                    }
+                  },
+                  "Invalid coordinates": {
+                    "value": {
+                      "response": "Invalid coordinates."
+                    }
+                  },
+                  "Invalid Location for site placement": {
+                    "value": {
+                      "response": "Site in embargo zone."
+                    }
+                  },
+                  "Insufficient credits": {
+                    "value": {
+                      "response": "Not enough credits to create a site."
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/site/{site_id}": {
+      "patch": {
+        "summary": "Update site",
+        "description": "Update a site for this project",
+        "tags": [
+          "sites"
+        ],
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "description": "The ID of the site to be updated",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Name for the Site"
+                  },
+                  "lat": {
+                    "type": "number",
+                    "description": "Site's Latitude",
+                    "format": "float"
+                  },
+                  "lon": {
+                    "type": "number",
+                    "description": "Site's Longitude",
+                    "format": "float"
+                  },
+                  "sync_radios_location": {
+                    "type": "boolean",
+                    "description": "Update radios' lat/lon to same as site's lat/lon.",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully updated the site",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals success)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "PATCH Response": {
+                    "value": {
+                      "status": "success",
+                      "response": "Site details updated."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Moves more than 100m": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Moves must be within 100m of original location"
+                    }
+                  },
+                  "No correct parameter provided": {
+                    "value": {
+                      "status": "failure",
+                      "response": "No valid parameter to perform the update."
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure",
+                      "response": "An error occurred."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subscriptions": {
+      "get": {
+        "summary": "Read subscriptions",
+        "description": "Fetch active subscriptions for a project",
+        "tags": [
+          "subscriptions"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the subscriptions list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "description": "Number of subscriptions returned in the results"
+                    },
+                    "objects": {
+                      "type": "array",
+                      "description": "Array of subscription objects",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Site UUID"
+                          },
+                          "lat": {
+                            "type": "number",
+                            "description": "Site's Latitude",
+                            "format": "float"
+                          },
+                          "lon": {
+                            "type": "number",
+                            "description": "Site's Longitude",
+                            "format": "float"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the Site"
+                          },
+                          "created": {
+                            "type": "string",
+                            "description": "Creation Date of the Site"
+                          },
+                          "expiration": {
+                            "type": "string",
+                            "description": "Expiry Date of the Site"
+                          },
+                          "subscription_start": {
+                            "type": "string",
+                            "description": "Start date of current subscription"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "macro/micro/towereval fixed/towereval movable"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "active/inactive"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "count": 2,
+                      "objects": [
+                        {
+                          "created": "01-01-2025",
+                          "expiration": "01-01-2028",
+                          "id": "8cb4ed9b-8d59-f140-7de0-aebbcfb3afa3",
+                          "lat": 33.060606,
+                          "lon": -98.545454,
+                          "name": "My Site 1",
+                          "status": "active",
+                          "subscription_start": "01-06-2024",
+                          "type": "macro"
+                        },
+                        {
+                          "created": "01-01-2024",
+                          "expiration": "01-01-2025",
+                          "id": "c8caaf42-b083-4f17-8df5-0f04b4d092ec",
+                          "lat": 34.252525,
+                          "lon": -97.161616,
+                          "name": "My Site 2",
+                          "status": "inactive",
+                          "subscription_start": "01-01-2024",
+                          "type": "micro"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subscription/{site_id}/renew": {
+      "patch": {
+        "summary": "Renew subscription",
+        "description": "Renew subscription for the site",
+        "tags": [
+          "subscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "description": "The ID of the site to be renewed",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "credits": {
+                    "type": "string",
+                    "description": "Credit type to be used (refer /credits for list of available credits)"
+                  }
+                },
+                "required": [
+                  "credits"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully renewed/extended the site's subscription",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "Status message (typically equals success)"
+                    },
+                    "credits": {
+                      "type": "object",
+                      "description": "remaining credits for the project"
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "status": "success",
+                      "credits": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "No Credits": {
+                    "value": {
+                      "response": "Not enough credits to create a site."
+                    }
+                  },
+                  "Incorrect Credits Key": {
+                    "value": {
+                      "response": "Invalid Request."
+                    }
+                  },
+                  "Invalid renewal": {
+                    "value": {
+                      "response": "A non-Tower Eval site cannot be renewed/extended with a Tower Eval credit."
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure",
+                      "response": "An error occurred."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/subscription/{site_id}/terminate": {
+      "patch": {
+        "summary": "Terminate subscription",
+        "description": "Terminate subscription for the site",
+        "tags": [
+          "subscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "path",
+            "description": "The ID of the site to be terminated",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully terminated the site's subscription",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "Status message (typically equals success)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "a description for subscription termination"
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "status": "success",
+                      "response": "Subscription terminated successfully."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Incorrect/inactive site id": {
+                    "value": {
+                      "response": "Invalid action."
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure",
+                      "response": "An error occurred."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/oauth/token": {
+      "post": {
+        "summary": "Generate Tokens",
+        "description": "Generate Access Token and Refresh Token",
+        "tags": [
+          "tokens"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "client_id": {
+                    "type": "string",
+                    "description": "Client ID"
+                  },
+                  "client_secret": {
+                    "type": "string",
+                    "description": "Client Secret"
+                  }
+                }
+              },
+              "examples": {
+                "POST Request": {
+                  "value": {
+                    "client_id": "",
+                    "client_secret": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully created tokens",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string",
+                      "description": "Access Token"
+                    },
+                    "access_expires_at": {
+                      "type": "string",
+                      "description": "Access Token Expiry Time (typically 15 mins)"
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "description": "Refresh Token"
+                    },
+                    "refresh_expires_at": {
+                      "type": "string",
+                      "description": "Refresh Token Expiry Time (typically 24 hours)"
+                    }
+                  }
+                },
+                "examples": {
+                  "POST Response": {
+                    "value": {
+                      "access_expires_at": "2025-03-17T00:30:00.000000",
+                      "access_token": "7W51Q_TxnyPZSunVd7K8zO_Od9kJXfefU-1f2MPBwp-RNhT7Nj6aeU_KLK79gP2p7uMCRpFrJkEbeXI_u2mgNA",
+                      "refresh_expires_at": "2025-03-18T00:15:00.000000",
+                      "refresh_token": "2EBmHag2_FodURY2LTFxUChIMsiuqmST2eApcT28vLfOJ5Xee3OzVstB1rnRCak9IoFdgieNaNpcxZ9h7RqaoA"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/oauth/token/refresh": {
+      "post": {
+        "summary": "Refresh Tokens",
+        "description": "Generate New Access Token and Refresh Token",
+        "tags": [
+          "tokens"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refresh_token": {
+                    "type": "string",
+                    "description": "Active refresh token"
+                  }
+                }
+              },
+              "examples": {
+                "POST Request": {
+                  "value": {
+                    "refresh_token": "2EBmHag2_FodURY2LTFxUChIMsiuqmST2eApcT28vLfOJ5Xee3OzVstB1rnRCak9IoFdgieNaNpcxZ9h7RqaoA"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully created tokens",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string",
+                      "description": "Access Token"
+                    },
+                    "access_expires_at": {
+                      "type": "string",
+                      "description": "Access Token Expiry Time (typically 15 mins)"
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "description": "Refresh Token"
+                    },
+                    "refresh_expires_at": {
+                      "type": "string",
+                      "description": "Refresh Token Expiry Time (typically 24 hours)"
+                    }
+                  }
+                },
+                "examples": {
+                  "POST Response": {
+                    "value": {
+                      "access_expires_at": "2025-03-17T00:30:00.000000",
+                      "access_token": "TxnyPZS7W51Q_unVd7K8zO_Od9kJXfefU-1f2MPBwp-RNhT7Nj6aeU_KLK79gP2p7uMCRpFrJkEbeXI_u2mgNA",
+                      "refresh_expires_at": "2025-03-18T00:15:00.000000",
+                      "refresh_token": "FodURY2LTF2EBmHag2_xUChIMsiuqmST2eApcT28vLfOJ5Xee3OzVstB1rnRCak9IoFdgieNaNpcxZ9h7RqaoA"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "summary": "Read users",
+        "description": "Fetch users for a project",
+        "tags": [
+          "users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully fetched the users list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "description": "Number of users"
+                    },
+                    "objects": {
+                      "type": "array",
+                      "description": "Array of user objects",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "description": "Email of the user",
+                            "format": "email"
+                          },
+                          "permission": {
+                            "type": "string",
+                            "description": "Access level of the user"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "GET Response": {
+                    "value": {
+                      "count": 7,
+                      "objects": [
+                        {
+                          "email": "john.doe@example.com",
+                          "permission": "admin"
+                        },
+                        {
+                          "email": "jane.doe@example.com",
+                          "permission": "read"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add user",
+        "description": "Add a user to this project",
+        "tags": [
+          "users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "Email of the user",
+                    "format": "email"
+                  },
+                  "permission": {
+                    "type": "string",
+                    "description": "Access Level of the user (read/readwrite/admin)",
+                    "enum": [
+                      "read",
+                      "readwrite",
+                      "admin"
+                    ]
+                  }
+                },
+                "required": [
+                  "email",
+                  "permission"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully added the user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals success)"
+                    }
+                  }
+                },
+                "examples": {
+                  "POST Response": {
+                    "value": {
+                      "response": "User successfully added.",
+                      "status": "success"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing email": {
+                    "value": {
+                      "status": "failure",
+                      "response": "email not provided in payload."
+                    }
+                  },
+                  "Missing permission": {
+                    "value": {
+                      "status": "failure",
+                      "response": "permission not provided in payload."
+                    }
+                  },
+                  "Unknown user": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Unknown user {email}."
+                    }
+                  },
+                  "Known user": {
+                    "value": {
+                      "status": "failure",
+                      "response": "{email} already has access for this project."
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/user": {
+      "patch": {
+        "summary": "Change permission",
+        "description": "Update a user's permission for this project",
+        "tags": [
+          "users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "Email of the user",
+                    "format": "email"
+                  },
+                  "permission": {
+                    "type": "string",
+                    "description": "Access Level of the user (read/readwrite/admin)",
+                    "enum": [
+                      "read",
+                      "readwrite",
+                      "admin"
+                    ]
+                  }
+                },
+                "required": [
+                  "email",
+                  "permission"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully updated the user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals success)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "PATCH Response": {
+                    "value": {
+                      "status": "success",
+                      "response": "User's permission updated."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  },
+                  "Unauthorized Action": {
+                    "value": {
+                      "status": "forbidden",
+                      "response": "You do not have permission to update this user."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing email": {
+                    "value": {
+                      "status": "failure",
+                      "response": "email not provided in payload."
+                    }
+                  },
+                  "Missing permission": {
+                    "value": {
+                      "status": "failure",
+                      "response": "permission not provided in payload."
+                    }
+                  },
+                  "Unknown user": {
+                    "value": {
+                      "status": "failure",
+                      "response": "User does not exist."
+                    }
+                  },
+                  "Incorrect permission": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Unrecognized permission."
+                    }
+                  },
+                  "Same permission": {
+                    "value": {
+                      "status": "failure",
+                      "response": "User already has {permission} access."
+                    }
+                  },
+                  "Removing last admin": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Cannot remove all admins for a project."
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove user",
+        "description": "Remove a user from the project",
+        "tags": [
+          "users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "description": "email of the user"
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully removed the user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals success)"
+                    },
+                    "response": {
+                      "type": "string",
+                      "description": "A response message"
+                    }
+                  }
+                },
+                "examples": {
+                  "DELETE Response": {
+                    "value": {
+                      "status": "success",
+                      "response": "User successfully removed."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User does not have authorization for this project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals forbidden)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Missing Permission": {
+                    "value": {
+                      "status": "forbidden"
+                    }
+                  },
+                  "Unauthorized Action": {
+                    "value": {
+                      "status": "forbidden",
+                      "response": "You do not have permission to remove this user."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Fatal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "description": "status message (typically equals failure)"
+                    }
+                  }
+                },
+                "examples": {
+                  "Unknown user": {
+                    "value": {
+                      "status": "failure",
+                      "response": "User does not exist."
+                    }
+                  },
+                  "Removing last admin": {
+                    "value": {
+                      "status": "failure",
+                      "response": "Cannot remove all admins for a project."
+                    }
+                  },
+                  "Exception": {
+                    "value": {
+                      "status": "failure",
+                      "response": "An error occurred."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

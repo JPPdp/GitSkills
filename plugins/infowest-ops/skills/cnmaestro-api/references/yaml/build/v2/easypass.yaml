@@ -1,0 +1,514 @@
+Api.V2.GET.EasyPass.Portal:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.EasyPass.Allowed_Domains:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - allowed_domains
+    properties:
+      allowed_domains:
+        type: array
+        items:
+          type: string
+          pattern: ^[A-Za-z0-9.-]+\.[A-Za-z]{2,64}$
+        description: >
+          An array of domains that are allowed access to the portal. Only
+          requests from these domains will be permitted.
+        errorMessage: must be a list of valid domains.
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+Api.V2.GET.EasyPass.Portal.Guests:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: sortedBy
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.EasyPass.Portal.Guests:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - name
+      - email
+    properties:
+      name:
+        type: string
+        minLength: 1
+      email:
+        type: string
+        pattern: >-
+          ^[A-Z0-9a-z._%+-]+@[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*(\.[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*)*\.[A-Za-z]{2,64}$
+        errorMessage: field must be a valid email.
+      note:
+        type: string
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+Api.V2.PUT.EasyPass.Portal.Guests.Update:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: path
+      required: true
+      name: email
+      schema:
+        type: string
+        pattern: >-
+          ^[A-Z0-9a-z._%+-]+@[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*(\.[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*)*\.[A-Za-z]{2,64}$
+        errorMessage: field must be a valid email.
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      name:
+        type: string
+        minLength: 1
+      note:
+        type: string
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+Api.V2.PUT.EasyPass.Portal.Guests.Delete:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      emails:
+        type: array
+        items:
+          type: string
+          pattern: >-
+            ^[A-Z0-9a-z._%+-]+@[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*(\.[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*)*\.[A-Za-z]{2,64}$
+        minItems: 1
+        description: >
+          An array of email addresses for guests to be deleted from the EasyPass
+          portal.
+        errorMessage: field must be a list of valid emails.
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+    required:
+      - emails
+Api.V2.PUT.EasyPass.Portal.Guests.Operations:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: path
+      required: true
+      name: email
+      schema:
+        type: string
+        pattern: >-
+          ^[A-Z0-9a-z._%+-]+@[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*(\.[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*)*\.[A-Za-z]{2,64}$
+        errorMessage: field must be a valid email.
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+Api.V2.GET.EasyPass.Portal.Vouchers:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: path
+      required: true
+      name: voucherPlan
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.EasyPass.Portal.Vouchers.Remove:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: path
+      required: true
+      name: voucherPlan
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      voucher_codes:
+        type: array
+        minItems: 1
+        items:
+          type: string
+        description: >
+          An array of voucher codes that will be removed from the EasyPass
+          portal and voucher plan.
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+    required:
+      - voucher_codes
+Api.V2.PUT.EasyPass.Portal.Vouchers.Generate:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: path
+      required: true
+      name: voucherPlan
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - count
+    properties:
+      count:
+        type: number
+        description: >
+          The number of vouchers to be generated for the specified EasyPass
+          portal and Voucher Plan.
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+Api.V2.PUT.EasyPass.Portal.Vouchers.Expired:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: path
+      required: true
+      name: voucherPlan
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+Api.V2.GET.EasyPass.Portal.Users:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.EasyPass.Portal.Users.Remove:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      emails:
+        type: array
+        items:
+          type: string
+          pattern: >-
+            ^[A-Z0-9a-z._%+-]+@[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*(\.[A-Za-z0-9]+([A-Za-z0-9-]*[A-Za-z0-9])*)*\.[A-Za-z]{2,64}$
+          errorMessage: field must be a valid email.
+        minItems: 1
+        description: >
+          An array of email addresses for users to be deleted from the EasyPass
+          portal.
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+    required:
+      - emails
+Api.V2.GET.EasyPass.Portal.Paid_Transactions:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.GET.EasyPass.Portal.Sessions.Clients:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.GET.EasyPass.Portal.Sessions.Login_Events:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.EasyPass.Portal.Sessions.Clients.Disconnect:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      client_macs:
+        type: array
+        items:
+          type: string
+        minItems: 1
+        description: >
+          An array of client MAC addresses for clients to be deleted from the
+          EasyPass portal.
+      managed_account:
+        description: |
+          Managed account name
+        type: string
+    required:
+      - client_macs

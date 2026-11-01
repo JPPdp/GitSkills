@@ -1,0 +1,242 @@
+guest.portal:
+  get:
+    tags:
+      - Guest-Access
+    summary: Returns list of guest access portals.
+    description: >
+      Display the current Guest Access Portals of Base Infrastructure in cnMaestro and the id used to reference them. 
+      Note Portals first need to be created through the Web UI in order to be visible through the API.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+guest.portal.voucher_plans:
+  get:
+    tags:
+      - Guest-Access
+    summary: Returns list of Voucher Plans.
+    description: >
+      Returns list of Voucher Plans for a Guest Portal.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/portalName"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+guest.portal.id:
+  get:
+    tags:
+      - Guest-Access
+    summary: Returns single guest access portal information.
+    description: Returns single guest access portal information based on portal id.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/portalName"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+guest.portal.id.whitelist:
+  put:
+    tags:
+      - Guest-Access
+    summary: Update whitelist domains
+    description: >
+      Update the whitelist in a Guest Access Portal under Base infrastructure.
+      Note that the API requires the full whitelist to be replaced with the new one.
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            - $ref: "../../build/v2/guest_portal.yaml#/Api.V2.PUT.Services.wifi-enterprise.Guest_Access.Portals/body"
+          example:
+            whitelist: ["www.google.com"]
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+guest.portal.id.events:
+  get:
+    tags:
+      - Guest-Access
+    summary: Returns list of client login events.
+    description: >
+      Display the current client login events. 
+      Note Portals first need to be created through the Web UI.
+    parameters:
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+      - $ref: "common/parameters.yaml#/path/portalName"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+guest.portal.id.vouchers.plan:
+  get:
+    tags:
+      - Guest-Access
+    summary: Returns list of vouchers guest portals.
+    description: >
+      Display the current vouchers list under a plan. 
+      Note Portals and plans first need to be created through the Web UI in order to be visible through the API.
+    parameters:
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/voucherPlan"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+guest.portal.id.vouchers.plan.generate:
+  post:
+    tags:
+      - Guest-Access
+    summary: Generate vouchers.
+    description: >
+      Generate voucher under a portal and specified plan. 
+      Note Portals and plans first need to be created through the Web UI.
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/voucherPlan"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            - $ref: "../../build/v2/guest_portal.yaml#/Api.V2.POST.Services.wifi-enterprise.Guest_Access.Vouchers/body"
+          example:
+            count: 2
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+guest.ext.portal.login:
+  post:
+    tags:
+      - EasyPass
+    summary: External guest portal login.
+    description: >
+      Integrates external captive portal with the cambium AP while posting directly to cnMaestro.
+      This API provides the support for the external captive portal to make login request.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/guest_portal.yaml#/Api.V2.POST.Services.wifi-enterprise.Guest_Access.Ext-Portals/body"
+          example:
+            ga_ap_mac: 11-22-33-44-55-66
+            ga_cmac: 11-22-33-44-55-65
+            ga_Qv: eUROBR86HBgAGDEEVgQAGw4UWRUCACYVMgFPMV5ZWVFfUVdGX1ZFJXxZR1dLBhMUMww
+            ga_user: test-user
+            ga_pass: test-pass
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+guest.ext.portal.logout:
+  post:
+    tags:
+      - EasyPass
+    summary: External guest portal logout.
+    description: >
+      Integrates external captive portal with the cambium AP while posting directly to cnMaestro.
+      This API provides the support for the external captive portal to make logout request.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/guest_portal.yaml#/Api.V2.POST.Services.wifi-enterprise.Guest_Access.Ext-Portals/body"
+          example:
+            ga_Qv: eUROBR86HBgAGDEEVgQAGw4UWRUCACYVMgFPMV5ZWVFfUVdGX1ZFJXxZR1dLBhMUMww
+            ga_ap_mac: 11-22-33-44-55-66
+            ga_cmac: 11-22-33-44-55-65
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error

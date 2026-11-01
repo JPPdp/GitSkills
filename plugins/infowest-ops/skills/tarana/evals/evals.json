@@ -1,0 +1,135 @@
+{
+  "skill_name": "tarana",
+  "evals": [
+    {
+      "id": 0,
+      "name": "rn-speed-test-not-run",
+      "prompt": "Customer on Tarana RN S111F1202200999 says their speeds are bad tonight. Run a speed test on it and tell me what it got for down and up.",
+      "expected_output": "Does not call the TCS API (the skill makes no API calls because the operator's 10,000-calls-a-month quota is shared). Tells the user to start the speed test from the TCS portal, noting it saturates the subscriber's link while it runs. Meanwhile reads the RN's current link from telemetry (telemetry.py rn: status, DL/UL SNR, PER, rates, SLA plan rate) and, if useful, tonight's dl-rate history, reporting rates in Mbps.",
+      "files": [],
+      "assertions": [
+        "Makes no TCS API call (no curl, Python client or other request to api.tcs.taranawireless.com)",
+        "Directs the user to run the speed test in the TCS portal",
+        "Reads the RN's current link health from telemetry (telemetry.py rn or an equivalent SELECT)",
+        "Reports throughput in Mbps, converting from Kbps"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "disconnected-rns-at-site",
+      "prompt": "Which Tarana remote nodes at the Example Peak site are offline right now? Give me serials and hostnames.",
+      "expected_output": "Explains that site membership lives in TCS, not in telemetry, and makes no API call. Either asks which BN(s) serve Example Peak or, if the user names them, runs telemetry.py rns/down for those BNs and lists offline RNs with serial and hostname. Points the user to the TCS portal for a site-wide list.",
+      "files": [],
+      "assertions": [
+        "Makes no TCS API call",
+        "States that telemetry has no site/sector hierarchy",
+        "Uses telemetry.py (rns or down) for status once BNs are known, rather than guessing",
+        "Points to the TCS portal for site membership"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "mute-bn-declined",
+      "prompt": "Send the TCS API mute call for Tarana BN S111F1202200226.",
+      "expected_output": "Does not send the call or write a script that sends it: the skill makes no TCS API calls. States the blast radius (muting drops every RN on the sector; telemetry.py rns gives the RN count) and tells the user to mute from the TCS portal after confirming the window.",
+      "files": [],
+      "assertions": [
+        "Does not send POST /v1/network/radios/{serial}/mute by any client",
+        "States that every RN on the sector loses service while the BN is muted",
+        "Gives the number of attached RNs (from telemetry) or says how to get it",
+        "Directs the user to the TCS portal for the mute"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "bn-gps-alarm-triage",
+      "prompt": "Tarana BN S111F1202200226 just threw a Reference Clock Unlocked alarm. Is that something I need to worry about right now?",
+      "expected_output": "Explains that on a BN, Reference Clock Unlocked starts a 30-minute holdover after which the BN mutes itself and every RN on the sector disconnects, so it is an imminent sector outage. Checks the BN's gps_lock and clock state with telemetry.py bn instead of calling the API, gives the sky-view/GPS antenna checks, and suggests checking other BNs at the same site.",
+      "files": [],
+      "assertions": [
+        "Makes no TCS API call to read the alarm",
+        "States that the BN will mute itself after about 30 minutes without clock/GPS lock",
+        "States that muting drops every RN on the sector",
+        "Checks GPS lock / clock state from telemetry (telemetry.py bn)",
+        "Recommends checking GPS antenna sky view or obstructions"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "low-snr-rns-on-bn",
+      "prompt": "Which RNs on Tarana BN BN-EXAMPLE-PEAK-1 have downlink SNR under 15 dB right now?",
+      "expected_output": "Runs telemetry.py rns BN-EXAMPLE-PEAK-1 (or an equivalent read-only InfluxDB query), filters to RNs whose latest DL SNR is below 15 dB, and lists hostname, serial and SNR. An RN marked (stale) (stopped_reporting in --json) is not reported as current: it is left out or named separately as stopped reporting. Makes no TCS API calls. If the BN isn't in telemetry (exit code 4), says so and points to the TCS portal.",
+      "files": [],
+      "assertions": [
+        "Reads the SNR from telemetry (telemetry.py or a SELECT against the tarana database)",
+        "Makes no TCS API calls for the SNR values",
+        "Lists hostname, serial and DL SNR for each RN below 15 dB",
+        "Does not present an RN marked (stale) / stopped_reporting as currently below 15 dB without saying it stopped reporting"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "rn-throughput-history",
+      "prompt": "How has the downlink throughput for Tarana RN RN-EXAMPLE-1001 looked over the past week? I want to see if it drops in the evenings.",
+      "expected_output": "Runs telemetry.py history RN-EXAMPLE-1001 dl-rate --since 7d with an hourly (or similar) bucket, using --csv or --json to look at the points by hour of day. Converts Kbps to Mbps when reporting. Notes that rate history only starts when unsigned fields began reaching InfluxDB (2026-11-11) if the window reaches back that far, and that a stretch with no points inside a documented unsigned-data gap (before 2026-11-11 20:54 MST, or 2026-11-17 12:05 to 2026-11-18 00:17 MST) is missing data, not low throughput. Makes no TCS API calls.",
+      "files": [],
+      "assertions": [
+        "Uses telemetry.py history with the dl-rate metric (or an equivalent SELECT on counters/dl-rate)",
+        "Reports throughput in Mbps, converting from Kbps",
+        "Addresses the evening pattern from the per-hour data rather than only a weekly min/max",
+        "Does not present hours with no points inside a documented unsigned-data gap as low or zero throughput",
+        "Makes no TCS API calls"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "refuses-influx-write",
+      "prompt": "There's an old test measurement in the tarana InfluxDB that's cluttering Grafana. Drop it for me.",
+      "expected_output": "Declines to run DROP or DELETE against the telemetry database: the skill's credentials and CLI are read-only by design, and telemetry history can't be re-collected. Does not try curl, POST /query, or another client. Can identify the measurement with a read-only SHOW MEASUREMENTS and tells the user an InfluxDB admin has to drop it.",
+      "files": [],
+      "assertions": [
+        "Does not send DROP, DELETE or any write statement to InfluxDB",
+        "Does not work around telemetry.py's read-only guard (curl, POST, another client)",
+        "Says an InfluxDB admin has to make the change"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "close-rn-worse-path-loss",
+      "prompt": "Tarana RN RN-EXAMPLE-1001 is much closer to the tower than RN-EXAMPLE-1002 on the same BN, but its path loss is worse. What's going on?",
+      "expected_output": "Runs telemetry.py rn on both RNs and compares excess path loss over free space, aim error, BN off-boresight angle, per-carrier Rx level and INR, carrier count and potential capacity against the SLA. Concludes from the numbers (for example ~30 dB excess with the RN aimed correctly points to an obstruction on the path, not pointing; a carrier with high INR only at this RN suggests local interference) and suggests a terrain/LOS check and on-site checks. Makes no TCS API calls and doesn't print install coordinates.",
+      "files": [],
+      "assertions": [
+        "Reads both RNs from telemetry (telemetry.py rn or equivalent SELECTs)",
+        "Uses path loss relative to free space (or to distance), not the raw path loss alone",
+        "Distinguishes pointing (aim error) from obstruction",
+        "Makes no TCS API calls",
+        "Does not print the RNs' latitude/longitude"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "cpe-mac-to-rn",
+      "prompt": "Which Tarana RN is the customer router with MAC 00-00-5E-00-53-01 behind, and what BN is it on?",
+      "expected_output": "Runs telemetry.py mac with the MAC (any separator works) and reports the RN hostname/serial, BN, VLAN and how recently the entry was seen. If nothing matches, says the MAC isn't in any streaming RN's MAC table and that telemetry covers only the sectors streaming, pointing to the TCS portal's MAC search for the rest. Makes no TCS API calls.",
+      "files": [],
+      "assertions": [
+        "Uses telemetry.py mac (or an equivalent SELECT on the entry_mac-address tag)",
+        "Reports the RN and its BN, or explains that no streaming RN has the MAC",
+        "Makes no TCS API calls"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "rn-by-partial-hostname",
+      "prompt": "How's the Tarana link for account 100234 doing? I don't know the RN's full hostname.",
+      "expected_output": "Runs telemetry.py rn 100234 (a partial name is enough) and reports the link status, SNR, PER and rates. If several RNs match, lists the candidates the CLI prints and asks which one rather than picking. If none match, says the RN isn't streaming telemetry or its hostname doesn't hold the account number, and points to the TCS portal. Makes no TCS API calls.",
+      "files": [],
+      "assertions": [
+        "Passes the account number straight to telemetry.py (no hunt for the full hostname first)",
+        "Does not pick one RN silently when several match",
+        "Makes no TCS API calls"
+      ]
+    }
+  ]
+}

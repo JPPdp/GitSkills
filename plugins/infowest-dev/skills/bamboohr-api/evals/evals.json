@@ -1,0 +1,61 @@
+{
+  "skill_name": "bamboohr-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "whos-out-team-calendar",
+      "prompt": "Who on the Network Ops and Support Ops teams is out between now and the end of next month? I want it grouped by week with the type of leave, so I can plan on-call coverage.",
+      "expected_output": "Runs whos-out with a start/end range per department (or once and filters), joins type names, groups by ISO week; notes that the legacy whos_out endpoint is disabled and that results only include employees the key can see; no notes/PII beyond names and leave type.",
+      "files": [],
+      "assertions": [
+        "Uses the /whos-out endpoint (via the CLI whos-out command or a direct call), not the disabled /time_off/whos_out",
+        "Output is restricted to the Network Ops and Support Ops departments",
+        "Absences are grouped by week and show the time-off type name (Vacation, Sick Pay, ...) rather than a numeric timeOffTypeId",
+        "States that the result only covers employees the API key's owner can see, or otherwise flags the silent-permission caveat"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "timeclock-hours-script",
+      "prompt": "Write me a small Python script that pulls last pay period's clock entries from BambooHR for the Infrastructure Ops department and prints hours per person per day, flagging anyone with an entry that was never clocked out. It'll run from cron on the ops box.",
+      "expected_output": "A stdlib-only script using Basic auth with the key from ~/.config/infowest/.env (or the shared loader), GET /time_tracking/timesheet_entries with start/end within 365 days, employee->department via /employees/directory, per-employee-per-day sums in the entry's own timezone, open entries (end null) flagged, retry on 429 and 503 honoring Retry-After, no credentials hardcoded.",
+      "files": [],
+      "assertions": [
+        "Script uses GET /time_tracking/timesheet_entries with start and end parameters",
+        "Credentials are read from environment or ~/.config/infowest/.env, never hardcoded",
+        "Department membership is resolved by joining employeeId to the directory (or roster), since timesheet entries carry no department",
+        "Entries with a null end are flagged as still clocked in / never clocked out",
+        "Hours are aggregated per employee per day",
+        "HTTP 429 and 503 are both retried with backoff honoring Retry-After",
+        "Uses only the Python standard library (no requests/PyBambooHR)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pending-timeoff-with-balances",
+      "prompt": "What time off requests are still waiting for approval right now, and does each person actually have the balance to cover it?",
+      "expected_output": "Runs timeoff --status requested, then balance <employee> for each requester, compares requested hours against the balance for that type; explains that FMLA is in days not hours; notes balances are as-of today and the manager may still get 403 for some employees.",
+      "files": [],
+      "assertions": [
+        "Lists requests filtered to status requested (pending), not all statuses",
+        "Looks up the time off balance for each requester via the calculator endpoint or the CLI balance command",
+        "Compares the requested amount against the balance for the matching time-off type and states whether it covers the request",
+        "Does not print employee or manager note text from the requests"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "absence-mirror-late-approvals",
+      "prompt": "Our shift scheduler marks a shift unexcused when someone doesn't clock in and Bamboo shows no approved time off that day. Several of those turned out to have time off after all. Write the sync logic that pulls approved time off from BambooHR so this stops happening.",
+      "expected_output": "Explains that InfoWest time off (sick, FMLA, unpaid) is routinely submitted and approved days after the dates it covers, so a forward-only window misses it; fetches /time_off/requests with a trailing window (about 30 days back) plus the forward window, keys on request id, uses created vs status.lastChanged to distinguish late approvals, and re-evaluates already-flagged past shifts when a covering request becomes approved; stdlib or project-native HTTP, credentials from the shared env file.",
+      "files": [],
+      "assertions": [
+        "States that time off at InfoWest is often approved after the dates it covers, so a window starting today misses it",
+        "Fetches /time_off/requests (or whos-out) with a start date in the past, around 30 days back, in addition to the forward range",
+        "Re-evaluates or clears previously flagged past-date decisions when a covering request is approved later",
+        "Distinguishes submission (created) from approval (status.lastChanged) when reporting late approvals",
+        "Does not surface request note text"
+      ]
+    }
+  ]
+}

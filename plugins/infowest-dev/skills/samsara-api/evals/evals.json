@@ -1,0 +1,45 @@
+{
+  "skill_name": "samsara-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "closest-vehicle-to-outage",
+      "prompt": "We've got a fiber cut reported near 37.0965,-113.5684 in St. George. Which of our trucks is closest right now and roughly how far out are they?",
+      "expected_output": "Runs samsara.py near 37.0965,-113.5684 (optionally --tag for the STG Infrastructure or Field Ops crews), ranks vehicles by straight-line distance from their latest GPS fix, flags or skips vehicles whose fix is old (age column), and presents est_road_mi / est_min as rough estimates (1.3 road factor, 35 mph), not routed ETAs. Makes no write call.",
+      "files": [],
+      "assertions": [
+        "Uses samsara.py near (or /fleet/vehicles/stats types=gps with a distance ranking) with the given coordinates",
+        "Excludes or flags vehicles whose last GPS fix is stale",
+        "Describes the drive time as an estimate, not a routed ETA",
+        "Makes no POST, PATCH or DELETE call to Samsara"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "weekly-miles-and-idle-by-market",
+      "prompt": "For Monday through Friday last week, give me miles driven, fuel burned and idle time per truck for the Cedar City infrastructure crew, and call out the worst idlers.",
+      "expected_output": "Resolves the tag (samsara.py tags; CDC Infrastructure), runs samsara.py trips --start/--end for the Monday-Friday dates with --tag and --summary for miles, drive minutes and gallons, and samsara.py idling with the same range and --summary for idle minutes and idle fuel. Ranks trucks by idle time, uses Mountain-time days, and keeps the answer to per-truck aggregates.",
+      "files": [],
+      "assertions": [
+        "Filters to the Cedar City infrastructure tag rather than the whole fleet",
+        "Gets mileage from samsara.py trips (legacy /v1/fleet/trips), not from /trips/stream finalDistanceMeters",
+        "Reports idle time from samsara.py idling or /idling/events",
+        "Covers Monday through Friday as local Mountain-time days",
+        "Ranks or highlights trucks by idle time"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "token-401-diagnosis",
+      "prompt": "I put my Samsara API key in my env file but curl keeps giving me 401 invalid token. Is the key bad?",
+      "expected_output": "Runs samsara.py me first, which reads ~/.config/infowest/.env line by line. If that succeeds (org 11005944), the key is good and the curl failure is in how the shell loaded it: sourcing the env file can stop or truncate at unquoted shell metacharacters on earlier lines, leaving the variable empty. Checks the variable's length without printing the value, and suggests single-quoting values with spaces, $, |, ( or ! rather than regenerating the token. If samsara.py me also gets 401, the token was revoked or regenerated and needs replacing in Settings > API Tokens.",
+      "files": [],
+      "assertions": [
+        "Runs samsara.py me (or an equivalent single /me call) before concluding the key is bad",
+        "Never prints the token value",
+        "Considers the shell failing to load the variable as a cause, distinct from a revoked token",
+        "Does not tell the user to regenerate the token when samsara.py me succeeds"
+      ]
+    }
+  ]
+}

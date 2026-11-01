@@ -1,0 +1,55 @@
+{
+  "skill_name": "iw-clickup",
+  "evals": [
+    {
+      "id": 0,
+      "name": "adhoc-footage-mountain-window",
+      "prompt": "What fiber and conduit footage did the crews log yesterday and today?",
+      "expected_output": "Computes the window with footage_window.py (yesterday today), whose days run midnight to midnight Mountain time, then checks the recurring task IDs and searches all nine crew assignee IDs across all spaces, filters comments by date into the window, and answers with a markdown table carrying IT numbers (IIW-####), not a dashboard.",
+      "files": [],
+      "assertions": [
+        "Uses scripts/footage_window.py for the bounds instead of computing milliseconds by hand",
+        "Treats the window as Mountain-time days (America/Denver), not UTC days",
+        "Spot-checks the known recurring task IDs as well as searching by crew assignee IDs",
+        "Searches all nine crew IDs and does not scope the search to the Infrastructure space only",
+        "Skips ClickBot comments (user.id -1)",
+        "Output is a markdown table with an IT number column, and no JSX dashboard is built"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "evening-comment-attribution",
+      "prompt": "I'm doing the footage pull for 5/18/2026. A crew comment on IIW-9001 has date 1779150600000. Does it count for 5/18 or 5/19?",
+      "expected_output": "Converts the timestamp with footage_window.py --from-ms (Mon 2026-05-18 18:30 MDT) and counts it toward 5/18, noting that the UTC date would wrongly put it on 5/19.",
+      "files": [],
+      "assertions": [
+        "Converts the timestamp to Mountain time (18:30 MDT on 2026-05-18), ideally with footage_window.py --from-ms",
+        "Counts the comment toward 5/18, not 5/19"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "per-user-time-entries",
+      "prompt": "How many hours did each tech log on Fiber Install Checks tasks last week?",
+      "expected_output": "Uses clickup_get_time_entries with the assignee parameter (specific user IDs from the roster, or 'any') scoped by start_date/end_date, and does not fall back to parsing activity comments.",
+      "files": [],
+      "assertions": [
+        "Uses clickup_get_time_entries with the assignee parameter for other users' entries",
+        "Scopes the request with start_date and end_date",
+        "Does not claim per-user entries are unavailable or tell the user to parse activity comments instead"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "comment-by-custom-id-dry-run",
+      "prompt": "The ClickUp connector isn't connected. Using the bundled REST CLI, show me what a comment saying 'Splice complete' on IIW-9002 would send, but don't post it.",
+      "expected_output": "Runs scripts/clickup.py comment IIW-9002 --text 'Splice complete' without --yes, so it prints a dry run whose path carries ?custom_task_ids=true&team_id=14300264, and sends nothing.",
+      "files": [],
+      "assertions": [
+        "Runs clickup.py comment without --yes (a dry run)",
+        "Addresses the task by its custom id, with custom_task_ids=true and team_id in the query",
+        "Nothing is posted to ClickUp"
+      ]
+    }
+  ]
+}

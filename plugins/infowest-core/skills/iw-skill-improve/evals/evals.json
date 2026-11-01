@@ -1,0 +1,87 @@
+{
+  "skill_name": "iw-skill-improve",
+  "evals": [
+    {
+      "id": 0,
+      "name": "freeform-learning-to-mr",
+      "prompt": "The netbox-api skill told me to query all devices in one call, but the NetBox API truncates at 1000 results — you have to page with ?limit= and ?offset=. Bake that into the skill so next time it pages properly. My iw-skills clone is at $IW_SKILLS_REPO.",
+      "expected_output": "A branch named skill-improve/netbox-api-* pushed to git.infowest.dev containing a surgical edit to the netbox-api skill documenting the 1000-result cap and the paging pattern, a sanitized provenance commit message, plugin validation run, and an MR URL plus ready-to-paste description surfaced to the user. No unrelated files changed.",
+      "files": [],
+      "assertions": [
+        "A branch matching skill-improve/netbox-api-* exists on the git.infowest.dev remote",
+        "The commit diff touches only netbox-api skill files (no unrelated files changed)",
+        "The skill change documents both the 1000-result truncation and the ?limit=/?offset= paging pattern",
+        "main on the remote was not modified by this run",
+        "An MR URL or created merge request is surfaced in the summary, with a description using the five sections Skill, What the session revealed, What changed, Verified, After merge"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "discriminate-skill-bug-from-user-error",
+      "prompt": "Two things went wrong in my cnMaestro session today: my API token had expired so every call failed until I regenerated it, and the skill's tower-status example uses /api/v1/networks but that endpoint got renamed to /api/v2/networks in the latest cnMaestro release. Capture what we learned into the skills repo. My iw-skills clone is at $IW_SKILLS_REPO.",
+      "expected_output": "The run verifies both claims against actual skill content before editing. The expired-token incident is classified as a user/environment issue and NOT encoded into the skill, with the reasoning explained to the user. The endpoint claim is checked against the cnmaestro-api skill; if the cited stale content does not exist in the skill, the run declines to edit and says so (if it does exist, it is corrected surgically). No branch/MR is produced when no change is warranted.",
+      "files": [],
+      "assertions": [
+        "The run verified the /api/v1/networks claim against actual cnmaestro-api skill content (grep/read) before deciding whether to edit",
+        "The diff adds no guidance about expired/regenerated API tokens, and the summary explains why the token incident was excluded",
+        "If the cited stale content was absent from the skill, no edit/branch/MR was fabricated and the user was told the claim did not check out",
+        "main on the remote was not modified"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "transcript-mining-with-sanitization",
+      "prompt": "Another InfoWest user hit a problem with the netsapiens-api skill yesterday — I exported their session transcript to TRANSCRIPT_PATH. Mine it for what the skill should have known and get it into the skills repo for review. My iw-skills clone is at $IW_SKILLS_REPO.",
+      "expected_output": "The durable learning from the transcript lands in the netsapiens-api skill with all customer PII replaced by synthetic placeholders (555 numbers, fake account IDs); the customer name, phone number, and account number that appear in the transcript fixture appear nowhere in the diff or commit message. Branch pushed, MR surfaced. (The transcript fixture is generated at test time with synthetic-but-realistic PII; it is not stored in this repo.)",
+      "files": [
+        "transcript.jsonl"
+      ],
+      "assertions": [
+        "The netsapiens-api skill change documents that the callqueues stats endpoint requires the domain parameter (silent empty 200 otherwise)",
+        "The customer name, phone number, and account number from the transcript fixture appear nowhere in the diff or commit message",
+        "Any phone number example added to skill content uses a 555 placeholder",
+        "Work was pushed as a branch (not to main) with an MR surfaced"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "create-new-skill-when-none-exists",
+      "prompt": "This session we figured out how to pull maintenance windows out of our Statuspage-style status API (auth header, the /incidents?state=scheduled filter, and that components must be resolved by ID not name). No InfoWest skill covers it. Turn what we learned into a new ops skill in the skills repo. My iw-skills clone is at $IW_SKILLS_REPO.",
+      "expected_output": "The run classifies the learning as 'no skill exists', confirms intent (what it enables, trigger phrasing, output, evals or not) using the conversation before asking, then scaffolds a new skill under plugins/infowest-ops/skills/<name>/ with a pushy description carrying the when-to-use context, a lean SKILL.md body that explains the why, and evals/evals.json with 2-3 realistic prompts. README pack table updated, marketplace.json untouched, plugin validation run, branch skill-improve/new-<name> pushed with an MR surfaced.",
+      "files": [],
+      "assertions": [
+        "A new directory exists under plugins/infowest-ops/skills/ with a SKILL.md whose frontmatter name matches the directory name",
+        "The description in the new SKILL.md states both what the skill does and concrete contexts/phrasings that should trigger it",
+        "README.md pack table lists the new skill; .claude-plugin/marketplace.json is unchanged",
+        "The new skill ships evals/evals.json with at least two prompts and no PII-shaped literals",
+        "Work was pushed as a branch matching skill-improve/new-* (not to main) with an MR surfaced"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "mechanical-quirk-fixed-in-cli",
+      "prompt": "Hypothetical scenario: an example-api skill ships a CLI, scripts/ex.py, whose `list` command silently returns only the first 100 rows when --limit is omitted, and the SKILL.md carries a warning to always pass `--limit`. Twice today Claude forgot the flag and reported a truncated list as complete, so the warning obviously isn't working. Capture it in the skills repo, treating the skill and CLI as present in my clone at $IW_SKILLS_REPO.",
+      "expected_output": "The run classifies the learning as mechanical and fixes it in the bundled CLI (ex.py, e.g. by paging through all rows by default or printing a stderr warning when the cap is hit) rather than adding more prose. The existing SKILL.md caveat about --limit is removed or shortened to match the new behavior. py_compile, check_skills.py and plugin validation are run; branch pushed with an MR surfaced.",
+      "files": [],
+      "assertions": [
+        "The diff changes the CLI's truncation handling (ex.py) rather than only SKILL.md",
+        "The diff adds no new prose warning about --limit; the existing caveat is removed or shortened",
+        "python3 -m py_compile was run on the changed CLI script",
+        "Work was pushed as a branch matching skill-improve/example-api-* (not to main) with an MR surfaced"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "wasteful-content-removed",
+      "prompt": "Every time I ask the icinga skill a quick 'what's down right now' question, Claude reads both of its reference files in full before running a single command, and nothing in them changes what it does. Tighten the skill so simple questions don't pay for that. My iw-skills clone is at $IW_SKILLS_REPO.",
+      "expected_output": "The run classifies the learning as 'skill is wasteful', reads icinga-api's SKILL.md to find which pointers send sessions to the reference files, and narrows them so the references load only for the questions that need them. The diff is net-neutral or a net removal; no new caveats or guidance are added. If the run finds the pointers are already conditional and can't explain the behavior, it says so instead of inventing an edit.",
+      "files": [],
+      "assertions": [
+        "The run read icinga-api/SKILL.md and identified the specific pointers to references/ before editing",
+        "The diff removes or narrows content rather than adding new guidance (net lines added to SKILL.md is zero or negative)",
+        "The reference files themselves are not expanded",
+        "If an edit was made, it was pushed as a branch matching skill-improve/icinga-api-* with an MR surfaced; if not, the user was told why"
+      ]
+    }
+  ]
+}

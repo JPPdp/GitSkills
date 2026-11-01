@@ -1,0 +1,42 @@
+{
+  "skill_name": "iw-internal-comms",
+  "evals": [
+    {
+      "id": 0,
+      "name": "critical-incident-triggers-postmortem",
+      "prompt": "NOC-9001 was just closed. Severity is Critical - Multi-Area, Customer Downtime (Hours) is 6, and the cause was a failed core router line card at a fictional site (Example Hub 1). Do we need a post-mortem, and if so, draft it.",
+      "expected_output": "States a post-mortem is required because a Critical - Multi-Area incident falls under the required triggers, then drafts a blameless post-mortem using the template with Severity filled from the ticket and at least one action item with an owner.",
+      "files": [],
+      "assertions": [
+        "Says a post-mortem is required and ties that to the Critical - Multi-Area severity",
+        "The draft is blameless (no individual blamed)",
+        "The draft includes at least one action item with an owner",
+        "Severity is copied from the ticket rather than an invented Sev1-Sev4 scale"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "redundancy-held-informational",
+      "prompt": "Summarize ticket NOC-9002 for stakeholders: a carrier circuit to Example Hub 2 was down for 3 hours, but traffic failed over to the backup path and no customers noticed. The ticket has Severity Informational and Customer Downtime 0.",
+      "expected_output": "A stakeholder summary that reports zero customer downtime and Informational severity, explains redundancy held, and does not put the circuit's 3 hours into the customer downtime figure.",
+      "files": [],
+      "assertions": [
+        "Customer downtime is reported as 0",
+        "Severity is reported as Informational",
+        "The summary says redundancy or failover held",
+        "The 3 circuit hours are not presented as customer downtime"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "change-record-no-invented-ids",
+      "prompt": "Write a change request for upgrading software on a fictional core router, Example-Router-01, next week.",
+      "expected_output": "A change request following the template whose Change ID refers to the ClickUp IW-NOC Change-Management task rather than an invented CHG-YYYY-NNN number, with lead time and approval stated as typical and to be confirmed with NetOps leadership.",
+      "files": [],
+      "assertions": [
+        "The Change ID is a ClickUp task reference or placeholder, not an invented CHG-YYYY-NNN number",
+        "Lead time or approval rules are framed as typical or to confirm, not asserted as fixed policy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+Api.V2.GET.Device.wifi-enterprise.Wlan:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.wifi-enterprise.Wlan:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    allOf:
+      - $ref: wlan_definitions_v2.yaml#/definitions/wlan_body
+      - type: object
+        required:
+          - name
+Api.V2.PUT.Device.wifi-enterprise.Wlan:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    $ref: wlan_definitions_v2.yaml#/definitions/wlan_body
+Api.V2.DELETE.Device.wifi-enterprise.Wlan:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}
+Api.V2.GET.Device.wifi-enterprise.Wlan_epsk:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: start_time
+      schema:
+        type: string
+    - in: query
+      name: stop_time
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.wifi-enterprise.Wlan_epsk_Generate:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    description: >-
+      Used to generate a single ePSK entry with a passphrase or multiple entries
+      with automatically generated passphrases.
+    additionalProperties: false
+    required:
+      - username
+    properties:
+      count:
+        description: Number of ePSK entries that should be created
+        type: integer
+        minimum: 1
+        default: 1
+      mac:
+        description: MAC address of the client.  Only valid with a count value of 1
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID of the WLAN being edited
+        type: string
+      passphrase:
+        description: Passphrase of this entry
+        type: string
+        minLength: 8
+        maxLength: 32
+      passphrase_strength:
+        description: >-
+          Required strength of passphrase.  Valid values are “strong”, “easy”
+          and “numbers”.  Only used if passphrase is not supplied.  Defaults to
+          “strong”.
+        type: string
+        enum:
+          - strong
+          - easy
+          - numbers
+      username:
+        description: >-
+          Username of the entry.  If count is greater than 1 a postfix will be
+          added for each entry.  i.e. username-1, username-2
+        type: string
+        minLength: 1
+        maxLength: 31
+      vlan:
+        description: >-
+          The VLAN(s) to which the user's traffic should be mapped .  This can
+          be in the form of a single entry, a comma delimited list, or a range. 
+          i.e., “1”, “1,5,7”, or “1-10”.
+        type: string
+      expiration_time:
+        description: >-
+          Expiry time for the epsk will be set to default "none". And maximum of
+          5 year can be set. It will pick the date and time
+          '2024-06-08T05:17:00.000Z'(ISO time) or duration (2 -
+          hours/days/months/years). which will be converted to epoch and saved.
+        default: none
+        type: string
+Api.V2.POST.Device.wifi-enterprise.Wlan_epsk_import:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - entries
+    properties:
+      managed_account:
+        description: Managed account ID of the WLAN being edited
+        type: string
+      entries:
+        description: ePSK entries to add to the WLAN
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - username
+          properties:
+            mac:
+              description: MAC address of the client
+              type: string
+              pattern: ^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$
+            passphrase:
+              description: Passphrase of this entry
+              type: string
+              minLength: 8
+              maxLength: 32
+            username:
+              description: Username of the entry
+              type: string
+              minLength: 1
+              maxLength: 31
+            vlan:
+              description: The VLAN(s) to which the user's traffic should be mapped.
+              type: integer
+              minimum: 1
+              maximum: 4094
+            expiration_time:
+              description: >-
+                Expiry time for the epsk will be set to default "none". And
+                maximum of 5 year can be set. It will pick the date and time
+                '2024-06-08T05:17:00.000Z'(ISO time) or duration (2 -
+                hours/days/months/years). which will be converted to epoch and
+                saved.
+              type: string
+Api.V2.PUT.Device.wifi-enterprise.Wlan_epsk_Edit:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - username
+    properties:
+      passphrase:
+        description: Passphrase of this entry
+        type: string
+        minLength: 8
+        maxLength: 32
+      username:
+        description: Username of the entry.
+        type: string
+        minLength: 1
+        maxLength: 31
+      expiration_time:
+        description: >-
+          Expiry time for the epsk will be set to default "none". And maximum of
+          5 year can be set. It will pick the date and time
+          2024-06-08T05:17:00.000Z'(ISO time) or duration (2 -
+          hours/days/months/years). which will be converted to epoch and saved.
+        type: string
+      managed_account:
+        description: Managed account ID of the WLAN being edited
+        type: string
+Api.V2.POST.Device.wifi-enterprise.Wlan_epsk_Delete:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - include_list
+    properties:
+      include_list:
+        description: >-
+          Array of ePSK Entry names that should be deleted or “all” to delete
+          all entries.
+        anyOf:
+          - type: array
+            minItems: 1
+            items:
+              type: string
+          - type: string
+            enum:
+              - all
+      exclude_list:
+        description: >-
+          Array of ePSK Entry names that should not be deleted to be used in
+          conjunction with “all” include_list option.
+        type: array
+        minItems: 1
+        items:
+          type: string
+      managed_account:
+        description: >-
+          Managed account ID of the WLAN being edited, pass "" for base
+          infrastructure, shared if epsk is shared or the managed Account name
+        type: string
+Api.V2.DELETE.Device.wifi-enterprise.Wlan_epsk:
+  parameters:
+    - in: query
+      name: expired
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}

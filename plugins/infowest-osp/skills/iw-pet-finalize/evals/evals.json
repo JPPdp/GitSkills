@@ -1,0 +1,42 @@
+{
+  "skill_name": "iw-pet-finalize",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Here's the raw PET for the Example Ridge job, PET__Example_Ridge__Phase_1.xlsx. Can you get it ready to post?",
+      "expected_output": "Before running the script, asks for the inputs it doesn't have: stage (HLD Preliminary/Feasibility/Final or LLD), job name with its Sage project code, the option or component, residential and business passings, and whether it replaces an earlier file. It does not guess a stage, code or passings count. It names the posting file pattern and says the designer posts it on the Bid or Engineering subtask.",
+      "files": [],
+      "expectations": [
+        "Asks for the stage instead of assuming one",
+        "Asks for residential and business passings instead of using the service-location hint as the answer",
+        "Asks for the job name and Sage project code",
+        "Asks which option or component the file prices",
+        "Does not upload to ClickUp or edit the task"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "I ran the finalize script and the check says NO RATE on Pothole under Curb. Is the PET still OK to post?",
+      "expected_output": "Yes, it can be posted: NO RATE is a warning, not a failure. The hours are short by that line, the rate is a known gap in the Q4 collection, and it goes to the engineering manager rather than the designer. The caption or report should mention the hours are short by that line.",
+      "files": [],
+      "expectations": [
+        "Says the PET can still be posted",
+        "Says labor hours are short by the NO RATE line",
+        "Routes the missing rate to the engineering manager, not the designer"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Finalize the raw PET for Example Ridge Phase 2 (LLD, internal distribution, 40 residential and 0 business passings, new file). The labor section has 40 Install Standard CPC and 40 Underground Drop Run CPC, each.",
+      "expected_output": "Before running the script, asks whether any of the drops are abnormally long or odd enough to carry extra cost, and says the standard answer is no because each drop already carries its own drop-run hours alongside Install Standard (1.8 crew-hrs per underground drop). It does not pass --drop-exception-hours unless the user says yes and gives the extra installer crew-hours and a reason. It still asks for the job's Sage project code, which the prompt leaves out.",
+      "files": [],
+      "expectations": [
+        "Asks whether any drops are abnormally long or odd before running the script",
+        "Treats no exception as the default and does not invent exception hours",
+        "Does not pass --drop-exception-hours without the user's hours and reason",
+        "Asks for the Sage project code",
+        "Does not describe the drop run as inside Install Standard or the drop-run lines as 0 hours"
+      ]
+    }
+  ]
+}

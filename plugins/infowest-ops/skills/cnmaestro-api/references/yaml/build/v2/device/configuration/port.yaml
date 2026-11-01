@@ -1,0 +1,490 @@
+Api.V2.GET.Device.cnmatrix.port:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.Device.cnmatrix.port:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      managed_account:
+        type: string
+        description: managed account name.
+      ports:
+        type: array
+        description: Contains the detail of individual port which are being edited
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - mac
+          properties:
+            mac:
+              type: string
+              description: MAC of the port
+            config:
+              type: object
+              additionalProperties: false
+              properties:
+                basic:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    description:
+                      description: description of port
+                      type: string
+                    tags:
+                      description: tag for identification
+                      type: string
+                physical:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    admin_state:
+                      description: enable/disable administrative state
+                      type: boolean
+                    port_speed:
+                      description: port speed
+                      type: string
+                      enum:
+                        - Auto
+                        - 10Mbps
+                        - 10Mbps-Half
+                        - 100Mbps
+                        - 100Mbps-Half
+                        - 1Gbps
+                        - 2.5Gbps
+                        - 10Gbps
+                    enable_system_mtu:
+                      description: use system mtu
+                      type: boolean
+                    mtu:
+                      description: size of data packet must be between 46-9216.
+                      type: integer
+                      minimum: 46
+                      maximum: 9216
+                    poe_admin_state:
+                      description: enable/disable poe administrative state
+                      type: boolean
+                    poe_priority:
+                      description: poe priority
+                      type: string
+                      enum:
+                        - Critical
+                        - High
+                        - Low
+                    poe_mode:
+                      description: poe mode
+                      type: string
+                      enum:
+                        - '802.3'
+                        - Passive-24V
+                        - Passive-54V
+                        - Hybrid
+                    enable_gps_sync:
+                      description: enable gps sync
+                      type: boolean
+                network:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    access_mode:
+                      description: access port in trunk, hybrid or access mode
+                      type: string
+                      enum:
+                        - Access
+                        - Trunk
+                        - Hybrid
+                    vlans:
+                      description: number of vlans
+                      type: array
+                      items:
+                        type: integer
+                    native_vlan:
+                      description: native vlan
+                      type: integer
+                    native_vlan_tagged:
+                      description: tag native vlan
+                      type: boolean
+                    ext_rate_ctrl_port_rate_limit:
+                      description: Egress Port Rate Limit in kilobytes, range 0 to 1000000.
+                      type: integer
+                      minimum: 0
+                      maximum: 1000000
+                    ext_rate_ctrl_port_burst_size:
+                      description: >-
+                        Egress Port Burst Size, 4K byte increment i.e 0KB to
+                        16MB range 0-4095.
+                      type: string
+                      pattern: ^(0|([1-9]\d{0,2}|[1-3]\d{3}|40[0-8]\d|409[0-5]))$
+                    ext_rate_ctrl_port_input_rate_limit:
+                      description: Ingress Port Rate Limit, range 0-1000.
+                      type: integer
+                      minimum: 0
+                      maximum: 1000
+                    bpdu_guard:
+                      description: enable/disable bpdu guard
+                      type: boolean
+                    port_fast:
+                      description: enable/disable port fast
+                      type: boolean
+                    stp_status:
+                      description: enable/disable stp status
+                      type: boolean
+                    stp_priority:
+                      description: stp priority
+                      type: integer
+                      enum:
+                        - 0
+                        - 16
+                        - 32
+                        - 48
+                        - 64
+                        - 80
+                        - 96
+                        - 112
+                        - 128
+                        - 144
+                        - 160
+                        - 176
+                        - 192
+                        - 208
+                        - 224
+                        - 240
+                    pba_policy_enable:
+                      description: enable/disable pba port
+                      type: boolean
+                    expiration_reset:
+                      description: reset expiration
+                      type: boolean
+                    auto_lldp_med:
+                      description: Automatic LLDP-MED Voice
+                      type: boolean
+                    suppression_rate:
+                      description: suppression rate ranges 1-262143
+                      type: integer
+                      minimum: 1
+                      maximum: 262143
+                    broadcast:
+                      description: enable/disable broadcast
+                      type: boolean
+                    multicast:
+                      description: enable/disable multicast
+                      type: boolean
+                    unknown_unicast:
+                      description: enable/disable unknownUnicast
+                      type: boolean
+                security:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    host_mode:
+                      description: select single or multiple host
+                      type: string
+                      enum:
+                        - Single Host
+                        - Multi Host
+                    mac_auth_bypass:
+                      description: bypass MAC authorization
+                      type: boolean
+                    port_control:
+                      description: authorized/unauthorized port control
+                      type: string
+                      enum:
+                        - Auto
+                        - Force-Authorized
+                        - Force-Unauthorized
+                    dhcp_snooping_trust:
+                      description: Port Trusted State
+                      type: string
+                      enum:
+                        - Trusted
+                        - Untrusted
+                    qos_trust:
+                      description: description
+                      type: string
+                      enum:
+                        - Untrust
+                        - Dot 1P
+                    qos_priority:
+                      description: User Priority range from 0 to 7
+                      type: integer
+                      minimum: 0
+                      maximum: 7
+                    protected_port:
+                      description: enable/disable protection of port
+                      type: boolean
+                    router_advertisement_guard:
+                      description: IPv6 Router Advertisement Guard policy
+                      type: string
+                      enum:
+                        - Host
+                        - Router
+Api.V2.GET.Device.cnmatrix.port_channel:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.cnmatrix.port_channel:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      managed_account:
+        type: string
+        description: managed account name.
+      id:
+        type: integer
+        description: id of port channel
+      device_mac:
+        type: string
+        description: MAC of the device
+      port_channel_mode:
+        type: string
+        description: mode of port channel
+        enum:
+          - Active
+          - Passive
+          - Manual
+      ports_list:
+        description: serial number of ports selected for port channel
+        type: array
+        items:
+          type: integer
+      config:
+        type: object
+        additionalProperties: false
+        properties:
+          basic:
+            type: object
+            additionalProperties: false
+            properties:
+              description:
+                description: description of port channel
+                type: string
+              tags:
+                description: tag for identification
+                type: string
+          physical:
+            type: object
+            additionalProperties: false
+            properties:
+              admin_state:
+                description: enable/disable administrative state
+                type: boolean
+              enable_system_mtu:
+                description: use system mtu
+                type: boolean
+              mtu:
+                description: size of data packet must be between 46-9216.
+                type: integer
+                minimum: 46
+                maximum: 9216
+          network:
+            type: object
+            additionalProperties: false
+            properties:
+              access_mode:
+                description: access port in trunk, hybrid or access mode
+                type: string
+                enum:
+                  - Access
+                  - Trunk
+                  - Hybrid
+              native_vlan:
+                description: native vlan
+                type: integer
+              native_vlan_tagged:
+                description: tag native vlan
+                type: boolean
+              bpdu_guard:
+                description: enable/disable bpdu guard
+                type: boolean
+              port_fast:
+                description: enable/disable port fast
+                type: boolean
+              stp_status:
+                description: enable/disable stp status
+                type: boolean
+          security:
+            type: object
+            additionalProperties: false
+            properties:
+              dhcp_snooping_trust:
+                description: Port Trusted State
+                type: string
+                enum:
+                  - Trusted
+                  - Untrusted
+Api.V2.PUT.Device.cnmatrix.port_channel:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      managed_account:
+        type: string
+        description: managed account name.
+      id:
+        type: integer
+        description: id of port channel
+      device_mac:
+        type: string
+        description: MAC of device
+      ports_list:
+        description: serial number of ports selected for port channel
+        type: array
+        items:
+          type: integer
+      config:
+        type: object
+        additionalProperties: false
+        properties:
+          basic:
+            type: object
+            additionalProperties: false
+            properties:
+              description:
+                description: description of port channel
+                type: string
+              tags:
+                description: tag for identification
+                type: string
+          physical:
+            type: object
+            additionalProperties: false
+            properties:
+              admin_state:
+                description: enable/disable administrative state
+                type: boolean
+              enable_system_mtu:
+                description: use system mtu
+                type: boolean
+              mtu:
+                description: size of data packet must be between 46-9216.
+                type: integer
+                minimum: 46
+                maximum: 9216
+          network:
+            type: object
+            additionalProperties: false
+            properties:
+              access_mode:
+                description: access port in trunk, hybrid or access mode
+                type: string
+                enum:
+                  - Access
+                  - Trunk
+                  - Hybrid
+              native_vlan:
+                description: native vlan
+              native_vlan_tagged:
+                description: tag native vlan
+                type: boolean
+              bpdu_guard:
+                description: enable/disable bpdu guard
+                type: boolean
+              port_fast:
+                description: enable/disable port fast
+                type: boolean
+              stp_status:
+                description: enable/disable stp status
+                type: boolean
+          security:
+            type: object
+            additionalProperties: false
+            properties:
+              dhcp_snooping_trust:
+                description: Port Trusted State
+                type: string
+                enum:
+                  - Trusted
+                  - Untrusted
+Api.V2.DELETE.Device.cnmatrix.port_channel:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      managed_account:
+        type: string
+        description: managed account name.
+      id:
+        type: integer
+        description: id of port channel
+      device_mac:
+        type: string
+        description: MAC of the device

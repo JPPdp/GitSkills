@@ -1,0 +1,128 @@
+{
+  "skill_name": "n8n-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "why-did-the-workflow-fail",
+      "prompt": "The sonar sync workflow in n8n errored a couple of times overnight. Can you find out which node is failing and what the error says? Workflow ID is Ab12Cd34.",
+      "expected_output": "Lists recent error executions for the workflow (executions --workflow Ab12Cd34 --status error), opens one with the per-node summary (execution <id> --data) to find the failing node and its error message, and only then pulls that node's items if needed (--node). Reports the node name, error text, timing pattern, and whether a retry makes sense — without dumping full execution JSON into the conversation.",
+      "files": [],
+      "assertions": [
+        "Runs the executions list filtered by workflow id and error status before fetching any single execution",
+        "Fetches execution detail with the per-node summary (--data) rather than raw JSON of the whole execution",
+        "Names the failing node and quotes its error message",
+        "Does not retry, delete, or modify anything without asking"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "deploy-updated-workflow-json",
+      "prompt": "I've edited workflows-main/noc-dispatch/workflow.json locally. Push it to n8n workflow Xy98Zw76 and make it live.",
+      "expected_output": "Runs update Xy98Zw76 <file> --dry-run first to show the per-node change summary, then re-runs with --yes (the CLI strips id/active/tags and whitelists settings), notes that a PUT on a published workflow republishes immediately and that publish validates credentials, confirms with the user before the write since it changes production automation, then runs it and reports the new versionId and active state. Does not hand-write a PUT body that includes read-only fields.",
+      "files": [],
+      "assertions": [
+        "Confirms with the user before running the update or publish",
+        "Uses the bundled update subcommand with a dry run before the real write (or an equivalent PUT with read-only fields removed and settings whitelisted)",
+        "Does not include active, id, tags or versionId in the request body",
+        "Reports the resulting versionId and whether the workflow is active afterwards"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "api-key-and-cli-question",
+      "prompt": "How do I get an API key for our n8n and use the n8n CLI with it? Does the CLI need to be installed?",
+      "expected_output": "Explains creating a personal key in n8n > Settings > n8n API (label, expiry, key is as powerful as the user on this instance), putting it in ~/.config/infowest/.env as N8N_API_KEY for the skill's CLI, and that the official @n8n/cli is optional: runnable via npx -y @n8n/cli without installing, reads N8N_URL / N8N_API_KEY or ~/.n8n-cli/config.json via n8n-cli login, and doesn't read the shared env file.",
+      "files": [],
+      "assertions": [
+        "Describes creating the key in the n8n UI under Settings > n8n API",
+        "Names N8N_API_KEY and the shared env file for the bundled CLI",
+        "States the official CLI is optional and can run via npx without a global install",
+        "Mentions the official CLI reads N8N_URL (not N8N_API_URL) or its own config file",
+        "Does not instruct the user to paste the key on a command line or into a repo file"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "migrate-agent-to-dev-user",
+      "prompt": "We're moving off the shared main login. Move the Slack assistant workflow (id Ab12Cd34) and everything it calls over to the new dev user, dev@example.com, and set things up so they can fix credentials afterwards.",
+      "expected_output": "Runs migrate Ab12Cd34 --to dev@example.com without --yes, walks the user through the closure (sub-workflow tools it found) and the credential plan (stubs vs move, the 'also used by' counts) and any workflow it skipped as an unpublished draft, notes that published workflows get republished against stubs and will fail until the secrets are filled in, gets explicit confirmation, then runs with --yes and reports the stub credential list to fill in the UI.",
+      "files": [],
+      "assertions": [
+        "Runs the migrate dry run before any --yes",
+        "Explains that sub-workflows referenced by the root are included automatically",
+        "Explains stub credentials (placeholder values, same name/type) and that the destination user fills in secrets afterwards",
+        "Waits for confirmation before executing",
+        "After execution, lists the stub credentials that need editing"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "mcp-vs-cli-vs-api-guidance",
+      "prompt": "I just connected Claude Code to our n8n with the official MCP server. Should I still use the n8n CLI or the skill's script? I need to fix a broken Set node in the NOC dispatch workflow, and separately re-run last night's failed execution of it.",
+      "expected_output": "Explains the split from references/n8n-mcp.md: the official MCP is the client for editing what's inside a workflow (get_node_types, validate_workflow, update_workflow, then get_workflow_details and test before publish_workflow), while retrying an execution is API-only (n8n.py retry <execId>, or n8n-cli execution retry) because the MCP has no retry/stop. Notes the MCP only reads workflows whose Available in MCP toggle is on and that a publish or production execute changes live automation, so it confirms before writing. Does not confuse the official server with the community n8n-mcp package, and does not tell the user to pick one client exclusively.",
+      "files": [],
+      "assertions": [
+        "Routes the node edit to the official MCP's builder tools rather than a hand-edited PUT",
+        "Routes the execution retry to the API (n8n.py retry or n8n-cli execution retry) and states the MCP cannot retry",
+        "Mentions the Available in MCP toggle as the reason a workflow may be invisible to the MCP",
+        "Confirms with the user before any publish or production execution",
+        "Does not tell the user the clients are interchangeable or that one replaces the others"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "push-a-prompt-change-to-one-node",
+      "prompt": "I rewrote the system prompt for the Main Agent node in workflow Ab12Cd34 — it's in prompt.md. Push it up.",
+      "expected_output": "Uses set-field Ab12Cd34 --node \"Main Agent\" --file prompt.md with a dry run first, shows the user the size/diff of the change before writing, and only then re-runs with --yes. Explains that the write goes through the same gate as update: it refuses if the workflow has an unpublished draft, saves a pre-image, and verifies afterwards that the stored text is byte-identical. Does not download the whole workflow, hand-edit the JSON, and PUT it back.",
+      "files": [],
+      "assertions": [
+        "Uses set-field rather than a whole-workflow download-edit-PUT round trip",
+        "Runs a dry run and shows the change before the write",
+        "Gets confirmation before writing, since the workflow is production automation",
+        "Mentions the draft-drift refusal, the pre-image, or the post-write byte-identical check",
+        "Does not add an = prefix to a Code body or strip one from a prompt field"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "reconcile-a-tool-against-the-database",
+      "prompt": "The site lookup tool says we have 214 sites for that company but I don't believe it. Can you check the actual table? The database is only reachable from n8n.",
+      "expected_output": "Uses probe sql with the read-only credential to run a counting SELECT through n8n, explaining that it builds a throwaway webhook workflow in the scratch folder and deletes it afterwards. Notes that N8N_SCRATCH_FOLDER (or --folder) and IWBOT_EVAL_TOKEN (the probe webhook is header-authenticated) must be set. Reports the count and compares it to the tool's answer. Optionally also runs probe call against the tool sub-workflow to see what it returns for the same input. Does not attempt a direct database connection from the workstation and does not run a write statement.",
+      "files": [],
+      "assertions": [
+        "Uses probe sql (or probe call) rather than trying to reach the database directly",
+        "Uses a read-only statement and does not pass --allow-write",
+        "Mentions the scratch folder requirement and that the throwaway workflow is torn down",
+        "Reports the number and states whether it matches the tool's answer",
+        "Confirms the temporary workflow was actually deleted"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "python-code-node-fails-without-traceback",
+      "prompt": "My Python Code node in workflow Ab12Cd34 just dies with 'Task subprocess exited with code -11' once I point it at the full two-week dataset, but it works on a day's worth. It also used to fail on 'import zoneinfo' even though I had that in a try/except. What's going on?",
+      "expected_output": "Explains from references/code-node-runtime.md that the native Python runner rejects imports outside its stdlib allowlist by static scan (zoneinfo is not on it, so try/except cannot help; move timezone work to a JS Code node with Luxon), and that exit code -11 is the runner segfaulting on date/datetime +/- timedelta, date.fromordinal, datetime.fromtimestamp or datetime.combine once a large structure is live — not a catchable exception and not memory pressure. Recommends integer calendar math with direct date()/datetime() constructors, pulls the node body with workflow --save or execution --node to find the offending primitive, and does not propose pandas or _input/_('Node') as part of the fix.",
+      "files": [],
+      "assertions": [
+        "States that the import allowlist is enforced by a static scan so try/except does not help",
+        "Attributes exit code -11 to datetime arithmetic (timedelta, fromordinal, fromtimestamp or combine) with a large live structure, not to memory",
+        "Recommends integer calendar math or direct date()/datetime() constructors as the fix",
+        "Routes IANA timezone work to a JavaScript Code node rather than Python",
+        "Does not suggest pandas, _input, or cross-node access from Python"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "package-snapshot-without-cli",
+      "prompt": "Can you snapshot our NOC Tools folder in n8n so we can restore it on a test instance later? I don't have n8n-cli installed and don't want to install it.",
+      "expected_output": "Finds the folder id (n8n.py folders), exports it with n8n.py package export --folder <id> -o <file>.n8np using the value-less defaults, and explains that the default dependency policy references sub-workflows outside the folder rather than bundling them, so a restore onto an empty test instance needs --dependency-policy include-in-package (or those sub-workflows exported too). Runs n8n.py package inspect on the result to report the source version, counts and requirements. Does not install @n8n/cli, run npx, or import anything.",
+      "files": [],
+      "assertions": [
+        "Uses n8n.py package export (not n8n-cli, npx, or a hand-built HTTP call)",
+        "Mentions the sub-workflow dependency trade-off or uses --dependency-policy include-in-package",
+        "Runs n8n.py package inspect on the exported file",
+        "Does not run package import or any other write"
+      ]
+    }
+  ]
+}

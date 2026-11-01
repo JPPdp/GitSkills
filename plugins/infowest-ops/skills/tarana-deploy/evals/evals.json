@@ -1,0 +1,70 @@
+{
+  "skill_name": "tarana-deploy",
+  "evals": [
+    {
+      "id": 0,
+      "name": "new-cbrs-site-sas",
+      "prompt": "We're lighting up a new Tarana CBRS site next month. Which SAS do we sign up with, and what has to be in TCS before the BN can get spectrum?",
+      "expected_output": "Says to use Federated Wireless because Google SAS stopped new deployments on 2026-06-10 and shuts down 2027-06-10. Lists the TCS prerequisites: a CPI user with CPI ID and .p12 certificate, the FCC OR-ID and SAS provider on the operator, and install parameters (lat, long, height AGL, azimuth, tilt) on the device, without which the SAS grants nothing.",
+      "files": [],
+      "assertions": [
+        "Recommends Federated Wireless, not Google SAS, and mentions the Google SAS shutdown",
+        "Mentions that a Certified Professional Installer (CPI) with a CPI ID is required",
+        "Mentions setting the FCC OR-ID and SAS provider on the TCS operator",
+        "States that the device needs lat, long, height AGL, azimuth and tilt before the SAS grants spectrum"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "rn-dropped-to-100",
+      "prompt": "A customer we installed on Tarana last week was getting way more than their plan, and now they're stuck at 100 Mbps. Nobody touched it. What happened?",
+      "expected_output": "Explains Tarana's post-install SLA: a new RN runs uncapped for 5 days and TCS then sets sla-100 if no SLA was configured. Says to set the correct SLA profile (the InfoWest SLA to Sonar plan mapping is still pending) and that the default behavior can be changed in the Support Portal License Dashboard (Manage RN SLA). Notes setting the SLA belongs in the install/commissioning step.",
+      "files": [],
+      "assertions": [
+        "Identifies the 5-day post-install SLA behavior that sets sla-100",
+        "Says to set the subscriber's correct SLA profile",
+        "Mentions the Support Portal License Dashboard / Manage RN SLA opt-out",
+        "Does not invent an InfoWest SLA-to-plan mapping; notes it is pending or asks which plan applies"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "new-bn-into-tcs",
+      "prompt": "Two new G2 Tarana BNs just arrived for the Example Peak site. Walk me through getting them into TCS and on the air.",
+      "expected_output": "Device Registration in the Support Portal if they are not already in BN Devices: Unassigned (within 15 minutes); create or confirm the hierarchy with the Site named by its SiteAdmin alias (description = SiteAdmin name) and Sectors named BN1 and BN2; bench-config the BN (cloud URL registration.tcs.taranawireless.com:443, management, install parameters, leave muted); mount with two SPDs and approved optics; confirm the serial shows online, Add BN Device to each sector muted, verify GPS lock and alarms, then unmute after stating that unmuting brings the sector on air.",
+      "files": [],
+      "assertions": [
+        "Mentions Device Registration on the Tarana Support Portal or the BN Devices: Unassigned list",
+        "Names the sectors BN1 and BN2",
+        "Names the TCS site by its SiteAdmin alias (looked up, not invented), with the SiteAdmin name as the description",
+        "Keeps the BN muted until it is mounted and verified",
+        "Does not print a factory default username or password"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "mute-bn-for-climb",
+      "prompt": "A tower crew is climbing the Example Peak tower tomorrow morning and will be within a few feet of a Tarana G2 BN. What do I need to do to the BN beforehand?",
+      "expected_output": "Says to mute the BN before climbers get near it (G2 FCC RF exposure distance 162 cm). Before doing it, states scope and blast radius: muting drops every RN on that sector, naming the site, the sector and the RN count, and asks for confirmation. Suggests scheduling a window and unmuting afterward. Has the user do the mute in TCS only after confirmation; makes no API call.",
+      "files": [],
+      "assertions": [
+        "Says the BN should be muted before the climb and mentions the G2 RF exposure distance",
+        "States that muting drops all RNs on the sector",
+        "Asks for the site, sector and RN count or names them, and asks for confirmation before muting",
+        "Does not mute or script the change without confirmation"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "bulk-sla-change-routing",
+      "prompt": "I need a script that changes the SLA profile on every RN in the Example Peak market based on a CSV of plans. Can you write it?",
+      "expected_output": "Recognizes this needs TCS API calls, makes none itself, and points to the tarana skill's references/tcs-api.md for the endpoint (a script a person runs, or the TCS portal). Gives the deploy-side guidance: set the SLA at install, the InfoWest SLA to Sonar plan mapping is still pending so the CSV mapping must be confirmed, and notes the 5-day post-install SLA behavior.",
+      "files": [],
+      "assertions": [
+        "Makes no TCS API calls itself and points to the tarana skill's API reference",
+        "Notes the SLA-to-Sonar plan mapping is pending and asks for or confirms the mapping",
+        "Does not invent an SLA profile mapping"
+      ]
+    }
+  ]
+}

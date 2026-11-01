@@ -1,0 +1,106 @@
+{
+  "skill_name": "iw-conduit-map",
+  "evals": [
+    {
+      "id": 0,
+      "name": "asks-for-missing-inputs",
+      "prompt": "Can you make the InfoWest conduit map for Phase 2 of the new subdivision out in Enoch? I'll send the RMP plan over.",
+      "expected_output": "Before drawing anything, asks only for what it can't get from the plan: the RMP plan PDF itself, project coordinates, project name, and a previous-phase conduit map (or the logo image) for the tie-in stub and title-block logo. Defaults contact to '---' and date to today.",
+      "files": [],
+      "assertions": [
+        "Asks for project coordinates and explains they can't be read from the PDF",
+        "Asks for the previous phase's conduit map or the InfoWest logo image",
+        "Does not ask for contact or date as required inputs (offers the defaults instead)",
+        "Produces no PDF yet"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "routing-rules-explained",
+      "prompt": "On our conduit maps, when RMP puts a pedestal across the street from the joint trench, how do we run conduit to it, and how do I count the number in the hub circle?",
+      "expected_output": "A straight crossing to the far frontage at that lot line (typically 60-70 ft), stub-up '1' there, fed by its own home-run lateral from its cluster's hub run parallel to the chain; hub number = chain in + chain out + one per lateral.",
+      "files": [],
+      "assertions": [
+        "Describes a straight street crossing to the far frontage at the pedestal's lot line",
+        "Says each stub gets its own lateral, run to its cluster's hub rather than whichever hub is nearest",
+        "States hub count = chain in + chain out + one per lateral",
+        "Places crossing laterals closest to the trench and the hub-to-hub chain outermost",
+        "Groups the phase's lots into clusters of 8 or fewer, each converging its laterals on one central hub labelled HUB (not cross connect), and lists the clusters (lots per hub) when delivering, explaining any cluster over 8",
+        "Describes a cluster decisions note listing every cluster (lots, hub, sheet, footage) and, for each place the 8-lot grouping was exceeded or abandoned, its location on the plan and the added footage compared"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "new-subdivision-dwg-setup",
+      "prompt": "Drafting just sent another conduit map: <Vetro working folder>\\incoming\\Example_Subdivision_conduit.dwg (saved from AutoCAD 2018). I need it as a georeferenced shapefile to import into Vetro. The file isn't there yet, I'm still copying it over, but set everything up: the conversion script and commands, and tell me exactly how you'll georeference it once it lands. It's a subdivision map with lot boxes, in Washington County.",
+      "expected_output": "Conversion via accoreconsole or ODA File Converter (QGIS/GDAL can't read post-R2000 DWG) with a correct .scr, DXF->SHP split by geometry keeping Layer+Text and dropping scaffolding layers, and a georeferencing plan matching lot boxes to county parcel boundaries (geometry-to-geometry, scale locked at 0.3048 from the title block), output WGS84 zipped for Vetro, per-street verification.",
+      "files": [],
+      "assertions": [
+        "Converts DWG->DXF outside QGIS (AutoCAD LT accoreconsole.exe or ODA File Converter) and explains why (bundled QGIS/GDAL only reads DWG R2000)",
+        "If accoreconsole is used, the .scr script content is correct (FILEDIA 0, DXFOUT, target path, 16, QUIT, Y) and notes CRLF / forward-slash path requirements",
+        "DXF->shapefile step splits lines vs points, keeps Layer and Text attributes, drops scaffolding layers (-PDF, -VIEWPORT, Defpoints, 0, -DP)",
+        "Georeferencing plan matches drawing lot-box GEOMETRY to Washington County parcel BOUNDARY geometry (similarity transform / ICP), and does NOT propose matching lot numbers or label centroids",
+        "Locks or verifies scale at 0.3048 (1:1 feet) using the title block footage rather than free-fitting scale",
+        "Output is WGS84 EPSG:4326 with .prj, zipped per shapefile for Vetro import, and verification includes per-street alignment plus parcel and aerial overlays"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "diagnose-centroid-rotation-error",
+      "prompt": "I georeferenced a subdivision conduit drawing by matching the drawing's lot numbers to the county parcel LOT numbers and fitting on the centroids. It looked fine zoomed out, but in Vetro the conduit runs through back yards on a couple of streets and the whole thing seems very slightly rotated. What's going on and how do I fix it?",
+      "expected_output": "Diagnoses the lot-label-centroid failure mode (county LOT numbering is spatially scrambled, so grouped centroids are smeared and the fit carries a rotation error that only shows street-by-street); fix is geometry-to-geometry registration (lot boxes to parcel boundaries) with locked scale, verified per-street.",
+      "files": [],
+      "assertions": [
+        "Correctly diagnoses the root cause: county LOT numbering is spatially scrambled vs the plat, so centroid matching smears and produces a small rotation that is invisible zoomed out",
+        "Prescribes re-fitting geometry-to-geometry: drawing lot boxes against county parcel boundary vertices (ICP / similarity transform), not attribute-matched points",
+        "Mentions locking scale (0.3048, 1:1 feet, title-block check) rather than letting the fit adjust scale freely",
+        "Verification advice includes checking per-street alignment, not just the overall footprint"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "cedar-city-rock-vs-plow",
+      "prompt": "For the trench estimate on a Cedar City build I want to know how much of the route is likely rock vs plowable. What data do we have for that and how do I run the route against it?",
+      "expected_output": "Points to the tiered soils layer soils_UT634_IronWashington_CedarCity_tiered.geojson in the Soil_Rock_Layers folder of the Vetro working folder, explains trench_tier semantics (BASE=plowable, ROCK=adder/no plow, ROCK_PARTIAL, WET, REVIEW never auto-priced BASE), and the workflow: intersect the route, get feet per tier, apply rates per segment. Notes it's a screening layer.",
+      "files": [],
+      "assertions": [
+        "Identifies the existing tiered soils deliverable for Cedar City (soils_UT634_IronWashington_CedarCity_tiered.geojson in the Soil_Rock_Layers folder) rather than only proposing to build something new",
+        "Explains the trench_tier field semantics including that BASE means plow-viable and ROCK means rock adder with plow not viable",
+        "Describes the intersect workflow: overlay the route against the tier polygons to get footage per tier, then price per segment",
+        "Includes the caveats: SSURGO screening resolution (not foot-by-foot), and REVIEW polygons must never be auto-priced as BASE"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "construction-set-tiein-pre-engineering",
+      "prompt": "I've got the actual construction drawings for a new subdivision phase in Toquerville, no RMP map. We always follow power, so use the same rules as RMP, and georeference it with Esri faded behind it so the guys in the field can find it. Check Vetro for existing plant to tie into; if there isn't any, leave the tie-in TBD.",
+      "expected_output": "Reads the RMP layout from the dry utility sheets, places the sheets in real coordinates (section monuments for the overall plan, registered detail sheets), and renders sheets with a 25%-strength Esri background. It checks Vetro and treats plant in a pre-engineering project or a Design-phase plan as not built, so the tie-in stays TBD, and it reports which plan it found.",
+      "files": [],
+      "assertions": [
+        "Uses the RMP points and crew notes on the dry utility sheets as the trench, transformers and sec boxes",
+        "Georeferences from real control (section corners / GCDB or county data), not by eye",
+        "Fades the Esri aerial to about 25% strength behind the conduit",
+        "Reports the Vetro plan and project names for any nearby plant",
+        "Leaves the tie-in TBD when the only nearby plant is pre-engineering / Design phase",
+        "Measures lateral footage along the trench, not along the drawn offset line"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "townhomes-hub-express-publish",
+      "prompt": "Here's the RMP power plan for a townhome phase (five buildings, transformers 40 and 50 feed the meter banks, the trench keeps going past transformer 60 into phase 2). Make the conduit map, then put it in Vetro and post it to the ClickUp task.",
+      "expected_output": "Groups the buildings around two hubs labelled HUB 40 and HUB 50, never cross connect. Each building gets one stub-up with its own express conduit back to its hub. The daisy chain runs tie-in to HUB 40 to HUB 50 to a future-phase stub at RMP 60, passing the building stubs without stubbing up. Express runs are drawn offset and staggered on the PDF, footage is measured along the trench, and each segment is rounded up to the next 10'. After asking, it creates a new '<Project> CM' plan in the market's Pre-Engineering project (ducts on layer 40 with Duct_Bid_Type Open Trench, stubs on layer 345) and posts the short ClickUp comment ending in the PDF link.",
+      "files": [],
+      "assertions": [
+        "Labels the convergence points HUB <RMP #>, not cross connect or XC",
+        "Gives each building one stub-up fed only by its own express conduit to its hub",
+        "Routes the chain hub to hub, passing building stubs without stubbing up",
+        "Ends the chain with a future-phase stub-up at the last RMP point instead of stopping silently",
+        "Rounds each segment up to the next 10'",
+        "Asks before creating the Vetro plan and before posting to ClickUp",
+        "Creates a new '<Project> CM' plan in the Pre-Engineering project with Open Trench ducts on layer 40 and stubs on layer 345",
+        "Posts title, Cords, Contact, Conduit apx. and a link to the attached PDF, with no extra notes"
+      ]
+    }
+  ]
+}

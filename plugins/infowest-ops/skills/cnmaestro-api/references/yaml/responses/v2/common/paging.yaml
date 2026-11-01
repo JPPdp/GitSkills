@@ -1,0 +1,19 @@
+paging:
+  type: object
+  additionalProperties: false
+  properties:
+    offset:
+      type: integer
+      description: Number of items to skip
+    limit:
+      type: integer
+      description: Maximum number of resources in a single request
+    total:
+      type: integer
+      description: Total number of resources found
+    status:
+      type: string
+      description: progress of the long-running request
+    next_continuation_token:
+      type: string
+      description: Continuation token for subsequent requests

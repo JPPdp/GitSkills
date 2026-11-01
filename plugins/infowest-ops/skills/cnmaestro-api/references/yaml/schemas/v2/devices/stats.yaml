@@ -1,0 +1,180 @@
+devices.statistics:
+  get:
+    tags:
+      - Statistics
+    summary: Returns devices statistics.
+    description: >
+            Retrieve statistics data from a resource (currently only devices are supported). 
+            Statistics parameters can be used in tandem with parameters available for the resource.
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+      - $ref: '../common/parameters.yaml#/query/mode'
+      - $ref: '../common/parameters.yaml#/query/network'
+      - $ref: '../common/parameters.yaml#/query/tower'
+      - $ref: '../common/parameters.yaml#/query/site'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.mac.statistics:
+  get:
+    tags:
+      - Statistics
+    summary: Returns single device statistics.
+    description: >
+            Retrieve statistics data from a resource (currently only devices are supported). 
+            Statistics parameters can be used in tandem with parameters available for the resource.
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/path/mac'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.mac.performance:
+  get:
+    tags:
+      - Performance
+    summary: Returns single device performance.
+    description: > 
+            Retrieve performance data from a resource (currently only devices are supported).
+            Performance parameters can be used in tandem with parameters available for the resource.
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/path/mac'
+      - $ref: '../common/parameters.yaml#/query/start_time.required'
+      - $ref: '../common/parameters.yaml#/query/stop_time.required'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+networks.nid.links.statistics:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Returns network links statistics.
+    description: Returns network links statistics
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+      - $ref: '../common/parameters.yaml#/path/nid'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.mac.links.statistics:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Returns device links statistics.
+    description: Returns device links statistics
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+      - $ref: '../common/parameters.yaml#/path/mac'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.mac.links.name.statistics:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Returns device per link statistics.
+    description: Returns device per links statistics
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+      - $ref: '../common/parameters.yaml#/path/mac'
+      - $ref: "../common/parameters.yaml#/path/link_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.mac.links.name.performance:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Returns device per link performance data.
+    description: Returns device per links performance data
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+      - $ref: '../common/parameters.yaml#/path/mac'
+      - $ref: "../common/parameters.yaml#/path/link_name"
+      - $ref: '../common/parameters.yaml#/query/start_time.required'
+      - $ref: '../common/parameters.yaml#/query/stop_time.required'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

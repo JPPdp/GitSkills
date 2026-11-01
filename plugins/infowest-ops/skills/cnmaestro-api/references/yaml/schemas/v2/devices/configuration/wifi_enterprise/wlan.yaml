@@ -1,0 +1,534 @@
+wlans:
+  get:
+    tags:
+      - WLANs
+    summary: Returns list of WLANs
+    description: Retrieve data of WLANs.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/limit"
+      - $ref: "../../../common/parameters.yaml#/query/offset"
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/query/partial_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - WLANs
+    summary: Create a WLAN
+    description: Create WLAN
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/wlan.yaml#/Api.V2.POST.Device.wifi-enterprise.Wlan/body"
+          example:
+            name: Schema Example
+            access_list:
+              acl_policy: deny
+              enable_acp: true
+              wlan_group_acp: access-control-policy-name
+              mac_auth_rad_pass: true
+              mac_auth_uppercase: false
+            advanced:
+              band_steer: disabled
+              conn_logging_port: 514
+              dhcp_option82: false
+              dhcpopt82_circuit_id: Custom/None
+              dhcpopt82_remote_id: Custom/None
+              dns_logging: ''
+              dns_logging_port: 514
+              dtim_interval: 1
+              mesh_monitor_duration: 30
+              mesh_monitor_host: ''
+              mesh_recovery_interval: 30
+              monitor_host: ''
+              pmf_assoc_comeback: 1
+              pmf_sa_query: 100
+              pmf_state: disabled
+              proxy_arp: true
+              proxy_nd: false
+              qbss: false
+              roaming_11r: false
+              roaming_11r_over_ds: false
+              roaming_11r_reassoc_timeout: 20
+              roaming_okc: false
+              rrm: true
+              11v: true
+              tunnel_mode: false
+              uapsd: false
+              unicast_dhcp: true
+            basic:
+              band: all
+              cache_cnmaestro: false
+              client_isolation: false
+              client_isolation_dynamic: false
+              client_isolation_static: false
+              drop_multicast_traffic: false
+              hidden_ssid: false
+              inactivity_time: 1800
+              max_num_clients: 127
+              mesh_auto_detect_backhaul: 
+              mesh_mode: ''
+              mesh_multi_hop: 
+              mesh_vlan_tagging: 
+              passphrase: 
+              owe_transition_ssid: 
+              security: open
+              session_time: 28800
+              shutdown: false
+              ssid: cnPilot
+              vlan: 1
+              vlan_pool: disabled
+            description: Example WLAN
+            guest_access:
+              ga_access_redirect_http_only: true
+              ga_access_type: click-through
+              ga_access_url_ap_location: false
+              ga_access_url_client_ip: false
+              ga_access_url_rssi: false
+              ga_cn_portal_name: ''
+              ga_connection_mode: http
+              ga_external_portal_type: standard
+              ga_inactivity_time: 1800
+              ga_mac_fallback: false
+              ga_portal_mode: internal-access-point
+              ga_proxy_redirect_port: disabled
+              ga_redirect_user_page: 1.1.1.1
+              ga_sa_prefix_query_strings: true
+              ga_session_time: 28800
+              ga_success_action: logout-page
+              ga_wispr_ext_post: false
+              ga_xwf_access_token: ''
+              ga_xwf_key: ''
+              ga_xwf_sse_timeout: 60
+              ga_xwf_version: '2.0'
+              guest_access: false
+            passpoint:
+              hotspot_enable: false
+              anqp:
+                ipv4_addr_type: ''
+                ipv6_addr_type: ''
+                nw_auth_type: ''
+              asra: false
+              comeback_delay: 0
+              dgaf: false
+              domain_id: 0
+              hessid: disabled
+              internet: false
+              iw_venue_group: ''
+              iw_venue_type: ''
+              wan_metrics_link_status: ''
+            epsk_settings:
+              mode: 'local'
+              enable_base_personal_ssid: false
+            radius_servers:
+              auth1:
+                port: 1812
+              auth2:
+                port: 1812
+              auth3:
+                port: 1812
+              acct1:
+                port: 1813
+              acct2:
+                port: 1813
+              acct3:
+                port: 1813
+              dynamic_auth: false
+              dynamic_vlan: true
+              rad_acct_acct_on: false
+              rad_acct_timeout: 3
+              rad_acct_attempts: 1
+              rad_acct_interim_interval: 1800
+              rad_acct_mode: disabled
+              rad_acct_sync_records: false
+              rad_auth_timeout: 3
+              rad_auth_attempts: 1
+              rad_mode: load-balance
+              rad_proxy: false
+            shared: false
+            usage_limits:
+              rate_client_uplink: 0
+              rate_client_downlink: 0
+              rate_wlan_uplink: 0
+              rate_wlan_downlink: 0
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+wlans.id:
+  get:
+    tags:
+      - WLANs
+    summary: Returns single WLAN information
+    description: Retrieve data of WLAN.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/path/wlan_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - WLANs
+    summary: Update a WLAN
+    description: Update WLAN
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/wlan_name"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/wlan.yaml#/Api.V2.PUT.Device.wifi-enterprise.Wlan/body"
+          example:
+            name: Schema Example
+            access_list:
+              acl_policy: deny
+              enable_acp: true
+              wlan_group_acp: access-control-policy-name
+              mac_auth_rad_pass: true
+              mac_auth_uppercase: false
+            advanced:
+              band_steer: disabled
+              conn_logging_port: 514
+              dhcp_option82: false
+              dhcpopt82_circuit_id: Custom/None
+              dhcpopt82_remote_id: Custom/None
+              dns_logging: ''
+              dns_logging_port: 514
+              dtim_interval: 1
+              mesh_monitor_duration: 30
+              mesh_monitor_host: ''
+              mesh_recovery_interval: 30
+              monitor_host: ''
+              pmf_assoc_comeback: 1
+              pmf_sa_query: 100
+              pmf_state: disabled
+              proxy_arp: true
+              proxy_nd: false
+              qbss: false
+              roaming_11r: false
+              roaming_11r_over_ds: false
+              roaming_11r_reassoc_timeout: 20
+              roaming_okc: false
+              rrm: true
+              11v: true
+              tunnel_mode: false
+              uapsd: false
+              unicast_dhcp: true
+            basic:
+              band: all
+              cache_cnmaestro: false
+              client_isolation: false
+              client_isolation_dynamic: false
+              client_isolation_static: false
+              drop_multicast_traffic: false
+              hidden_ssid: false
+              inactivity_time: 1800
+              max_num_clients: 127
+              mesh_auto_detect_backhaul: 
+              mesh_mode: ''
+              mesh_multi_hop: 
+              mesh_vlan_tagging: 
+              passphrase: 
+              owe_transition_ssid: 
+              security: open
+              session_time: 28800
+              shutdown: false
+              ssid: cnPilot
+              vlan: 1
+              vlan_pool: disabled
+            description: Example WLAN
+            guest_access:
+              ga_access_redirect_http_only: true
+              ga_access_type: click-through
+              ga_access_url_ap_location: false
+              ga_access_url_client_ip: false
+              ga_access_url_rssi: false
+              ga_cn_portal_name: ''
+              ga_connection_mode: http
+              ga_external_portal_type: standard
+              ga_inactivity_time: 1800
+              ga_mac_fallback: false
+              ga_portal_mode: internal-access-point
+              ga_proxy_redirect_port: 123
+              ga_redirect_user_page: 1.1.1.1
+              ga_sa_prefix_query_strings: true
+              ga_session_time: 28800
+              ga_success_action: logout-page
+              ga_wispr_ext_post: false
+              ga_xwf_access_token: ''
+              ga_xwf_key: ''
+              ga_xwf_sse_timeout: 60
+              ga_xwf_version: '2.0'
+              guest_access: false
+            passpoint:
+              hotspot_enable: false
+              anqp:
+                ipv4_addr_type: ''
+                ipv6_addr_type: ''
+                nw_auth_type: ''
+              asra: false
+              comeback_delay: 0
+              dgaf: false
+              domain_id: 0
+              hessid: 00:AA:BB:CC:11:22
+              internet: false
+              iw_venue_group: ''
+              iw_venue_type: ''
+              wan_metrics_link_status: ''
+            epsk_settings:
+              mode: 'local'
+              enable_base_personal_ssid: false
+            radius_servers:
+              auth1:
+                port: 1812
+              auth2:
+                port: 1812
+              auth3:
+                port: 1812
+              acct1:
+                port: 1813
+              acct2:
+                port: 1813
+              acct3:
+                port: 1813
+              dynamic_auth: false
+              dynamic_vlan: true
+              rad_acct_acct_on: false
+              rad_acct_timeout: 3
+              rad_acct_attempts: 1
+              rad_acct_interim_interval: 1800
+              rad_acct_mode: disabled
+              rad_acct_sync_records: false
+              rad_auth_timeout: 3
+              rad_auth_attempts: 1
+              rad_mode: load-balance
+              rad_proxy: false
+            usage_limits:
+              rate_client_uplink: 0
+              rate_client_downlink: 0
+              rate_wlan_uplink: 0
+              rate_wlan_downlink: 0
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  delete:
+    tags:
+      - WLANs
+    summary: Delete a WLAN
+    description: Delete a WLAN
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/wlan_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+msp.wlans.id:
+  delete:
+    tags:
+      - WLANs
+    summary: Delete a WLAN
+    description: Delete a WLAN
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/wlan_name"
+      - $ref: "../../../common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+epsk:
+  get:
+    tags:
+      - WLANs
+    summary: Returns list of ePSK entries for a specified WLAN
+    description: Retrieve ePSK entries within a WLAN.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/limit"
+      - $ref: "../../../common/parameters.yaml#/query/offset"
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/start_time"
+      - $ref: "../../../common/parameters.yaml#/query/stop_time"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/path/wlan_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+epsk.generate:
+  post:
+    tags:
+      - WLANs
+    summary: Generate ePSK entries for a WLAN
+    description: >
+      Create new ePSK entries within an ePSK Policy. Maximum number of ePSK entries per WLAN may not exceed 2000.
+      Change made are staged for 30 seconds since the last  AP Group, WLAN edit or ePSK  request before being committed to the live database. This 
+      prevents extra configuration messages needing to be sent to devices for Auto-Sync. During this 30 second period, staged 
+      change will only be viewable to the API session that made the changes. The associated WLAN will also be locked to that 
+      API session during this time, meaning that other users will be blocked from making changes.  Changes can be committed 
+      immediately with the Configuration -> Commit API. URL ---> PUT /configuration/commit
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/wlan_name"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            anyOf:
+              - $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/wlan.yaml#/Api.V2.POST.Device.wifi-enterprise.Wlan_epsk_import/body"
+              - $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/wlan.yaml#/Api.V2.POST.Device.wifi-enterprise.Wlan_epsk_Generate/body"
+          example:
+            count: 1
+            mac: "00:00:00:FF:FF:FF"
+            passphrase: "Password123$%^"
+            username: "Lab_laptop"
+            vlan: "20"
+            expiration_time: "2-days"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+epsk.delete:
+  post:
+    tags:
+      - WLANs
+    summary: Deletes one or more existing ePSK entries.
+    description: >
+      Deletes one or more existing ePSK entries.
+
+      Change made are staged for two minutes since the last ePSK write request before being committed to the live database. This 
+      prevents extra configuration messages needing to be sent to devices for Auto-Sync. During this two-minute period, staged 
+      change will only be viewable to the API session that made the changes. The associated WLAN will also be locked to that 
+      API session during this time, meaning that other users will be blocked from making changes.
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/wlan_name"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/wlan.yaml#/Api.V2.POST.Device.wifi-enterprise.Wlan_epsk_Delete/body"
+          example:
+            include_list: "all"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+epsk.edit:
+  put:
+    tags:
+      - WLANs
+    summary: Edits ePSK entries for a WLAN
+    description: >
+      Modifies the existing ePSK entries within an ePSK Policy. Maximum number of ePSK entries per WLAN may not exceed 2000.
+      Change made are staged for 30 seconds since the last AP Group, WLAN edit or ePSK request before being committed to the live database. This 
+      prevents extra configuration messages needing to be sent to devices for Auto-Sync. During this 30 second period, staged 
+      change will only be viewable to the API session that made the changes. The associated WLAN will also be locked to that 
+      API session during this time, meaning that other users will be blocked from making changes.  Changes can be committed 
+      immediately with the Configuration -> Commit API. URL ---> PUT /configuration/commit
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/wlan_name"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/wlan.yaml#/Api.V2.PUT.Device.wifi-enterprise.Wlan_epsk_Edit/body"
+          example:
+            passphrase: "Password123$%^"
+            username: "Lab_laptop"
+            expiration_time: "2-days"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

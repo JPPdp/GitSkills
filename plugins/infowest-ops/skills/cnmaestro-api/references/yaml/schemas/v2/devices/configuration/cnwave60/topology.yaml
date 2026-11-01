@@ -1,0 +1,224 @@
+networks.links:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Get links topology
+    description: Returns all links topology under a network
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - 60 GHz cnWave
+    summary: Create a link
+    description: Creates a network link between two devices
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/topology.yaml#/Api.V2.POST.Network.cnwave60.links/body"
+          example:
+            name: "link-test-device-1-test-device-2"
+            a_node_name: "test-device-1"
+            a_node_mac: "12:00:00:00:00:01"
+            z_node_name: "test-device-2"
+            z_node_mac: "12:00:00:00:00:02"
+            link_type: "wireless"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+networks.sites:
+  post:
+    tags:
+      - 60 GHz cnWave
+    summary: Create a site
+    description: Creates a site under network
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/topology.yaml#/Api.V2.POST.Network.cnwave60.sites/body"
+          example:
+            name: "test-site"
+            latitude: 0
+            longitude: 0
+            altitude: 0
+            accuracy: 0
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+networks.sites.sid:
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Edit a site
+    description: Edits a network's site
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+      - $ref: "../../../common/parameters.yaml#/path/sid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/topology.yaml#/Api.V2.PUT.Network.cnwave60.sites/body"
+          example:
+            name: "test-site"
+            latitude: 0
+            longitude: 0
+            altitude: 0
+            accuracy: 0
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+  delete:
+    tags:
+      - 60 GHz cnWave
+    summary: Delete a site
+    description: Deletes a network site
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+      - $ref: "../../../common/parameters.yaml#/path/sid"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+networks.links.link_name:
+  delete:
+    tags:
+      - 60 GHz cnWave
+    summary: Delete a link
+    description: Deletes a network link between two devices
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+      - $ref: "../../../common/parameters.yaml#/path/link_name"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+devices:
+  post:
+    tags:
+      - 60 GHz cnWave
+    summary: Create a device
+    description: Creates a network device
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/topology.yaml#/Api.V2.POST.Devices.cnwave60.devices/body"
+          example:
+            name: "test-device"
+            pop: false
+            azimuth: 0
+            elevation: 0
+            mode: "DN"
+            site: "test-site"
+            network: "test-network"
+            mac: "00:00:00:00:00:00"
+            model: "V1000"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+devices.mac:
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Edit a device
+    description: Edits a network device parameters
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/mac"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/topology.yaml#/Api.V2.PUT.Devices.cnwave60.devices/body"
+          example:
+            description: "test-description"
+            pop: false
+            azimuth: 0
+            elevation: 0
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error

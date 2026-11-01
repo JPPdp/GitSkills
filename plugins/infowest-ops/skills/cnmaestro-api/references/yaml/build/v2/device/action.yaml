@@ -1,0 +1,406 @@
+Api.V2.POST.Device.Reboot:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.GET.Device.Ping:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.Ping:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - destination
+    additionalProperties: false
+    properties:
+      destination:
+        type: string
+        description: IP Address or Hostname
+        minLength: 1
+      count:
+        type: integer
+        default: 3
+        minimum: 1
+        maximum: 10
+        description: Number of packets (-c)
+      packetsize:
+        type: integer
+        default: 56
+        minimum: 1
+        maximum: 65507
+        description: Number of data bytes to be sent (-s)
+Api.V2.GET.Device.Cli:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.Cli:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - command
+    additionalProperties: false
+    properties:
+      command:
+        type: string
+        description: CLI Command
+        minLength: 1
+Api.V2.GET.Device.Traceroute:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.Traceroute:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - destination
+    additionalProperties: false
+    properties:
+      destination:
+        type: string
+        description: IP Address or Hostname
+        minLength: 1
+      fragment:
+        type: boolean
+        default: false
+        description: Fragment probe packets (-F) [true, false] default false
+      ttl:
+        type: boolean
+        default: false
+        description: Display TTL [true, false] default false
+      verbose:
+        type: boolean
+        default: false
+        description: Verbose output (-v) [true, false] default false
+      method:
+        type: string
+        default: ICMP
+        enum:
+          - ICMP
+          - UDP
+        description: Trace method (-I) [ICMP, UDP] default ICMP.
+Api.V2.GET.Device.wifi.Wi-fiPerf:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.wifi.Wi-fiPerf:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - direction
+    additionalProperties: false
+    properties:
+      destination:
+        type: string
+        default: ''
+        format: CNS_IPv4_OR_EMPTY_STRING
+        description: >-
+          Specify IP Address to test against cnPilot AP. If none is specified
+          then cnMaestro On-Premises IP address is resolved
+      direction:
+        type: string
+        default: downlink
+        enum:
+          - uplink
+          - downlink
+        description: Speed test direction
+      protocol:
+        type: string
+        default: udp
+        enum:
+          - udp
+          - tcp
+        description: Speed test protocol
+Api.V2.POST.Device.wifi.Disconnect_Clients:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - clients
+    additionalProperties: false
+    properties:
+      clients:
+        type: array
+        minItems: 1
+        description: MAC address of clients to be disconnected
+        maxItems: 1000
+        uniqueItems: true
+        items:
+          type: string
+Api.V2.GET.Device.wifi.Disconnect_Clients:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.Network.cnwave60.Link_action:
+  parameters:
+    - in: path
+      required: true
+      name: operation
+      schema:
+        type: string
+        description: >-
+          Operation to be performed. For link assoc/dissoc use operation as
+          status
+        enum:
+          - ignition
+          - status
+    - in: path
+      required: true
+      name: linkName
+      schema:
+        type: string
+        description: Link name
+    - in: path
+      required: true
+      name: nid
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      enable:
+        type: boolean
+        description: For action status, use true for assoc and false for dissoc
+      initiator:
+        type: string
+        description: >-
+          Optional parameter to overwrite initiator node, otherwise aNode will
+          be treated as initiator
+        format: CNS_MAC
+    required:
+      - enable
+Api.V2.PUT.Device.cnwave60.Topology_Scan:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.GET.Device.cnwave60.Best_Route:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.cnwave60.Iperf:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      duration:
+        type: integer
+        default: 5
+        minimum: 5
+        maximum: 300
+Api.V2.GET.Device.cnwave60.Iperf:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.cnwave60.Links.Iperf:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      duration:
+        type: integer
+        default: 5
+        minimum: 5
+        maximum: 300

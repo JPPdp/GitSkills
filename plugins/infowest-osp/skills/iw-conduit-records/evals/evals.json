@@ -1,0 +1,34 @@
+{
+  "skill_name": "iw-conduit-records",
+  "evals": [
+    {
+      "id": 0,
+      "name": "confirm-conduit-redlines",
+      "prompt": "Can you confirm whether we actually have conduit redlines for the Juniper Bench subdivision in Enoch? It's drawn in Vetro under Unused Infrastructure but I want proof it was dropped before I tell sales it's buildable.",
+      "expected_output": "Works through Vetro (the plan's ducts with Duct_Bid_Type and Construction_Status, plus the plan 26 catch-all), ClickUp IIW task comments for a drop record (date, drum, footage), the weekly-numbers Slack posts, and SDI for built/served status; presents a source/says/date/confidence table and a verdict of in the ground, planned only, or unknown, with what would settle it.",
+      "files": [],
+      "assertions": [
+        "Checks Duct_Bid_Type and Construction_Status on the Vetro ducts rather than treating presence in Unused Infrastructure as proof",
+        "Searches ClickUp task comments for a drop record (date, drum number, footage)",
+        "Checks SDI for served (GPON) status before calling the development unserved",
+        "Ends with a table of sources and an explicit verdict (in the ground / planned only / unknown)",
+        "States what evidence would settle an unknown verdict"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "rank-conduit-build-targets",
+      "prompt": "What developments do we have existing conduit in that are closest to backbone fiber? I want a ranked list of places where the homes are built and we just need to pull fiber.",
+      "expected_output": "Starts from project 43 plus the plan 26 catch-all and status-bearing engineered or archived plans, drops planned-drill plans, marks built via SDI rather than the assessor alone, drops served developments, measures distance to backbone/distribution geometry in Vetro (or labels an SDI nearest-served-address distance as a proxy), and returns an editable ranked list with home counts marked as unverified.",
+      "files": [],
+      "assertions": [
+        "Includes the plan 26 catch-all, not only one plan per development in project 43",
+        "Excludes ducts that are Drilled with no Construction_Status as planned, not existing",
+        "Computes duct length from geometry or notes Total Length is in metres",
+        "Uses SDI (BSL flag or active customers) to confirm homes are built, not the assessor alone",
+        "Labels any SDI nearest_point distance as distance to the nearest served address, not a Vetro line measurement",
+        "Returns a ranked, editable list rather than overwriting an existing tracker"
+      ]
+    }
+  ]
+}

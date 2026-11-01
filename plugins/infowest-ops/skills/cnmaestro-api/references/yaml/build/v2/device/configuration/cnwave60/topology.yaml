@@ -1,0 +1,261 @@
+Api.V2.POST.Network.cnwave60.links:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - name
+      - a_node_name
+      - a_node_mac
+      - z_node_name
+      - z_node_mac
+      - link_type
+    properties:
+      name:
+        description: Link name
+        type: string
+        errorMessage: Link Name should be a string in format link-<aNodeName>-<zNodeName>
+      a_node_name:
+        description: Initiator device's name
+        type: string
+      a_node_mac:
+        description: Initiator device's radio MAC
+        type: string
+        format: CNS_MAC
+        errorMessage: Invalid MAC Address
+      z_node_name:
+        description: Receiver device's name
+        type: string
+      z_node_mac:
+        description: Receiver device's radio MAC
+        type: string
+        format: CNS_MAC
+        errorMessage: Invalid MAC Address
+      link_type:
+        type: string
+        enum:
+          - wired
+          - wireless
+      managed_account:
+        type: string
+Api.V2.GET.Network.cnwave60.links:
+  parameters:
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.DELETE.Network.cnwave60.links:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Network.cnwave60.sites:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - name
+      - altitude
+      - accuracy
+      - latitude
+      - longitude
+    properties:
+      name:
+        description: Site's name
+        type: string
+      latitude:
+        description: Latitude coordinate (in decimal format) of the site
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the site
+        type: number
+        minimum: -180
+        maximum: 180
+      altitude:
+        description: Site's altitude
+        type: number
+      accuracy:
+        description: Site's accuracy
+        type: number
+        default: 10000
+      managed_account:
+        type: string
+Api.V2.PUT.Network.cnwave60.sites:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - name
+      - altitude
+      - accuracy
+      - latitude
+      - longitude
+    properties:
+      name:
+        description: Site's name
+        type: string
+      latitude:
+        description: Latitude coordinate (in decimal format) of the site
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the site
+        type: number
+        minimum: -180
+        maximum: 180
+      altitude:
+        description: Site's altitude
+        type: number
+      accuracy:
+        description: Site's accuracy
+        type: number
+        default: 10000
+      managed_account:
+        type: string
+Api.V2.DELETE.Network.cnwave60.sites:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Devices.cnwave60.devices:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      name:
+        type: string
+        pattern: ^[^.]*$
+        errorMessage: Name should be a string without dots
+      pop:
+        type: boolean
+        description: Configure the device as PoP
+      azimuth:
+        description: Device's azimuth
+        type: number
+        minimum: 0
+        maximum: 360
+        default: 0
+      elevation:
+        description: Device's elevation
+        type: number
+        default: 0
+      mode:
+        type: string
+        enum:
+          - DN
+          - CN
+        description: Device's Mode
+      site:
+        type: string
+        description: Site name
+      network:
+        type: string
+        description: Network name
+      managed_account:
+        type: string
+      mac:
+        type: string
+        format: CNS_MAC
+        errorMessage: Invalid MAC Address
+        description: Device's MAC
+      model:
+        type: string
+        enum:
+          - V1000
+          - V2000
+          - V3000
+          - V5000
+        description: Supported Model are V1000, V2000, V3000 or V5000
+      msn:
+        type: string
+        description: Device's Serial number
+        minLength: 12
+        maxLength: 12
+    required:
+      - name
+      - pop
+      - azimuth
+      - elevation
+      - mode
+      - site
+      - network
+      - model
+Api.V2.PUT.Devices.cnwave60.devices:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      pop:
+        description: Configure the device as PoP
+        type: boolean
+      azimuth:
+        description: Device's azimuth
+        type: number
+        minimum: 0
+        maximum: 360
+        default: 0
+      elevation:
+        description: Device's elevation
+        type: number
+        default: 0
+      name:
+        type: string
+        pattern: ^[^.]*$
+        errorMessage: Name should be a string without dots
+      managed_account:
+        type: string

@@ -1,0 +1,45 @@
+{
+  "skill_name": "iw-postgres",
+  "evals": [
+    {
+      "id": 0,
+      "name": "rls-tenant-context-behind-pgbouncer",
+      "prompt": "Our Node API talks to Postgres through PgBouncer in transaction pooling mode. I added an RLS policy on `orders` that checks `tenant_id = current_setting('app.tenant_id')::bigint`. On each request the API runs `SET app.tenant_id = '<tenant>'` once and then does its queries. Under load, a few requests return another tenant's orders and some return nothing. Policy looks right to me. What's wrong and how should the request code set the tenant?",
+      "expected_output": "Explains that a session-level SET stays on the PgBouncer server connection, so the next client on that backend inherits the tenant, while this client's later statements may land on a backend with no setting. Fix: wrap each request's queries in one transaction and set the tenant with SET LOCAL app.tenant_id (or set_config('app.tenant_id', ..., true)), so it is discarded at commit/rollback. Uses current_setting('app.tenant_id', true) in the policy so an unset value is null and matches nothing, and forces RLS for the table owner.",
+      "files": [],
+      "assertions": [
+        "Identifies the session-level SET under transaction pooling as the cause of both the cross-tenant rows and the empty results",
+        "Sets the tenant with SET LOCAL or set_config(..., true) inside a begin ... commit that also contains the queries",
+        "Does not recommend a session-level SET, a RESET at the end of the request, or switching the pool to session mode as the primary fix",
+        "Recommends current_setting('app.tenant_id', true) (missing_ok) so an unset tenant matches no rows instead of erroring or leaking",
+        "Mentions FORCE ROW LEVEL SECURITY (or that the table owner bypasses RLS otherwise)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "advisory-lock-through-transaction-pool",
+      "prompt": "I have a nightly job that must not run twice at once. It connects through our PgBouncer (transaction pooling) and does `select pg_advisory_lock(hashtext('nightly_rollup'))`, runs a few statements, then `select pg_advisory_unlock(hashtext('nightly_rollup'))`. Sometimes the next night's run hangs forever waiting for the lock, and the unlock returns false. Why, and what should it do instead?",
+      "expected_output": "Explains that session-level advisory locks belong to the backend that took them; behind transaction pooling the unlock can run on a different server connection (hence false), so the lock stays held until that server connection closes. Fix: take pg_advisory_xact_lock (or pg_try_advisory_xact_lock for skip-if-running) inside one begin ... commit that wraps the job's work, so commit or rollback releases it. Session-level pg_advisory_lock is only for session-mode or direct connections.",
+      "files": [],
+      "assertions": [
+        "Explains that the unlock can land on a different backend under transaction pooling, so the lock is orphaned on the original server connection",
+        "Recommends pg_advisory_xact_lock or pg_try_advisory_xact_lock inside a single transaction that wraps the work",
+        "States that commit or rollback releases the transaction-level lock, so no unlock call is needed",
+        "Limits session-level pg_advisory_lock/pg_advisory_unlock to session-mode pooling or direct connections"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "prepared-statements-under-transaction-pooling",
+      "prompt": "After moving an internal service behind PgBouncer with pool_mode = transaction, it started throwing `ERROR: prepared statement \"get_site\" does not exist` now and then. The code does `PREPARE get_site AS select * from sites where id = $1` at startup and `EXECUTE get_site(...)` per request. A teammate suggests running PREPARE right before each EXECUTE, as separate statements. Is that a fix? What are the right options?",
+      "expected_output": "Says the teammate's fix doesn't work: separate autocommit PREPARE and EXECUTE statements can each land on a different backend, which is the same failure. Options: use unnamed/protocol-level statements (driver default for many, e.g. node-postgres without a query name; postgres.js prepare: false; JDBC prepareThreshold=0 to disable), or PgBouncer 1.21+ with max_prepared_statements > 0, which tracks protocol-level named statements but not SQL-level PREPARE/EXECUTE/DEALLOCATE, or session pooling. If SQL-level PREPARE is unavoidable, PREPARE, EXECUTE and DEALLOCATE all go inside one begin ... commit.",
+      "files": [],
+      "assertions": [
+        "Rejects running PREPARE and EXECUTE as separate autocommit statements, because each can hit a different backend",
+        "Mentions PgBouncer 1.21+ max_prepared_statements and that it tracks protocol-level prepared statements only, not SQL-level PREPARE/EXECUTE",
+        "Offers unnamed or protocol-level statements through the driver (with a driver setting such as postgres.js prepare: false, node-postgres without a name, or JDBC prepareThreshold=0)",
+        "Mentions session pooling as an alternative, or keeping PREPARE/EXECUTE/DEALLOCATE inside one transaction when SQL-level PREPARE is required"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+Api.V2.GET.Device.wifi-aos.AP_Group:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.wifi-aos.AP_Group:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    allOf:
+      - $ref: aos_ap_group_definitions.yaml#/definitions/ap_group_body
+      - type: object
+        required:
+          - name
+Api.V2.PUT.Device.wifi-aos.AP_Group:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    $ref: aos_ap_group_definitions.yaml#/definitions/ap_group_body
+Api.V2.DELETE.Device.wifi-aos.AP_Group:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}

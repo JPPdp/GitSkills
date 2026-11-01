@@ -1,0 +1,72 @@
+cnarcher.installation.summary:
+  get:
+    tags:
+      - cnArcher
+    summary: Returns list of SM Installation Summary (PMP, ePMP).
+    description: Retrieve the details of all SM's cnArcher installation summary.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/fields'
+      - $ref: 'common/parameters.yaml#/query/msp'
+      - $ref: 'common/parameters.yaml#/query/start_time'
+      - $ref: 'common/parameters.yaml#/query/stop_time'
+      - $ref: 'common/parameters.yaml#/query/limit'
+      - $ref: 'common/parameters.yaml#/query/offset'
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            examples:
+              pmp-summary:
+                $ref: '../../responses/v2/cnarcher.yaml#/cnarcher.installation.summary/example/pmp'          
+              epmp-summary:
+                $ref: '../../responses/v2/cnarcher.yaml#/cnarcher.installation.summary/example/epmp'          
+            schema:
+              $ref: '../../responses/v2/cnarcher.yaml#/cnarcher.installation.summary/schema'          
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+cnarcher.installation.summary.mac:
+  get:
+    tags:
+      - cnArcher
+    summary: Returns mentioned SM Installation Summary (PMP, ePMP).
+    description: Retrieve the details of mentioned SM's cnArcher installation summary.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/fields'
+      - $ref: 'common/parameters.yaml#/query/msp'
+      - $ref: 'common/parameters.yaml#/path/sm_mac'
+      - $ref: 'common/parameters.yaml#/query/start_time'
+      - $ref: 'common/parameters.yaml#/query/stop_time'
+      - $ref: 'common/parameters.yaml#/query/limit'
+      - $ref: 'common/parameters.yaml#/query/offset'
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            examples:
+              pmp-summary:
+                $ref: '../../responses/v2/cnarcher.yaml#/cnarcher.installation.summary/example/pmp'          
+              epmp-summary:
+                $ref: '../../responses/v2/cnarcher.yaml#/cnarcher.installation.summary/example/epmp'          
+            schema:
+              $ref: '../../responses/v2/cnarcher.yaml#/cnarcher.installation.summary/schema'          
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

@@ -1,0 +1,285 @@
+definitions:
+  dns:
+    type: object
+    additionalProperties: false
+    properties:
+      dns_server:
+        type: string
+        default: enable
+        enum:
+          - enable
+          - disable
+      logging_syslog_dnsmasq:
+        type: boolean
+        default: false
+        description: enable dnsmasq logging to syslog
+      learn_dns_servers_from_dhcp:
+        type: boolean
+        default: true
+        description: learn DNS servers from DHCP
+      name_server:
+        type: array
+        minItems: 0
+        maxItems: 2
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            server_ip:
+              anyOf:
+                - type: string
+                  pattern: >-
+                    ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+                - type: string
+                  enum:
+                    - ''
+      local_hosts:
+        type: array
+        default: []
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            domain_name:
+              type: string
+              pattern: ^[A-Za-z0-9.-]+\.[A-Za-z]{2,64}$
+            ip_addr:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+          required:
+            - domain_name
+            - ip_addr
+        maxItems: 250
+      forwarding_zones:
+        type: array
+        default: []
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            zone_name:
+              type: string
+              pattern: ^[A-Za-z0-9.-]+\.[A-Za-z]{2,64}$
+            ip_addr:
+              type: string
+              description: comma separated string of max 3 IP
+          required:
+            - zone_name
+            - ip_addr
+        maxItems: 8
+      dns_override:
+        type: boolean
+        default: true
+      dns_override_bypass_list:
+        type: array
+        items:
+          type: string
+          description: ip-group name
+        maxItems: 3
+      dns_filters:
+        type: object
+        additionalProperties: false
+        properties:
+          policies:
+            type: array
+            default: []
+            maxItems: 16
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type: string
+                  pattern: ^[\w\-]{1,64}$
+                  maxLength: 64
+                desc:
+                  type: string
+                deny_categories:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - Real Estate
+                      - Computer and Internet Security
+                      - Financial Services
+                      - Business and Economy
+                      - Computer and Internet Info
+                      - Auctions
+                      - Shopping
+                      - Cult and Occult
+                      - Travel
+                      - Abused Drugs
+                      - Adult and Pornography
+                      - Home and Garden
+                      - Military
+                      - Social Networking
+                      - Dead Sites
+                      - Individual Stock Advice and Tools
+                      - Training and Tools
+                      - Dating
+                      - Sex Education
+                      - Religion
+                      - Entertainment and Arts
+                      - Personal sites and Blogs
+                      - Legal
+                      - Local Information
+                      - Streaming Media
+                      - Job Search
+                      - Gambling
+                      - Translation
+                      - Reference and Research
+                      - Shareware and Freeware
+                      - Peer to Peer
+                      - Marijuana
+                      - Hacking
+                      - Games
+                      - Philosophy and Political Advocacy
+                      - Weapons
+                      - Pay to Surf
+                      - Hunting and Fishing
+                      - Society
+                      - Educational Institutions
+                      - Online Greeting Cards
+                      - Sports
+                      - Swimsuits and Intimate Apparel
+                      - Questionable
+                      - Kids
+                      - Hate and Racism
+                      - Personal Storage
+                      - Violence
+                      - Keyloggers and Monitoring
+                      - Search Engines
+                      - Internet Portals
+                      - Web Advertisements
+                      - Cheating
+                      - Gross
+                      - Web-based Email
+                      - Malware Sites
+                      - Phishing and Other Frauds
+                      - Proxy Avoidance and Anonymizers
+                      - Spyware and Adware
+                      - Music
+                      - Government
+                      - Nudity
+                      - News and Media
+                      - Illegal
+                      - Content Delivery Networks
+                      - Internet Communications
+                      - Bot Nets
+                      - Abortion
+                      - Health and Medicine
+                      - SPAM URLs
+                      - Dynamically Generated Content
+                      - Parked Domains
+                      - Alcohol and Tobacco
+                      - Image and Video Search
+                      - Fashion and Beauty
+                      - Recreation and Hobbies
+                      - Motor Vehicles
+                      - Web Hosting
+                      - Self Harm
+                      - DNS Over HTTPS
+                      - Low-THC Cannabis Products
+                      - Generative AI
+                safe_search_mode:
+                  type: string
+                  enum:
+                    - disabled
+                    - moderate
+                    - restricted
+                  default: disabled
+                exception_list:
+                  type: array
+                  items:
+                    type: string
+                    description: domain name
+                  maxItems: 128
+                user-group:
+                  type: string
+                  description: user group name
+                deny_all_sources:
+                  type: boolean
+                  default: true
+          configuration:
+            type: object
+            additionalProperties: false
+            properties:
+              filter_mode:
+                type: string
+                enum:
+                  - disabled
+                  - learning
+                  - filtering
+                default: disabled
+              event_for_deny_policy:
+                type: string
+                enum:
+                  - enabled
+                  - disabled
+                default: disabled
+              moderate_hosts:
+                type: array
+                default:
+                  - domain_name: www.google.com
+                    ip_addr: 216.239.38.120
+                  - domain_name: www.bing.com
+                    ip_addr: 204.79.197.200
+                  - domain_name: www.youtube.com
+                    ip_addr: 216.239.38.119
+                  - domain_name: m.youtube.com
+                    ip_addr: 216.239.38.119
+                  - domain_name: youtubei.googleapis.com
+                    ip_addr: 216.239.38.119
+                  - domain_name: youtube.googleapis.com
+                    ip_addr: 216.239.38.119
+                  - domain_name: www.youtube-nocookie.com
+                    ip_addr: 216.239.38.119
+                  - domain_name: duckduckgo.com
+                    ip_addr: 40.81.93.196
+                  - domain_name: yandex.ru
+                    ip_addr: 213.180.193.56
+                items:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    domain_name:
+                      type: string
+                      pattern: ^[A-Za-z0-9.-]+\.[A-Za-z]{2,64}$
+                    ip_addr:
+                      type: string
+                      format: CNS_IPv4
+                maxItems: 30
+              restricted_hosts:
+                type: array
+                default:
+                  - domain_name: www.google.com
+                    ip_addr: 216.239.38.120
+                  - domain_name: www.bing.com
+                    ip_addr: 204.79.197.220
+                  - domain_name: www.youtube.com
+                    ip_addr: 216.239.38.120
+                  - domain_name: m.youtube.com
+                    ip_addr: 216.239.38.120
+                  - domain_name: youtubei.googleapis.com
+                    ip_addr: 216.239.38.120
+                  - domain_name: youtube.googleapis.com
+                    ip_addr: 216.239.38.120
+                  - domain_name: www.youtube-nocookie.com
+                    ip_addr: 216.239.38.120
+                  - domain_name: duckduckgo.com
+                    ip_addr: 40.81.93.196
+                  - domain_name: yandex.ru
+                    ip_addr: 213.180.193.56
+                items:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    domain_name:
+                      type: string
+                      pattern: ^[A-Za-z0-9.-]+\.[A-Za-z]{2,64}$
+                    ip_addr:
+                      type: string
+                      pattern: >-
+                        ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+                maxItems: 30

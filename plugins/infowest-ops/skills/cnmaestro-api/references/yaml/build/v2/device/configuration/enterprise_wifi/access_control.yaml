@@ -1,0 +1,97 @@
+Api.V2.GET.Device.wifi-enterprise.Acp:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.wifi-enterprise.Acp.ap_group:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    allOf:
+      - $ref: ap_group_acp_definitions_v2.yaml#/definitions/ap_group_acp
+      - required:
+          - name
+          - acp_type
+Api.V2.POST.Device.wifi-enterprise.Acp.wlan:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    allOf:
+      - $ref: wlan_acp_definitions_v2.yaml#/definitions/wlan_acp
+      - required:
+          - name
+          - acp_type
+Api.V2.PUT.Device.wifi-enterprise.Acp.ap_group:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    allOf:
+      - $ref: ap_group_acp_definitions_v2.yaml#/definitions/ap_group_acp
+      - required:
+          - name
+          - acp_type
+Api.V2.PUT.Device.wifi-enterprise.Acp.wlan:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    allOf:
+      - $ref: wlan_acp_definitions_v2.yaml#/definitions/wlan_acp
+      - required:
+          - name
+          - acp_type
+Api.V2.DELETE.Device.wifi-enterprise.Acp:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}

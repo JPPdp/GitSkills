@@ -1,0 +1,701 @@
+easypass.portal:
+  get:
+    tags:
+      - EasyPass
+    summary: Retrieve list of EasyPass portals
+    description: >
+      Fetches a list of all EasyPass portals currently configured in cnMaestro, along with their name for reference
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../responses/v2/easypass.yaml#easypass.portal"
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id:
+  get:
+    tags:
+      - EasyPass
+    summary: Retrieve EasyPass Portal details
+    description: >
+      Retrieves the details of a specific EasyPass Portal by its name.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/portalName"
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../responses/v2/easypass.yaml#easypass.portal"
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.configuration.allowed_domains:
+  put:
+    tags:
+      - EasyPass
+    summary: Update EasyPass Portal configuration
+    description: >
+      Updates the configuration of an EasyPass Portal based on its name.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Allowed_Domains/body"
+          example:
+            allowed_domains: ["www.google.com"]
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.guest:
+  get:
+    tags:
+      - EasyPass
+    summary: Retrieve guest information for a portal
+    description: >
+      Fetches information about guests associated with a specific EasyPass Portal.
+    parameters:
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+      - name: sortedBy
+        in: query
+        description: Field to sort guests by
+        required: true
+        schema:
+          type: string
+          enum:
+            - name
+            - mobile
+            - email
+            - note
+            - endts
+            - startts
+            - state
+      - $ref: "common/parameters.yaml#/path/portalName"
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../responses/v2/easypass.yaml#easypass.guest"
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+  post:
+    tags:
+      - EasyPass
+    summary: Create a new guest for a portal
+    description: >
+      Creates a new guest and associates them with the specified EasyPass Portal.
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.POST.EasyPass.Portal.Guests/body"
+          example:
+            name: "John Doe"
+            email: "john.doe@example.com"
+            note: "Optional note"
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.guest.update:
+  put:
+    tags:
+      - EasyPass
+    summary: Update guest information
+    description: >
+      Updates the information for an existing guest associated with a specific EasyPass Portal.
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/email"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Guests.Update/body"
+          example:
+            name: "John Doe"
+            note: "Updated note"
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.guest.delete:
+  put:
+    tags:
+      - EasyPass
+    summary: Delete guest from portal
+    description: >
+      Removes a specific guest from the specified EasyPass Portal.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Guests.Delete/body"
+          example:
+            emails: ["john.doe@example.com"]
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.guest.enable_access:
+  put:
+    tags:
+      - EasyPass
+    summary: Enable guest access
+    description: >
+      Enables access for a guest associated with the specified EasyPass Portal.
+
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/email"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Guests.Operations/body"
+          example:
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.guest.disable_access:
+  put:
+    tags:
+      - EasyPass
+    summary: Disable guest access
+    description: >
+      Disables access for a guest associated with the specified EasyPass Portal.
+
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/email"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Guests.Operations/body"
+          example:
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.guest.extend_session:
+  put:
+    tags:
+      - EasyPass
+    summary: Extend guest session
+    description: >
+      Extends the session duration for a guest associated with the specified EasyPass Portal.
+
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/email"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Guests.Operations/body"
+          example:
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.guest.reset_password:
+  put:
+    tags:
+      - EasyPass
+    summary: Reset guest password
+    description: >
+      Resets the password for a guest associated with the specified EasyPass Portal.
+
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/email"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Guests.Operations/body"
+          example:
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.voucher_plans:
+  get:
+    tags:
+      - EasyPass
+    summary: Retrieve EasyPass Portal's Vocher Plan details
+    description: >
+      Retrieves the details of the Voucher Plans associated with a specific EasyPass Portal based on its name.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/portalName"
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../responses/v2/easypass.yaml#easypass.portal.id.voucher_plans"
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.vouchers:
+  get:
+    tags:
+      - EasyPass
+    summary: Retrieve all vouchers for a specified portal and plan
+    description: >
+      Retrieves a list of all vouchers associated with the specified EasyPass Portal and Voucher Plan.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/voucherPlan"
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../responses/v2/easypass.yaml#easypass.portal.id.vouchers"
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.vouchers.remove:
+  put:
+    tags:
+      - EasyPass
+    summary: Remove vouchers from the specified Portal and Voucher Plan
+    description: >
+      Removes specific vouchers from the designated EasyPass Portal and Voucher Plan based on the provided voucher codes.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/voucherPlan"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Vouchers.Remove/body"
+          example:
+            voucher_codes: ["XXXXXX"]
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.vouchers.generate:
+  put:
+    tags:
+      - EasyPass
+    summary: Generate new vouchers for the specified portal
+    description: >
+      Creates a specified number of new vouchers for the designated EasyPass Portal and Voucher Plan.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/voucherPlan"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Vouchers.Generate/body"
+          example:
+            count: 5
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.vouchers.expired:
+  put:
+    tags:
+      - EasyPass
+    summary: Delete expired vouchers from the portal
+    description: >
+      Deletes all expired vouchers associated with the specified EasyPass Portal and Voucher Plan.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/path/voucherPlan"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Vouchers.Expired/body"
+          example:
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.users:
+  get:
+    tags:
+      - EasyPass
+    summary: Retrives enterprise users list
+    description: >
+      Retrives enterprise user list form a EasyPass Portal
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../responses/v2/easypass.yaml#easypass.portal.id.users"
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.users.remove:
+  put:
+    tags:
+      - EasyPass
+    summary: Retrieve the list of enterprise users
+    description: >
+      Fetches the list of enterprise users from the specified EasyPass Portal.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Users.Remove/body"
+          example:
+            emails: ["john.doe@example.com"]
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.paid_transactions:
+  get:
+    tags:
+      - EasyPass
+    summary: Retrieve paid transactions for the EasyPass Portal
+    description: >
+      Fetches the paid transactions associated with the specified EasyPass Portal.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../responses/v2/easypass.yaml#easypass.portal.id.paid_transactions"
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.sessions.clients:
+  get:
+    tags:
+      - EasyPass
+    summary: Retrieve information about sessions on the EasyPass Portal
+    description: >
+      Provides detailed information about active sessions associated with the specified EasyPass Portal.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../responses/v2/easypass.yaml#easypass.portal.id.sessions.clients"
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.sessions.login_events:
+  get:
+    tags:
+      - EasyPass
+    summary: Retrieves session login events information
+    description: >
+      Fetches detailed information for session login events on the EasyPass Portal
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/portalName"
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+    responses:
+      "200":
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: "../../responses/v2/easypass.yaml#easypass.portal.id.sessions.login_events"
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error
+
+easypass.portal.id.sessions.clients.disconnect:
+  put:
+    tags:
+      - EasyPass
+    summary: Retrieve information about session login events
+    description: >
+      Provides detailed information regarding login events for sessions on the EasyPass Portal.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/portalName"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/easypass.yaml#/Api.V2.PUT.EasyPass.Portal.Sessions.Clients.Disconnect/body"
+          example:
+            client_macs: ["A1:B2:C3:D4:E5:F6"]
+            managed_account: ""
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request parameters are malformed
+      "5XX":
+        description: Unexpected error

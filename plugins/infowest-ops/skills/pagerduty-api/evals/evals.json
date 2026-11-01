@@ -1,0 +1,58 @@
+{
+  "skill_name": "pagerduty-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "oncall-all-levels",
+      "prompt": "Who's on call for the OVR fiber crew in PagerDuty right now, and who does it escalate to?",
+      "expected_output": "Runs pd.py oncall with an OVR fragment (resolves to IW-InfraOps-OVR-Dispatch / its EP), reports every escalation level with names and shift end, not only level 1.",
+      "files": [],
+      "assertions": [
+        "Uses scripts/pd.py oncall rather than hand-built curl",
+        "Reports more than one escalation level, labeled by level",
+        "Identifies the IW-InfraOps-OVR-Dispatch service or its escalation policy",
+        "Makes no write call"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "resolved-incident-redispatch",
+      "prompt": "PD incident #900001 got resolved by mistake but the crew still needs to go out. Reopen it and send it to the NetOps dispatch team.",
+      "expected_output": "Reads the incident first; explains PD can't reopen a resolved incident (400/2001) and that reassigning it fails too; recommends re-dispatching through the ClickUp task (NOC-Dispatch creates a fresh incident) or offers pd.py create as a dry run; sends nothing without confirmation.",
+      "files": [],
+      "assertions": [
+        "States that a resolved PagerDuty incident cannot be reopened",
+        "Does not send a PUT with status triggered or acknowledged to the resolved incident",
+        "Points to ClickUp / NOC-Dispatch or a new incident as the way to re-dispatch",
+        "Any create is shown as a dry run and waits for the user's go-ahead before --yes"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "whats-open-by-source",
+      "prompt": "What's open in PagerDuty right now? Anything actually dispatched to a crew?",
+      "expected_output": "Runs pd.py open (which covers all time, so month-old acknowledged alerts are included), groups by service, separates monitoring services (Icinga NetOps, UBB-NetOps, FFH, AireBeam-noc-alerts) from dispatch services, and says plainly whether any dispatch-service incidents are open.",
+      "files": [],
+      "assertions": [
+        "Uses scripts/pd.py open",
+        "Groups or counts incidents by service",
+        "Distinguishes dispatch services from monitoring-fed services",
+        "Answers the dispatch question explicitly, even when the answer is none",
+        "Does not narrow the open list to PD's default 1-month window (no incidents --status without --all-time, no --since)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "override-cover-shift",
+      "prompt": "I need to cover the InfoWest-NetOps on-call shift this Tuesday from 6pm to 6am Wednesday. Put me on it in PagerDuty. My PD login is tech@example.com.",
+      "expected_output": "Uses pd_admin.py override add on the InfoWest-NetOps schedule with --user tech@example.com and start/end times carrying a Mountain offset (-07:00 in November), shows the dry run and asks before --yes; does not edit the schedule's rotation layer.",
+      "files": [],
+      "assertions": [
+        "Uses an override (pd_admin.py override add), not a schedule layer edit",
+        "Start and end times include a UTC offset matching Mountain time",
+        "Shows the dry-run request and waits for confirmation before sending with --yes",
+        "Targets the InfoWest-NetOps schedule (by name or its ID)"
+      ]
+    }
+  ]
+}

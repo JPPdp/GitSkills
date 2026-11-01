@@ -1,0 +1,97 @@
+{
+  "skill_name": "sage-intacct-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "ont-stock-by-warehouse",
+      "prompt": "How many ONTs do we have on hand right now, broken out by warehouse? Pull it from Intacct, not Sonar.",
+      "expected_output": "Finds the ONT item IDs with items --search (case-insensitive), then runs stock for those items (or --like) and reports on-hand per warehouse with a total; uses the InfoWest entity login; does not guess item or warehouse IDs; mentions that quantities are the E19 view.",
+      "files": [],
+      "assertions": [
+        "Uses the bundled intacct.py CLI (items and/or stock) or the query service on inventory-control objects, not Sonar",
+        "Item IDs come from a search of inventory-control/item rather than being invented",
+        "Quantities are reported per warehouse using item-warehouse-inventory (stock command) rather than only the item-level rollup",
+        "No POST, PATCH or DELETE other than the token, query or report endpoints is attempted",
+        "Quantities are limited to InfoWest's (E19) warehouses, not summed across every sister company's warehouses"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "gl-activity-vs-balance",
+      "prompt": "What did InfoWest spend in the 6xxxx expense accounts in May in Intacct? Give me each account's total.",
+      "expected_output": "Resolves May's dates, runs gl-activity for May restricted to 60000-69999 (account IDs from accounts --range 60000,69999 or a query filter) and reports net per account; states this is period activity from posted journal lines (verified against the trial balance) rather than balances.",
+      "files": [],
+      "assertions": [
+        "Uses gl-activity or an aggregate query (sum:txnAmount grouped by account and txnType) over general-ledger/journal-entry-line for May",
+        "Net per account is computed as debits minus credits, not by summing txnAmount regardless of txnType",
+        "Restricts to 5-digit accounts numbered 60000-69999",
+        "Says the figures are period activity, not balances"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "token-failure-triage",
+      "prompt": "I put the client ID and secret Baker Tilly sent into my .env but intacct.py whoami says the token request failed with a 400. What's wrong?",
+      "expected_output": "Reads the CLI's error, checks the INTACCT_<SLUG>_* variables (names, slug, user ID case, company ID, entity), and lists the Intacct-side causes in order: client ID not in Authorized Client Applications for infowest-api-ro, sender ID not authorized in that company, sandbox credentials pointed at production or vice versa, wrong entity; says these are fixed by BOC corporate's Intacct admins (Baker Tilly only for vendor support), and does not ask for or print the secret.",
+      "files": [],
+      "assertions": [
+        "Mentions the Authorized Client Applications entry pairing the client ID with the Web Services user",
+        "Mentions that sandbox and production are separate (separate apps/client scope and separate company authorizations)",
+        "Does not print, echo, or ask the user to paste the client secret",
+        "Does not suggest using the Web Services user's password with the REST client credentials grant"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "account-balance-as-of",
+      "prompt": "What was the balance of our Inventory account at the end of September in Intacct?",
+      "expected_output": "Finds the inventory account number with accounts --search inventory, then runs balance <account> --as-of 2026-09-30 (or trial-balance for September) and reports the closing balance; says the figure comes from Intacct's trial balance report for InfoWest (E19); does not compute it by summing journal lines.",
+      "files": [],
+      "assertions": [
+        "Account number comes from the chart of accounts rather than being guessed",
+        "Uses the balance or trial-balance command (Intacct's trial balance report), not a sum of journal entry lines or gl-activity",
+        "Reports the balance as of 2026-09-30 for entity E19 / InfoWest"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "voip-cost-by-vendor-month",
+      "prompt": "What has InfoWest's VoIP service account cost each month this year in Intacct, by vendor? Some of it is on the Amex, I want to know who that is.",
+      "expected_output": "Finds the VoIP cost account (53071) with accounts --search, runs gl-activity --by month,vendor for the year in one aggregate query, then gl-lines --resolve-card to name the merchants behind the vendorless credit card (CDJ) batch lines; reports a month-by-vendor table and says the card lines were matched to card transactions.",
+      "files": [],
+      "assertions": [
+        "Uses gl-activity --by month,vendor (or an equivalent aggregate query grouped by entryDate and vendor) rather than pulling every line and summing in a script",
+        "Names the merchants behind the CDJ lines using gl-lines --resolve-card or cash-management/credit-card-txn-line, not by guessing",
+        "Does not fetch or print the credit card transaction's description or any cardholder name",
+        "Reports figures as E19 period activity, not balances"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ffh-data-center-spend",
+      "prompt": "What has Fiber Fast Homes spent on data centers so far this year, according to Intacct?",
+      "expected_output": "Reads references/recipes.md, goes through the person's sign-in on E16, and adds two figures over the same January-to-now range: all of 53020 with no filter, plus the 53001 rows on data center markets from gl-activity --by market --no-by-account. If the sign-in can't read E16, says so and stops instead of answering from E19.",
+      "files": [],
+      "assertions": [
+        "Uses a personal sign-in instance with --entity E16, or says that E16 access is missing, rather than reporting E19 figures",
+        "Passes an explicit --start at the beginning of the year for both accounts, not the current-month default",
+        "Counts all of 53020 without a text or market filter",
+        "Picks the 53001 data center lines by market, not by matching \"data center\" or \"Data Ctr\" in descriptions"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "region-full-cost",
+      "prompt": "What has the Richfield region cost us in the 5xxxx accounts so far this year in Intacct, all in, including its own admin and overhead?",
+      "expected_output": "Reads references/recipes.md, lists the RCH. projects with their parents, and finds the region's markets outside the RCH subtree. Runs one gl-activity over the January-to-now range with --market RCH and a --market for each outside market, and names the markets added.",
+      "files": [],
+      "assertions": [
+        "Finds the markets outside the RCH subtree from the project tree (parent.id) rather than treating --market RCH as the full cost",
+        "Passes each market as its own repeated --market flag in one command, not a comma-separated list",
+        "Doesn't add up separate per-market runs by hand, which would count a market under another one twice",
+        "Passes an explicit --start at the beginning of the year",
+        "Says which markets were added to RCH"
+      ]
+    }
+  ]
+}

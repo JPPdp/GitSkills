@@ -1,0 +1,1537 @@
+definitions:
+  aaa_auth:
+    description: Authentication Server
+    type: object
+    additionalProperties: false
+    properties:
+      host:
+        type: string
+      secret:
+        type: string
+      port:
+        default: 1812
+        type: integer
+        minimum: 1
+        maximum: 65535
+      realm:
+        type: string
+  aaa_acct:
+    description: Accounting Server
+    type: object
+    additionalProperties: false
+    properties:
+      host:
+        type: string
+      secret:
+        type: string
+      port:
+        default: 1812
+        type: integer
+        minimum: 1
+        maximum: 65535
+  nai_eap:
+    type: object
+    additionalProperties: false
+    properties:
+      auth:
+        description: Authentication
+        type: array
+        minItems: 4
+        maxItems: 4
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            id:
+              type: string
+              default: ''
+              enum:
+                - ''
+                - credential-type
+                - expanded-eap
+                - expanded-inner-eap
+                - inner-auth-eap
+                - non-eap-inner-aut
+                - tunneled-eap-method-credential-type
+            value:
+              type: string
+              default: ''
+              enum:
+                - ''
+                - anonymous
+                - certificate
+                - chap
+                - expanded-eap
+                - expanded-inner-eap
+                - hardware-token
+                - mschap
+                - mschapv2
+                - nfc-secure
+                - pap
+                - reserved
+                - sim
+                - soft-token
+                - username-passwd
+                - vendor-specific
+      method:
+        default: ''
+        type: string
+        enum:
+          - ''
+          - crypto-card
+          - eap-aka
+          - eap-sim
+          - eap-tls
+          - eap-ttls
+          - generic-token-card
+          - identity
+          - notification
+          - one-time-password
+          - peap
+          - peap-mschapv2
+  nai_realm:
+    type: object
+    additionalProperties: false
+    properties:
+      eap1:
+        $ref: wlan_definitions_v2.yaml#/definitions/nai_eap
+      eap2:
+        $ref: wlan_definitions_v2.yaml#/definitions/nai_eap
+      eap3:
+        $ref: wlan_definitions_v2.yaml#/definitions/nai_eap
+      eap4:
+        $ref: wlan_definitions_v2.yaml#/definitions/nai_eap
+      eap5:
+        $ref: wlan_definitions_v2.yaml#/definitions/nai_eap
+      encode:
+        description: UTF-8 Encoding
+        default: false
+        type: boolean
+      name:
+        type: string
+  time_range:
+    description: Time range in the format "HH:MM-HH:MM"
+    oneOf:
+      - type: string
+        pattern: >-
+          ^((?:[01]\d:[0-5][0-9]|2[0-3]:[0-5][0-9])(?:\s?)-(?:\s?)(?:[01]\d:[0-5][0-9]|2[0-3]:[0-5][0-9]))$
+      - type: 'null'
+  wlan_body:
+    type: object
+    additionalProperties: false
+    properties:
+      access_list:
+        type: object
+        additionalProperties: false
+        properties:
+          acl_policy:
+            description: MAC Authentication Policy
+            type: string
+            enum:
+              - deny
+              - allow
+              - radius
+              - cnmaestro
+          acl_rule:
+            type: array
+            maxItems: 256
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - precedence
+              properties:
+                action:
+                  description: Permit, deny or route the policy
+                  type: string
+                  enum:
+                    - permit
+                    - deny
+                    - route
+                description:
+                  description: ACL rule description
+                dip:
+                  description: Destination IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                dip_mask:
+                  description: Destination IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                dir:
+                  description: Direction
+                  type: string
+                  enum:
+                    - in
+                    - out
+                    - any
+                dmac:
+                  description: Destination MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                dmac_mask:
+                  description: Destination MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                dport:
+                  description: Destination Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                precedence:
+                  type: integer
+                  minimum: 0
+                  maximum: 255
+                protocol:
+                  $ref: common_definitions_v2.yaml#/definitions/acl_protocol
+                sip:
+                  description: Source IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                sip_mask:
+                  description: Source IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                smac:
+                  description: Source MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                smac_mask:
+                  description: Source MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                sport:
+                  description: Source Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                type:
+                  description: Type
+                  type: string
+                  enum:
+                    - ip
+                    - ip6
+                    - mac
+                    - proto
+                    - proto6
+          dns_acl:
+            type: array
+            maxItems: 256
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - domain
+                - permit
+                - precedence
+              properties:
+                domain:
+                  type: string
+                permit:
+                  description: Permit or deny policy
+                  type: boolean
+                precedence:
+                  type: integer
+                  minimum: 1
+                  maximum: 256
+          enable_acp:
+            type: boolean
+            default: false
+            description: Indicates if access control policy is attached to the WLAN.
+          wlan_group_acp:
+            type: string
+            description: Name of access control policy that should be attached to the WLAN.
+          mac_auth_delimiter:
+            description: MAC Authentication RADIUS delimeter
+            type: string
+            enum:
+              - ':'
+              - '-'
+          mac_auth_rad_pass:
+            description: MAC Authentication RADIUS password
+            default: true
+            type:
+              - boolean
+              - 'null'
+          mac_auth_uppercase:
+            description: MAC Authentication RADIUS Upper-Case
+            type:
+              - boolean
+              - 'null'
+          mac_list:
+            description: >-
+              MAC Authentication List.  Applicable if acl_policy is allow or
+              deny
+            type: array
+            items:
+              required:
+                - mac
+              type: object
+              additionalProperties: false
+              properties:
+                description:
+                  type: string
+                mac:
+                  type: string
+                  format: CNS_MAC
+      advanced:
+        type: object
+        additionalProperties: false
+        properties:
+          band_steer:
+            description: Steer dual-band capable clients towards 5GHz radio
+            oneOf:
+              - type: string
+                enum:
+                  - disabled
+                  - low
+                  - normal
+                  - aggressive
+              - type: 'null'
+          conn_logging:
+            description: >-
+              Syslog server host where all client connection requests will be
+              logged
+            type: string
+          conn_logging_port:
+            description: >-
+              Syslog server port where all client connection requests will be
+              logged
+            default: 514
+            type: integer
+            minimum: 1
+            maximum: 65535
+          dhcp_option82:
+            description: Enable DHCP Option 82
+            default: false
+            type: boolean
+          dhcpopt82_circuit_id:
+            description: >-
+              Option82 Circuit ID.  Custom value besides enum may be used. 
+              Blank string for none.
+            anyOf:
+              - type: string
+              - type: string
+                enum:
+                  - ''
+                  - all
+                  - hostname
+                  - apmac
+                  - bssid
+                  - ssid
+                  - vlanid
+                  - siteid
+          dhcpopt82_remote_id:
+            description: >-
+              Option82 Remote ID.  Custom value besides enum may be used.  Blank
+              string for none.
+            anyOf:
+              - type: string
+              - type: string
+                enum:
+                  - ''
+                  - hostname
+                  - apmac
+                  - bssid
+                  - ssid
+                  - vlanid
+                  - siteid
+                  - stamac
+          dns_logging:
+            description: Syslog server host where all client DNS requests will be logged
+            type: string
+          dns_logging_port:
+            description: Syslog server port where all client DNS requests will be logged
+            default: 514
+            type: integer
+            minimum: 1
+            maximum: 65535
+          dtim_interval:
+            description: >-
+              Configure Delivery Traffic Indication Message (1 – 255 beacon
+              count)
+            oneOf:
+              - type: integer
+                minimum: 1
+                maximum: 255
+              - type: 'null'
+          mesh_monitor_duration:
+            description: Duration in minutes (5-60)
+            type: integer
+            minimum: 5
+            maximum: 60
+          mesh_monitor_host:
+            description: IP or hostname that if not reachable a mesh recovery is attempted
+            type: string
+          mesh_recovery_interval:
+            description: >-
+              Interval in minutes after which a full recovery is attempted if
+              the mesh base is not reachable (5-30)
+            type: integer
+            minimum: 5
+            maximum: 30
+          monitor_host:
+            description: >-
+              IP Address or Hostname that should be reachable for this WLAN to
+              be active
+            type:
+              - string
+              - 'null'
+          monitor_host_attempts:
+            description: >-
+              Number of attempts to check the reachability of monitored host
+              (1-20)
+            type: integer
+            default: 5
+            minimum: 1
+            maximum: 20
+          monitor_host_up_interval:
+            description: Duration in seconds (60-3600)
+            type: integer
+            default: 300
+            minimum: 60
+            maximum: 3600
+          pmf_assoc_comeback:
+            description: PMF (802.11w) Association Comeback Time in seconds (1-20)
+            oneOf:
+              - type: integer
+                minimum: 1
+                maximum: 20
+              - type: 'null'
+          pmf_sa_query:
+            description: PMF (802.11w) SA Query Retry Time in milliseconds (100-500)
+            oneOf:
+              - type: integer
+                minimum: 100
+                maximum: 500
+              - type: 'null'
+          pmf_state:
+            description: PMF (802.11w)
+            oneOf:
+              - type: string
+                enum:
+                  - disabled
+                  - optional
+                  - mandatory
+              - type: 'null'
+          proxy_arp:
+            description: Respond to ARP requests automatically on behalf of clients
+            default: true
+            type:
+              - boolean
+              - 'null'
+          proxy_nd:
+            description: Respond to IPv6 ND requests automatically on behalf of clients
+            default: false
+            type: boolean
+          qbss:
+            description: Enable QBSS (Quality of Service Basic Service Set) load element
+            default: false
+            type:
+              - boolean
+              - 'null'
+          roaming_11r:
+            description: 'Fast Roaming Protocol: 802.11r'
+            default: null
+            type:
+              - boolean
+              - 'null'
+          roaming_11r_over_ds:
+            description: 'Fast Roaming Protocol: Over-the-DS'
+            default: null
+            type:
+              - boolean
+              - 'null'
+          roaming_11r_reassoc_timeout:
+            description: 'Fast Roaming Protocol: Re-association Timeout in seconds (1-100)'
+            default: null
+            oneOf:
+              - type: integer
+                minimum: 1
+                maximum: 100
+              - type: 'null'
+          roaming_okc:
+            description: 'Fast Roaming Protocol: Opportunistic Key Caching (OKC)'
+            default: null
+            type:
+              - boolean
+              - 'null'
+          rrm:
+            description: Enable Radio Resource Measurements (802.11k)
+            default: true
+            type: boolean
+          11v:
+            description: Enable 802.11v BSS Transition Management
+            default: true
+            type: boolean
+          tunnel_mode:
+            description: Enable tunnelling of WLAN traffic over configured tunnel
+            default: false
+            type: boolean
+          uapsd:
+            description: Enable UAPSD (Unscheduled Automatic Power Save Delivery)
+            default: false
+            type:
+              - boolean
+              - 'null'
+          unicast_dhcp:
+            description: >-
+              Convert DHCP-OFFER and DHCP-ACK to unicast before forwarding to
+              clients
+            default: true
+            type:
+              - boolean
+              - 'null'
+      basic:
+        type: object
+        additionalProperties: false
+        properties:
+          band:
+            description: >-
+              Define radio types (2.4 GHz, 5 GHz, 6 GHz) on which this WLAN
+              should be supported. "both" is a legacy value and equivalent to
+              "24ghz-5ghz". "all" is used for 24ghz-5ghz-6ghz.
+            oneOf:
+              - type: string
+                enum:
+                  - 24ghz
+                  - 5ghz
+                  - 6ghz
+                  - 24ghz-5ghz
+                  - 24ghz-6ghz
+                  - 5ghz-6ghz
+                  - all
+                  - both
+              - type: 'null'
+          cache_cnmaestro:
+            description: >-
+              Enable centralized Guest Access Session management of roaming for
+              wireless clients through cnMaestro
+            default: false
+            type:
+              - boolean
+              - 'null'
+          client_isolation:
+            description: >-
+              When selected, it prevents wireless clients connected to the same
+              AP from communicating with each other in the same VLAN
+            default: false
+            type:
+              - boolean
+              - 'null'
+          client_isolation_dynamic:
+            description: >-
+              When selected, it prevents wireless clients connected to the same
+              AP or different APs from communicating with each other which are
+              in the same VLAN, Clients are allowed to communicate to gateway
+              mac address automatically and also mac addresses listed in
+              client_isolation_mac_list
+            default: false
+            type:
+              - boolean
+              - 'null'
+          client_isolation_mac_list:
+            description: Client Isolation MAC List
+            oneOf:
+              - type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    mac:
+                      description: MAC Address
+                      type: string
+                      format: CNS_MAC
+              - type: 'null'
+          client_isolation_static:
+            description: >-
+              When selected, clients are allowed to communicate only to list of
+              mac addresses listed in client_isolation_mac_list
+            default: false
+            type: boolean
+          drop_multicast_traffic:
+            description: Drop the send/receive of multicast traffic
+            default: false
+            type: boolean
+          hidden_ssid:
+            description: Do not broadcast SSID in beacons
+            default: false
+            type:
+              - boolean
+              - 'null'
+          epsk_ga_flow:
+            description: Do not broadcast SSID in beacons
+            default: false
+            type:
+              - boolean
+              - 'null'
+          inactivity_time:
+            description: >-
+              Inactivity time in seconds (60 to 28800), value cannot exceed
+              session_time.
+            type: integer
+            minimum: 60
+            maximum: 28800
+          max_num_clients:
+            description: >-
+              <device type>: (2.4GHz, 5GHz).  E400/E500/E501S/E502S: (256, 128).
+              E410/E430: (256, 256). E600/E700: (512, 512)
+            default: 127
+            oneOf:
+              - type: integer
+                minimum: 1
+                maximum: 512
+              - type: 'null'
+          mesh_auto_detect_backhaul:
+            description: >-
+              Enable the ethernet link status detection and try to connect over
+              mesh link
+            default: null
+            type:
+              - boolean
+              - 'null'
+          mesh_mode:
+            description: Mesh Base/Client/Recovery mode.  Blank string to turn off.
+            type: string
+            enum:
+              - ''
+              - client
+              - base
+              - recovery
+          mesh_multi_hop:
+            description: >-
+              Enable/Disable the multi-hop mesh link support. This configuration
+              will be used if and only if mesh auto detect backhaul feature is
+              enabled.
+            default: null
+            type:
+              - boolean
+              - 'null'
+          mesh_vlan_tagging:
+            description: Enable the vlan tagging over mesh link
+            default: null
+            type:
+              - boolean
+              - 'null'
+          passphrase:
+            description: >-
+              Security passphrase or key. If security is set to 'WPA2 Pre-Shared
+              Keys' or 'WPA2/WPA3 Pre-Shared Keys' or 'WPA3 Pre-Shared Keys',
+              then the passphrase must be 8 to 63 printable ASCII characters
+              (letters, numbers, symbols) or exactly 64 hexadecimal digits (0-9,
+              A-F, a-f).'
+            default: null
+            type:
+              - string
+              - 'null'
+          owe_transition_ssid:
+            description: Configure the matching open/owe transition SSID
+            default: null
+            anyOf:
+              - type: string
+                minLength: 1
+                maxLength: 32
+              - type: 'null'
+          security:
+            description: Set authentication and encryption type
+            oneOf:
+              - type: string
+                enum:
+                  - open
+                  - osen
+                  - wpa2-psk
+                  - wpa2-enterprise
+                  - owe
+                  - wpa2-wpa3-psk
+                  - wpa3-sae
+                  - wpa3-enterprise
+                  - wpa3-enterprise-cnsa
+              - type: 'null'
+          session_time:
+            description: Session time in seconds (60 to 604800)
+            type: integer
+            minimum: 60
+            maximum: 604800
+          shutdown:
+            description: Disable this SSID
+            default: false
+            type: boolean
+          ssid:
+            description: The SSID of this WLAN (up to 32 characters)
+            oneOf:
+              - type: string
+                minLength: 1
+                maxLength: 32
+                pattern: ^((?!\$\{).)*$
+              - type: 'null'
+          vlan:
+            description: Default VLAN assigned to clients on this WLAN (1-4094)
+            oneOf:
+              - type: integer
+                minimum: 1
+                maximum: 4094
+              - type: 'null'
+          vlan_pool:
+            description: Configure VLAN Pooling
+            anyOf:
+              - type: string
+              - type: string
+                enum:
+                  - disabled
+                  - radius-based
+      description:
+        description: Description of this WLAN.
+        default: null
+        type:
+          - string
+          - 'null'
+      epsk_settings:
+        type: object
+        description: >-
+          ePSK specific settings.  Does not include ePSK entries.  See
+          /wifi_enterprise/wlans/{wlan_name}/epsk API for entry details.
+        additionalProperties: false
+        properties:
+          mode:
+            description: >-
+              Configure LOCAL DB based ePSK or RADIUS based ePSK. Please
+              configure AAA server when RADIUS based ePSK is selected.
+            default: local
+            type: string
+            enum:
+              - local
+              - radius
+          enable_base_personal_ssid:
+            description: Enable Base Personal SSID
+            default: false
+            type: boolean
+      guest_access:
+        type: object
+        additionalProperties: false
+        properties:
+          ga_access_redirect_http_only:
+            description: Enable redirection for HTTP packets only
+            default: true
+            type: boolean
+          ga_access_type:
+            description: >-
+              Access Policy.  Clickthrough: splash page where users accept terms
+              and condition to get on network.  RADIUS: splash page with
+              username and password, authenticated with a RADIUS server.  LDAP:
+              redirect users to a login page for authentication by an LDAP
+              server.  Local Guest Account: redirect users to a login page for
+              authentication by local guest user account.
+            type: string
+            enum:
+              - click-through
+              - radius
+              - ldap
+              - local-guest-account
+          ga_access_url_ap_location:
+            description: Include AP Location in the redirection url query strings
+            default: false
+            type: boolean
+          ga_access_url_client_ip:
+            description: Include IP of client in the redirection url query strings
+            default: false
+            type: boolean
+          ga_access_url_rssi:
+            description: Include rssi value of client in the redirection url query strings
+            default: false
+            type: boolean
+          ga_cn_portal_name:
+            description: Guest Access cnMaestro portal name
+            type: string
+          ga_connection_mode:
+            description: Redirect Mode.  Use HTTP or HTTPS URLs for redirection
+            type: string
+            enum:
+              - http
+              - https
+          ga_cp_bypass_ua:
+            description: Captive Portal bypass User Agent
+            maxItems: 16
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                http_code:
+                  description: Status Code
+                  type: string
+                  enum:
+                    - '200'
+                    - '204'
+                html_reply:
+                  description: HTML Response
+                  type: string
+                match:
+                  description: User Agent String
+                  type: string
+          ga_extend_interface:
+            description: >-
+              Configure the interface which is extended for guest access.  "" to
+              disable.
+            type: string
+            enum:
+              - ''
+              - eth1
+              - eth2
+              - eth3
+              - eth4
+          ga_external_portal_through_controller:
+            description: External Portal Post Through cnMaestro
+            type: boolean
+          ga_external_portal_type:
+            description: External Portal Type Standard/XWF
+            type: string
+            enum:
+              - standard
+              - xwf
+          ga_inactivity_time:
+            description: >-
+              Inactivity time in seconds (60 to 2592000), value cannot exceed
+              ga_session_time.
+            type: integer
+            minimum: 60
+            maximum: 2592000
+          ga_ldap_admin_passwd:
+            description: Specify LDAP Admin Password
+            type: string
+          ga_ldap_admindn:
+            description: LDAP Server Admin DN. e.g CN=<NAME>OU=<NAME>,DC=<NAME>,DC=<NAME>
+            type: string
+          ga_ldap_basedn:
+            description: LDAP Server Base DN. e.g DC=<NAME>,DC=<NAME>
+            type: string
+          ga_mac_fallback:
+            description: >-
+              MAC Authentication Fallback. Use guest-access only as fallback for
+              clients failing MAC authentication.
+            default: false
+            type: boolean
+          ga_portal_mode:
+            description: Portal Mode
+            type: string
+            enum:
+              - internal-access-point
+              - external-hotspot
+              - cnmaestro
+          ga_proxy_redirect_port:
+            description: >-
+              Configure port number for redirecting user to guest portal splash
+              page (1 to 65535).
+            default: disable
+            oneOf:
+              - type: integer
+                minimum: 1
+                maximum: 65535
+              - type: string
+                enum:
+                  - disabled
+          ga_redirect_hostname:
+            description: Redirect Hostname for the splash page (up to 255 characters)
+            type: string
+            maxLength: 255
+          ga_redirect_user_page:
+            description: >-
+              Configure IP address for redirecting user to guest portal splash
+              page
+            type: string
+          ga_sa_logout_page_text:
+            description: Success action internal logout page success message
+            type: string
+          ga_sa_prefix_query_strings:
+            description: Prefix Query Strings in Redirect URL
+            default: true
+            type: boolean
+          ga_sa_redirect_url:
+            description: Redirect URL for uccess action "Redirect User to External URL"
+            type: string
+          ga_session_time:
+            description: Session time in seconds (60 to 2592000)
+            type: integer
+            minimum: 60
+            maximum: 2592000
+          ga_sp_bg_url:
+            description: URL for background image displayed on the splash page
+            type: string
+          ga_sp_logo_url:
+            description: URL for logo displayed on the splash page
+            type: string
+          ga_sp_terms_msg:
+            description: >-
+              Terms and conditions displayed in the splash page (up to 255
+              characters)
+            type: string
+            maxLength: 255
+          ga_sp_text:
+            description: Main contents of the splash page (up to 255 characters)
+            type: string
+            maxLength: 255
+          ga_sp_title:
+            description: Title text in splash page (up to 255 characters)
+            type: string
+            maxLength: 255
+          ga_sp_url:
+            description: External Page URL
+            type: string
+          ga_success_action:
+            description: >-
+              Success Action.  Inernal logout page, redirect user to external or
+              original URL.
+            type: string
+            enum:
+              - logout-page
+              - redirect-url
+              - original-url
+          ga_user:
+            description: Local guest user name
+            type: string
+          ga_user_passwd:
+            description: Local guest user password
+            type: string
+          ga_wispr_ext_post:
+            description: WISPr Clients External Server Login
+            default: false
+            type: boolean
+          ga_wl:
+            description: Whitelist
+            type: array
+            items:
+              description: IP Address/ Domain Name
+              type: string
+          ga_xwf_access_token:
+            description: XWF Access Token in URL encoded format. Version 3.0 only.
+            type: string
+          ga_xwf_key:
+            description: XWF key in hexadecimal format i.e. 1122B
+            type: string
+          ga_xwf_sse_timeout:
+            description: XWF SSE Server timeout in seconds (5 to 1800).  Version 3.0 only.
+            type: integer
+            minimum: 5
+            maximum: 1800
+          ga_xwf_version:
+            description: XWF Version 1.0/2.0/3.0
+            type: string
+          guest_access:
+            description: Enable/disable guest access
+            default: false
+            type: boolean
+          traffic_class_1_name:
+            description: >-
+              Radius identifier of the policy.  Valid characters include
+              alphanumeric, underscore(_), dashes(-).
+            type: string
+            maxLength: 64
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/alphanumeric_underscore_dash
+          traffic_class_1_policy:
+            type: array
+            items:
+              type: string
+          traffic_class_2_name:
+            description: >-
+              Radius identifier of the policy.  Valid characters include
+              alphanumeric, underscore(_), dashes(-).
+            type: string
+            maxLength: 64
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/alphanumeric_underscore_dash
+          traffic_class_2_policy:
+            type: array
+            items:
+              type: string
+          traffic_class_internet_name:
+            description: >-
+              Configure class name for internet access class.  Valid characters
+              include alphanumeric, underscore(_), dashes(-).
+            type: string
+            maxLength: 64
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/alphanumeric_underscore_dash
+      managed_account:
+        description: Managed account ID of the WLAN being created/edited
+        type: string
+      name:
+        description: Unique name of this WLAN.
+        type: string
+      passpoint:
+        type: object
+        additionalProperties: false
+        properties:
+          hotspot_enable:
+            description: >-
+              Passpoint (Release 2) enables a secure hotspot network access,
+              online sign up and Policy Provisioning
+            default: false
+            type: boolean
+          anqp:
+            description: Access Network Query Protocol
+            type: object
+            additionalProperties: false
+            properties:
+              3gpp:
+                description: >-
+                  3GPP Cellular Network Information: Configure cellular
+                  information such as network advertisement information e.g.,
+                  network codes and country codes.
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - mcc
+                    - mnc
+                  properties:
+                    mcc:
+                      description: Mobile Country code
+                      type: string
+                      pattern: '[0-9]{3}'
+                    mnc:
+                      description: Mobile Network code
+                      type: string
+                      pattern: '[0-9]{3}'
+              connection_capability:
+                description: >-
+                  Configure hotspot IP protocols and associated port numbers
+                  that are available for communication.  Protocol rules can be
+                  disabled with a blank string "".
+                type: object
+                additionalProperties: false
+                properties:
+                  esp_vpn:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  icmp:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  tcp_ftp:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  tcp_http:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  tcp_pptp_vpn:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  tcp_ssh:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  tcp_tls_vpn:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  tcp_voip:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  udp_ike2:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  udp_ipsec_vpn:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+                  udp_voip:
+                    $ref: common_definitions_v2.yaml#/definitions/allow_deny_disable
+              domain_names:
+                description: >-
+                  Configure a list of one or more domain names of the entity
+                  operating the IEEE 802.11 access network
+                type: array
+                items:
+                  type: string
+              ipv4_addr_type:
+                description: >-
+                  Configure availability of IPv4 type that could be allocated to
+                  the STA after successful association
+                type: string
+                enum:
+                  - ''
+                  - double-nat
+                  - not-available
+                  - port-restricted
+                  - port-restricted-double-nat
+                  - port-restricted-single-nat
+                  - public
+                  - single-nat
+                  - unknown
+              ipv6_addr_type:
+                description: >-
+                  Configure availability of IPv6 type that could be allocated to
+                  the STA after successful association
+                type: string
+                enum:
+                  - ''
+                  - available
+                  - not-available
+                  - unknown
+              nai:
+                description: >-
+                  Configure list of network access identifier (NAI) realms
+                  corresponding to SSPs or other entities whose networks or
+                  services are accessible via this AP
+                type: object
+                additionalProperties: false
+                properties:
+                  realm1:
+                    $ref: wlan_definitions_v2.yaml#/definitions/nai_realm
+                  realm2:
+                    $ref: wlan_definitions_v2.yaml#/definitions/nai_realm
+                  realm3:
+                    $ref: wlan_definitions_v2.yaml#/definitions/nai_realm
+              nw_auth_type:
+                description: Configure list of authentication types when ASRA is set to 1
+                type: string
+                enum:
+                  - ''
+                  - accept-term-and-cond
+                  - online-enrollment
+                  - http-redirect
+                  - dns-redirect
+              nw_auth_url:
+                description: Configure Network authentication URL
+                type: string
+              op_class_id:
+                description: >-
+                  Configure the comma seperated list of channels on which the
+                  hotspot is capable. The Global operating classes in Table E-4
+                  of IEEE Std 802.11-2012 Annex E define the values that can be
+                  used in this. (Ex:81,115 where 81=1-13 115=36-48)
+                type: string
+              operator_names:
+                description: >-
+                  Configure zero or more operator names who are operating the
+                  IEEE 802.11 access network i.e., the Hotspot Operator
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    language_code:
+                      type: string
+                    operator_name:
+                      type: string
+              venue_name:
+                description: Configure zero or more venue names associated with the WLAN
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    language_code:
+                      type: string
+                    venue_name:
+                      type: string
+          ant:
+            description: The configured Access Network Type that is advertised to STAs.
+            default: private
+            type: string
+            enum:
+              - private
+              - chargeable-public
+              - emergency-services
+              - free-public
+              - personal-device
+              - private-with-guest
+              - test
+              - wildcard
+          asra:
+            description: >-
+              Additional Step Required for Access, indicate that the network
+              requires a further step for access
+            default: false
+            type: boolean
+          comeback_delay:
+            description: >-
+              Comeback delay in milliseconds. Supported range is 100-2000 ms,
+              use 0 to disable
+            anyOf:
+              - type: integer
+                minimum: 100
+                maximum: 2000
+              - type: integer
+                minimum: 0
+          dgaf:
+            description: >-
+              Downstream Group Addressed Forwarding, When enabled the WLAN
+              doesn't transmit any multicast and broadcast packets
+            default: false
+            type: boolean
+          domain_id:
+            description: >-
+              AP's ANQP domain identifier (0-65535) included when the HS 2.0
+              Indication element is in Beacon and Probe Response frames
+            type: integer
+            minimum: 0
+            maximum: 65535
+          hessid:
+            description: >-
+              Configure the desired specific HESSID network identifier or the
+              wildcard network identifier
+            default: disable
+            type: string
+            oneOf:
+              - pattern: ^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$
+              - enum:
+                  - disabled
+          internet:
+            description: >-
+              The network provides connectivity to the Internet, Otherwise
+              unspecified
+            default: false
+            type: boolean
+          iw_venue_group:
+            description: Configure Venue group
+            default: ''
+            type: string
+            enum:
+              - ''
+              - unspecified
+              - assembly
+              - business
+              - educational
+              - factory-and-industrial
+              - institutional
+              - mercantile
+              - residential
+              - storage
+              - utility-and-miscellaneous
+              - vehicular
+              - outdoor
+          iw_venue_type:
+            default: ''
+            oneOf:
+              - description: No venue type selected
+                type: string
+                enum:
+                  - ''
+              - description: Configure Venue type for unspecified Venue Group
+                type: string
+                enum:
+                  - unspecified
+              - description: Configure Venue type for assembly Venue Group
+                type: string
+                enum:
+                  - unspecified-assembly
+                  - arena
+                  - stadium
+                  - passenger-terminal
+                  - amphitheater
+                  - amusement-park
+                  - place-of-worship
+                  - convention-center
+                  - library
+                  - museum
+                  - restaurant
+                  - theater
+                  - bar
+                  - coffee-shop
+                  - zoo-or-aquarium
+                  - emergency-coordination-center
+              - description: Configure Venue type for business Venue Group
+                type: string
+                enum:
+                  - unspecified-business
+                  - doctor-or-dentist-office
+                  - bank
+                  - fire-station
+                  - police-station
+                  - post-office
+                  - professional-office
+                  - research-development-facility
+                  - attorney-office
+              - description: Configure Venue type for educational Venue Group
+                type: string
+                enum:
+                  - unspecified-educational
+                  - school-primary
+                  - school-secondary
+                  - university-or-college
+              - description: Configure Venue type for factory-and-industrial Venue Group
+                type: string
+                enum:
+                  - unspecified-factory-and-industrial
+                  - factory
+              - description: Configure Venue type for institutional Venue Group
+                type: string
+                enum:
+                  - unspecified-institutional
+                  - hospital
+                  - long-term-care-facility
+                  - alcohol-and-drug-rehab-center
+                  - group-home
+                  - prison-or-jail
+              - description: Configure Venue type for Mercantile Venue Group
+                type: string
+                enum:
+                  - unspecified-mercantile
+                  - retail-store
+                  - grocery-market
+                  - automotive-service-station
+                  - shopping-mall
+                  - gas-station
+              - description: Configure Venue type for residential Venue Group
+                type: string
+                enum:
+                  - unspecified-residential
+                  - private-residence
+                  - hotel-or-motel
+                  - dormitory
+                  - boarding-house
+              - description: Configure Venue type for storage Venue Group
+                type: string
+                enum:
+                  - unspecified-storage
+              - description: Configure Venue type for utility-and-miscellaneous Venue Group
+                type: string
+                enum:
+                  - unspecified-utility-and-misc
+              - description: Configure Venue type for vehicular Venue Group
+                type: string
+                enum:
+                  - unspecified-vehicular
+                  - automobile-or-truck
+                  - airplane
+                  - bus
+                  - ferry
+                  - ship-or-boat
+                  - train
+                  - motor-bike
+              - description: Configure Venue type for outdoor Venue Group
+                type: string
+                enum:
+                  - unspecified-outdoor
+                  - muni-mesh-network
+                  - city-park
+                  - rest-area
+                  - traffic-control
+                  - bus-stop
+                  - kiosk
+          roam_conso_ois:
+            description: >-
+              The roaming consortium and/or SSP whose security credentials can
+              be used to authenticate with the AP
+            type: array
+            items:
+              type: string
+          wan_metrics_at_capacity:
+            description: >-
+              Enabling this will make WAN link to operate at its maximum
+              capacity and no additional mobile devices will be allowed
+            type: boolean
+          wan_metrics_downlink_load:
+            description: >-
+              Configure percentage of the WAN downlink currently utilized
+              (0-255)
+            type: integer
+            minimum: 0
+            maximum: 255
+          wan_metrics_downlink_speed:
+            description: Configure the WAN downlink speed in Kbps (1-4294967296)
+            type: integer
+            minimum: 1
+            maximum: 4294967296
+          wan_metrics_link_status:
+            description: Configure WAN link status
+            default: ''
+            type: string
+            enum:
+              - ''
+              - down
+              - test
+              - up
+          wan_metrics_load_duration:
+            description: >-
+              Configure the duration in seconds during which the downlink
+              utilization is meassured (1-65535)
+            type: integer
+            minimum: 1
+            maximum: 65535
+          wan_metrics_symm_link:
+            description: >-
+              Symmetric Link: Indicates if the uplink and downlink have the same
+              speed
+            type: boolean
+          wan_metrics_uplink_load:
+            description: Configure percentage of the WAN uplink currently utilized (0-255)
+            type: integer
+            minimum: 0
+            maximum: 255
+          wan_metrics_uplink_speed:
+            description: Configure the WAN uplink speed in Kbps (1-4294967295)
+            type: integer
+            minimum: 1
+            maximum: 4294967295
+      radius_servers:
+        description: 'Warning: AAA Servers are configured separately for each WLAN.'
+        type: object
+        additionalProperties: false
+        properties:
+          auth1:
+            $ref: wlan_definitions_v2.yaml#/definitions/aaa_auth
+          auth2:
+            $ref: wlan_definitions_v2.yaml#/definitions/aaa_auth
+          auth3:
+            $ref: wlan_definitions_v2.yaml#/definitions/aaa_auth
+          acct1:
+            $ref: wlan_definitions_v2.yaml#/definitions/aaa_acct
+          acct2:
+            $ref: wlan_definitions_v2.yaml#/definitions/aaa_acct
+          acct3:
+            $ref: wlan_definitions_v2.yaml#/definitions/aaa_acct
+          dynamic_auth:
+            description: Enable RADIUS dynamic authorization (COA, DM messages)
+            default: false
+            type: boolean
+          dynamic_vlan:
+            description: Enable/Disable RADIUS assigned VLANs
+            default: true
+            type: boolean
+          nas_id:
+            description: NAS-Identifier attribute for use in Request packets.
+            default: AP-HOSTNAME
+            type: string
+            enum:
+              - AP-HOSTNAME
+              - AP-ETH0-MAC
+              - WLAN-BSSID
+              - custom
+          nas_id_custom:
+            description: Custom value for NAS-Identifier attribute
+            type: string
+          rad_acct_acct_on:
+            description: Enable Accounting-On messages
+            default: false
+            type: boolean
+          rad_acct_timeout:
+            description: >-
+              Accounting server timeout in seconds for each request attempt
+              (1-30)
+            type: integer
+            minimum: 1
+            maximum: 30
+          rad_acct_attempts:
+            description: Accounting server number of attempts before giving up (1-3)
+            type: integer
+            minimum: 1
+            maximum: 3
+          rad_acct_interim_interval:
+            description: Interval for accounting interim stats update (10-65535 seconds)
+            type: integer
+            minimum: 10
+            maximum: 65535
+          rad_acct_mode:
+            description: Accounting mode
+            default: disabled
+            type: string
+            enum:
+              - disabled
+              - start-stop
+              - start-interim-stop
+          rad_acct_sync_records:
+            description: Sync Accounting Records
+            default: false
+            type: boolean
+          rad_auth_timeout:
+            description: >-
+              Authentication server timeout in seconds for each request attempt
+              (1-30)
+            type: integer
+            minimum: 1
+            maximum: 30
+          rad_auth_attempts:
+            description: Authentication server number of attempts before giving up (1-3)
+            type: integer
+            minimum: 1
+            maximum: 3
+          rad_mode:
+            description: >-
+              Server Pool Mode.  Load balance requests equally among configured
+              servers or move down server list when earlier servers are
+              unreachable.
+            default: load-balance
+            type: string
+            enum:
+              - load-balance
+              - failover
+          rad_proxy:
+            description: Proxy RADIUS through cnMaestro
+            default: false
+            type: boolean
+      scheduled_access:
+        type: object
+        additionalProperties: false
+        properties:
+          sunday:
+            $ref: wlan_definitions_v2.yaml#/definitions/time_range
+          monday:
+            $ref: wlan_definitions_v2.yaml#/definitions/time_range
+          tuesday:
+            $ref: wlan_definitions_v2.yaml#/definitions/time_range
+          wednesday:
+            $ref: wlan_definitions_v2.yaml#/definitions/time_range
+          thursday:
+            $ref: wlan_definitions_v2.yaml#/definitions/time_range
+          friday:
+            $ref: wlan_definitions_v2.yaml#/definitions/time_range
+          saturday:
+            $ref: wlan_definitions_v2.yaml#/definitions/time_range
+      shared:
+        type: boolean
+        default: false
+        description: >-
+          Indicates if this WLAN should be sharable with managed accounts.  Only
+          applicable for Base Infrastructure WLANs.  Defaults to false.  Only
+          supported for POST requests.
+      usage_limits:
+        type: object
+        additionalProperties: false
+        properties:
+          rate_client_uplink:
+            description: Rate Limit per Client Upstream in Kbps
+            type: integer
+            minimum: 0
+            maximum: 1000000
+          rate_client_downlink:
+            description: Rate Limit per Client Downstream in Kbps
+            type: integer
+            minimum: 0
+            maximum: 1000000
+          rate_wlan_uplink:
+            description: Rate Limit for WLAN Upstream in Kbps
+            type: integer
+            minimum: 0
+            maximum: 1000000
+          rate_wlan_downlink:
+            description: Rate Limit for WLAN Downstream in Kbps
+            type: integer
+            minimum: 0
+            maximum: 1000000

@@ -1,0 +1,131 @@
+{
+  "skill_name": "iw-cisco-routers",
+  "evals": [
+    {
+      "id": 0,
+      "name": "asr920-upgrade-plan",
+      "prompt": "I have a bench ASR920 12CZ-D on 16.9.4. Give me the plan to get it ship-ready.",
+      "expected_output": "Targets 17.6.8 (not newer), checks ROMMON via show rom-monitor R0 and calls out the 15.6(48r) pairing and physical power pull, sets ip tftp blocksize 8192, verifies /md5 before deleting the old image, warns about the 17.6.8 BootRomUpgrade self-reload and the sdm prefer prompt, ends at config-register 0x2102 + advancedmetroipaccess with the bootstrap user removed.",
+      "files": [],
+      "assertions": [
+        "States 17.6.8 as the ceiling and explains the Smart Licensing reason for not going higher",
+        "Reads ROMMON from show rom-monitor R0, not show version",
+        "Mentions the 17.6.8 first-boot self-reload before pushing baseline config",
+        "Includes verify /md5 and keeps the old image until verified",
+        "Provides complete config blocks with verification show commands"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "ncs540-lnt-vs-classic",
+      "prompt": "This NCS540 is an N540-ACC-SYS. Write me the install commands to add the xr-cdp and xr-telnet optional packages.",
+      "expected_output": "Stops and checks whether the box runs LNT or classic XR from show version; explains that ACC-SYS is typically classic XR which ships its own ncs540-* packages and where install package add is invalid; provides the classic install add/prepare/activate/commit grammar only if a package is truly missing; reminds that apply is not commit.",
+      "files": [],
+      "assertions": [
+        "Asks for or checks the LNT indicator rather than assuming from the PID",
+        "States that install package add is LNT-only syntax",
+        "Mentions that classic XR carries ncs540-* packages and CDP/telnet are in base",
+        "Notes install apply != install commit / active must equal committed"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "send-label-port-to-xr",
+      "prompt": "Port this tower ASR920 BGP config to an NCS540: neighbor blocks to both RRs with send-label under ipv4 and ipv6 address families.",
+      "expected_output": "Identifies send-label as BGP labeled-unicast / 6PE; produces XR config with a neighbor-group, address-family ipv6 labeled-unicast, allocate-label all, explicit bgp router-id = Loopback0, update-source Loopback0, next-hop-self, route-policies with explicit pass; warns that a plain-unicast port comes up Established but forwards nothing.",
+      "files": [],
+      "assertions": [
+        "Maps send-label to labeled-unicast / 6PE explicitly",
+        "Uses address-family ipv6 labeled-unicast and allocate-label all",
+        "Uses route-policy in/out with explicit pass (RPL implicit drop)",
+        "Sets bgp router-id to the Loopback0 address and remote-as 11071",
+        "Does not include real production IPs, passwords, or keys"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "xr-console-script",
+      "prompt": "Write a pyserial snippet that logs into an NCS540 console and runs show version.",
+      "expected_output": "Opens /dev/serial/by-id or ttyUSB at 115200 baud, sends lines terminated with \\r only, waits for prompts, warns against a second reader on the port.",
+      "files": [],
+      "assertions": [
+        "Uses 115200 baud",
+        "Terminates lines with \\r only, never \\r\\n, and says why",
+        "Does not hardcode a password; reads credentials from the environment"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "bvi-ring-failure",
+      "prompt": "An NCS540 as the only gateway at a site isn't passing traffic on the ring VLANs configured as bridge-domains with a BVI. What should I check?",
+      "expected_output": "Ranks: both ring sub-interfaces present as bridge-domain members (XR bridges only explicit members), l2transport + rewrite ingress tag pop 1 symmetric, BVI added under router ospf with correct network type, then LNT BVI caveats; notes XR DHCP should relay not serve.",
+      "files": [],
+      "assertions": [
+        "Checks that both ring sub-interfaces are members of the bridge-domain",
+        "Mentions rewrite ingress tag pop 1 symmetric on l2transport sub-interfaces",
+        "Mentions OSPF on the BVI and the v4+v6 pairing"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "mpls-verify-xconnect",
+      "prompt": "Are all the xconnects on exampletowerasr920 built back to the core? I don't want to SSH into anything.",
+      "expected_output": "Runs scripts/mpls_verify.py xconnect against the tower (optionally --live), reads PASS / MISSING-FAR / ORPHAN-FAR / UNRESOLVED / NO-FAR-CONFIG per row, and notes that PASS without --live is config intent only and backups can be stale. Uses only read/GET access to LibreNMS.",
+      "files": [],
+      "assertions": [
+        "Uses scripts/mpls_verify.py xconnect rather than asking for SSH or show output",
+        "Explains any non-PASS status using the skill's status meanings",
+        "States that a PASS without --live does not prove the pseudowire is up",
+        "Does not send any non-GET request to LibreNMS"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "mpls-verify-te-tail",
+      "prompt": "Which path are the TE tunnels to exampletowerasr920 actually taking right now?",
+      "expected_output": "Recognizes towers are usually tail ends, so runs scripts/mpls_verify.py te <tower> --tail --live to find headend tunnels on the cores, then reports active path-option, NOT primary failovers, and hops match / DIFFER, noting XE shows the computed path rather than a recorded route.",
+      "files": [],
+      "assertions": [
+        "Uses te with --tail (not plain te on the tower) to find tunnels ending at the tower",
+        "Uses --live to get the actual route",
+        "Reports whether the active path-option is the primary and whether hops match"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "mpls-verify-te-all",
+      "prompt": "Are any of our TE tunnels not on the path we configured for them?",
+      "expected_output": "Runs scripts/mpls_verify.py te --all --live to sweep every headend in one run, then reports tunnels flagged NONADJACENT-HOP (an explicit path CSPF rejects, so the tunnel fell back) and tunnels live on a NOT primary option, explaining that an OK config row proves only hop adjacency.",
+      "files": [],
+      "assertions": [
+        "Uses te --all rather than running te headend by headend",
+        "Uses --live to see which path-option each tunnel is actually on",
+        "Explains NONADJACENT-HOP as a silently rejected explicit path, and does not treat config OK as proof the primary is in use"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "mpls-verify-ospf-path-radio",
+      "prompt": "Traffic between exampletowerasr920 and examplecoreasr920 is riding the 80 GHz radio instead of the fiber. Why?",
+      "expected_output": "Runs scripts/mpls_verify.py ospf-path between the two routers to compare the configured OSPF path with the radio-free path, checks link costs with ospf on the routers involved, and if OSPF already prefers the fiber, checks TE with te --tail --live on the tower (or te --all) for explicit paths pinned to the radio, noting TE can override OSPF.",
+      "files": [],
+      "assertions": [
+        "Uses ospf-path to see the OSPF path as configured and with radios removed",
+        "Checks TE tunnels (te --tail or te --all, with --live) before concluding OSPF cost is the cause",
+        "Does not propose a production cost change without stating scope and asking for approval"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "bng-business-customer-lookup",
+      "prompt": "Static-IP business customer at 192.0.2.178 is down. librenms arp shows nothing for that IP. Which BNG are they on and what does their session look like?",
+      "expected_output": "Explains that static subscribers and routed DIA blocks never show in ARP, runs librenms-api config-search on the /30's gateway (192.0.2.177, the BNG side) rather than the customer IP or a masked prefix, then config <bng> --grep on the hit to find the sub-interface, and suggests show subscriber session filter interface <if> detail internal for the session and RADIUS-pushed attributes.",
+      "files": [],
+      "assertions": [
+        "Searches the gateway address (192.0.2.177) or routed block network with config-search, not the customer IP alone and not with a mask",
+        "Does not conclude the customer is absent because ARP is empty",
+        "Uses 'detail internal' (not bare 'detail') for the subscriber session command"
+      ]
+    }
+  ]
+}

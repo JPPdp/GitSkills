@@ -1,0 +1,35 @@
+definitions:
+  ap_group_body:
+    type: object
+    additionalProperties: false
+    properties:
+      auto_sync:
+        type: boolean
+        default: true
+        description: >-
+          Indicates if changes made to the AP Group should automatically be
+          applied to devices.  Defaults to true.
+      description:
+        description: Description of this AP Group.
+        default: null
+        type:
+          - string
+          - 'null'
+      managed_account:
+        description: Managed account ID of the AP Group being created/edited
+        type: string
+      name:
+        description: Unique name of this AP Group.
+        type: string
+      full_configuration:
+        description: Full configuration (CLI)
+        type:
+          - string
+          - 'null'
+      shared:
+        type: boolean
+        default: false
+        description: >-
+          Indicates if this AP Group should be sharable with managed accounts. 
+          Only applicable for Base Infrastructure AP Groups.  Defaults to
+          false.  Only supported for POST requests.

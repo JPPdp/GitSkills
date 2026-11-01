@@ -1,0 +1,3058 @@
+definitions:
+  ap_group_body:
+    type: object
+    additionalProperties: false
+    properties:
+      auto_sync:
+        type: boolean
+        default: true
+        description: >-
+          Indicates if changes made to the AP Group or linked WLANs should
+          automatically be applied to devices.  Defaults to true.
+      basic:
+        type: object
+        additionalProperties: false
+        properties:
+          country_code:
+            $ref: ap_group_definitions_v2.yaml#/definitions/country_code
+          system_location:
+            description: Location where this device is placed (max 64 characters)
+            default: ''
+            type: string
+            maxLength: 64
+            pattern: ^((?!\$\{).)*$
+          system_contact:
+            description: Contact information for the device (max 64 characters)
+            default: ''
+            type: string
+            maxLength: 64
+          led:
+            description: Whether the device LEDs should be ON during operation
+            default: true
+            type: boolean
+          lldp:
+            description: Whether the AP should transmit LLDP packets
+            default: true
+            type: boolean
+          poe_out:
+            description: >-
+              Enable Power over Ethernet to an auxiliary device connected to
+              eth2
+            default: disabled
+            type: string
+            enum:
+              - disabled
+              - cambium-poe
+              - 8023af
+          placement:
+            description: Configure the AP placement details
+            default: indoor
+            type: string
+            enum:
+              - indoor
+              - outdoor
+          channel_distribution_enabled:
+            description: Enable/disable channel distribution
+            default: true
+            type: boolean
+      description:
+        description: Description of this AP Group.
+        default: null
+        type:
+          - string
+          - 'null'
+      dhcp:
+        description: DHCP Pool
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - id
+            - start_address
+            - end_address
+            - default_router
+            - network_ip
+            - network_mask
+          properties:
+            bind_list:
+              type: array
+              items:
+                type: object
+                additionalProperties: false
+                required:
+                  - ip
+                  - mac
+                properties:
+                  ip:
+                    description: IP Address
+                    type: string
+                    format: CNS_IPv4
+                  mac:
+                    description: MAC Address
+                    type: string
+                    format: CNS_HYP_MAC
+            default_router:
+              description: Default router
+              type: string
+              format: CNS_IPv4
+            domain_name:
+              description: Domain name
+              type: string
+            end_address:
+              description: End of the IP address range to be assigned to clients
+              type: string
+              format: CNS_IPv4
+            id:
+              description: Pool Number
+              type: integer
+              minimum: 1
+              maximum: 16
+            lease_time:
+              description: Lease in the format "1d:2h:3m"
+              type: string
+            network_ip:
+              description: Subnet number of the DHCP address pool
+              type: string
+              format: CNS_IPv4
+            network_mask:
+              description: Subnet mask of the DHCP address pool
+              type: string
+              format: CNS_IPv4
+            primary_dns_server:
+              description: Primary DNS address
+              type: string
+              format: CNS_IPv4
+            secondary_dns_server:
+              description: Secondary DNS address
+              type: string
+              format: CNS_IPv4
+            start_address:
+              description: Start of the IP address range to be assigned to clients
+              type: string
+              format: CNS_IPv4
+      ethernet_ports:
+        type: object
+        additionalProperties: false
+        properties:
+          interface_eth1_shutdown:
+            description: Enable/ Disable Ethernet 1 Port
+            default: false
+            type: boolean
+          interface_eth1_mode:
+            description: Access Single VLAN or Trunk Multiple VLANs
+            default: access
+            type: string
+            enum:
+              - access
+              - trunk
+          interface_eth1_access_vlan:
+            description: VLAN ID should be in between 1 and 4094
+            default: 1
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth1_allowed_vlan:
+            description: 'Allowed VLANs. Eg: 1-3 or 4,10,22'
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/comma_range_or_empty_string
+          interface_eth1_tag_native:
+            type: boolean
+          interface_eth1_native_vlan:
+            description: VLAN ID should be between 1 and 4094
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth1_enable_lacp:
+            description: Enable LACP on Ethernet Port 1
+            type: boolean
+            enum:
+              - true
+          interface_eth1_lacp_mode:
+            description: Access Single VLAN or Trunk Multiple VLANs
+            default: access
+            type: string
+            enum:
+              - access
+              - trunk
+          interface_eth1_lacp_access_vlan:
+            description: VLAN ID should be in between 1 and 4094
+            default: 1
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth1_lacp_allowed_vlan:
+            description: 'Allowed VLANs. Eg: 1-3 or 4,10,22'
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/comma_range_or_empty_string
+          interface_eth1_lacp_tag_native:
+            type: boolean
+          interface_eth1_lacp_native_vlan:
+            description: VLAN ID should be between 1 and 4094
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth1_acl_rule:
+            description: Access Control List
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                action:
+                  description: Permit, deny or route the policy
+                  type: string
+                  enum:
+                    - permit
+                    - deny
+                    - route
+                dip:
+                  description: Destination IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                dip_mask:
+                  description: Destination IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                dir:
+                  description: Direction
+                  type: string
+                  enum:
+                    - in
+                    - out
+                    - any
+                dmac:
+                  description: Destination MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                dmac_mask:
+                  description: Destination MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                dport:
+                  description: Destination Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                precedence:
+                  type: integer
+                  minimum: 0
+                  maximum: 255
+                protocol:
+                  $ref: common_definitions_v2.yaml#/definitions/acl_protocol
+                sip:
+                  description: Source IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                sip_mask:
+                  description: Source IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                smac:
+                  description: Source MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                smac_mask:
+                  description: Source MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                sport:
+                  description: Source Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                type:
+                  description: Type
+                  type: string
+                  enum:
+                    - ip
+                    - ip6
+                    - mac
+                    - proto
+                    - proto6
+          interface_eth1_port_speed:
+            description: >-
+              Allowed speeds: auto, 10 Mbps, 100 Mbps, 1000 Mbps, 2500 Mbps,
+              5000 Mbps
+            $ref: common_definitions_v2.yaml#/definitions/eth_port_speed
+          interface_eth2_shutdown:
+            description: Enable/ Disable Ethernet 2 Port
+            default: false
+            type: boolean
+          interface_eth2_mode:
+            description: Access Single VLAN or Trunk Multiple VLANs
+            default: access
+            type: string
+            enum:
+              - access
+              - trunk
+          interface_eth2_access_vlan:
+            description: VLAN ID should be in between 1 and 4094
+            default: 1
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth2_tunnel_mode:
+            description: Enable tunnelling of wired traffic over configured tunnel
+            default: false
+            type: boolean
+          interface_eth2_allowed_vlan:
+            description: 'Allowed VLANs. Eg: 1-3 or 4,10,22'
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/comma_range_or_empty_string
+          interface_eth2_tag_native:
+            type: boolean
+          interface_eth2_native_vlan:
+            description: VLAN ID should be between 1 and 4094
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth2_enable_lacp:
+            description: Enable LACP on Ethernet Port 2
+            type: boolean
+            enum:
+              - true
+          interface_eth2_lacp_mode:
+            description: Access Single VLAN or Trunk Multiple VLANs
+            default: access
+            type: string
+            enum:
+              - access
+              - trunk
+          interface_eth2_lacp_access_vlan:
+            description: VLAN ID should be in between 1 and 4094
+            default: 1
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth2_lacp_allowed_vlan:
+            description: 'Allowed VLANs. Eg: 1-3 or 4,10,22'
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/comma_range_or_empty_string
+          interface_eth2_lacp_tag_native:
+            type: boolean
+          interface_eth2_lacp_native_vlan:
+            description: VLAN ID should be between 1 and 4094
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth2_acl_rule:
+            description: Access Control List
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                action:
+                  description: Permit, deny or route the policy
+                  type: string
+                  enum:
+                    - permit
+                    - deny
+                    - route
+                dip:
+                  description: Destination IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                dip_mask:
+                  description: Destination IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                dir:
+                  description: Direction
+                  type: string
+                  enum:
+                    - in
+                    - out
+                    - any
+                dmac:
+                  description: Destination MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                dmac_mask:
+                  description: Destination MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                dport:
+                  description: Destination Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                precedence:
+                  type: integer
+                  minimum: 0
+                  maximum: 255
+                protocol:
+                  $ref: common_definitions_v2.yaml#/definitions/acl_protocol
+                sip:
+                  description: Source IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                sip_mask:
+                  description: Source IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                smac:
+                  description: Source MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                smac_mask:
+                  description: Source MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                sport:
+                  description: Source Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                type:
+                  description: Type
+                  type: string
+                  enum:
+                    - ip
+                    - ip6
+                    - mac
+                    - proto
+                    - proto6
+          interface_eth2_port_speed:
+            description: >-
+              Allowed speeds: auto, 10 Mbps, 100 Mbps, 1000 Mbps, 2500 Mbps,
+              5000 Mbps
+            $ref: common_definitions_v2.yaml#/definitions/eth_port_speed
+          interface_eth3_shutdown:
+            description: Enable/ Disable Ethernet 3 Port
+            default: false
+            type: boolean
+          interface_eth3_mode:
+            description: Access Single VLAN or Trunk Multiple VLANs
+            default: access
+            type: string
+            enum:
+              - access
+              - trunk
+          interface_eth3_access_vlan:
+            description: VLAN ID should be in between 1 and 4094
+            default: 1
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth3_tunnel_mode:
+            description: Enable tunnelling of wired traffic over configured tunnel
+            default: false
+            type: boolean
+          interface_eth3_allowed_vlan:
+            description: 'Allowed VLANs. Eg: 1-3 or 4,10,22'
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/comma_range_or_empty_string
+          interface_eth3_tag_native:
+            type: boolean
+          interface_eth3_native_vlan:
+            description: VLAN ID should be between 1 and 4094
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth3_enable_lacp:
+            description: Enable LACP on Ethernet Port 3
+            type: boolean
+            enum:
+              - true
+          interface_eth3_lacp_mode:
+            description: Access Single VLAN or Trunk Multiple VLANs
+            default: access
+            type: string
+            enum:
+              - access
+              - trunk
+          interface_eth3_lacp_access_vlan:
+            description: VLAN ID should be in between 1 and 4094
+            default: 1
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth3_lacp_allowed_vlan:
+            description: 'Allowed VLANs. Eg: 1-3 or 4,10,22'
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/comma_range_or_empty_string
+          interface_eth3_lacp_tag_native:
+            type: boolean
+          interface_eth3_lacp_native_vlan:
+            description: VLAN ID should be between 1 and 4094
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth3_acl_rule:
+            description: Access Control List
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                action:
+                  description: Permit, deny or route the policy
+                  type: string
+                  enum:
+                    - permit
+                    - deny
+                    - route
+                dip:
+                  description: Destination IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                dip_mask:
+                  description: Destination IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                dir:
+                  description: Direction
+                  type: string
+                  enum:
+                    - in
+                    - out
+                    - any
+                dmac:
+                  description: Destination MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                dmac_mask:
+                  description: Destination MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                dport:
+                  description: Destination Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                precedence:
+                  type: integer
+                  minimum: 0
+                  maximum: 255
+                protocol:
+                  $ref: common_definitions_v2.yaml#/definitions/acl_protocol
+                sip:
+                  description: Source IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                sip_mask:
+                  description: Source IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                smac:
+                  description: Source MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                smac_mask:
+                  description: Source MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                sport:
+                  description: Source Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                type:
+                  description: Type
+                  type: string
+                  enum:
+                    - ip
+                    - ip6
+                    - mac
+                    - proto
+                    - proto6
+          interface_eth3_port_speed:
+            description: >-
+              Allowed speeds: auto, 10 Mbps, 100 Mbps, 1000 Mbps, 2500 Mbps,
+              5000 Mbps
+            $ref: common_definitions_v2.yaml#/definitions/eth_port_speed
+          interface_eth4_shutdown:
+            description: Enable/ Disable Ethernet 4 Port
+            default: false
+            type: boolean
+          interface_eth4_mode:
+            description: Access Single VLAN or Trunk Multiple VLANs
+            default: access
+            type: string
+            enum:
+              - access
+              - trunk
+          interface_eth4_access_vlan:
+            description: VLAN ID should be in between 1 and 4094
+            default: 1
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth4_tunnel_mode:
+            description: Enable tunnelling of wired traffic over configured tunnel
+            default: false
+            type: boolean
+          interface_eth4_allowed_vlan:
+            description: 'Allowed VLANs. Eg: 1-3 or 4,10,22'
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/comma_range_or_empty_string
+          interface_eth4_tag_native:
+            type: boolean
+          interface_eth4_native_vlan:
+            description: VLAN ID should be between 1 and 4094
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth4_enable_lacp:
+            description: Enable LACP on Ethernet Port 4
+            type: boolean
+            enum:
+              - true
+          interface_eth4_lacp_mode:
+            description: Access Single VLAN or Trunk Multiple VLANs
+            default: access
+            type: string
+            enum:
+              - access
+              - trunk
+          interface_eth4_lacp_access_vlan:
+            description: VLAN ID should be in between 1 and 4094
+            default: 1
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth4_lacp_allowed_vlan:
+            description: 'Allowed VLANs. Eg: 1-3 or 4,10,22'
+            $ref: >-
+              common_definitions_v2.yaml#/definitions/comma_range_or_empty_string
+          interface_eth4_lacp_tag_native:
+            type: boolean
+          interface_eth4_lacp_native_vlan:
+            description: VLAN ID should be between 1 and 4094
+            type: integer
+            minimum: 1
+            maximum: 4094
+          interface_eth4_acl_rule:
+            description: Access Control List
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                action:
+                  description: Permit, deny or route the policy
+                  type: string
+                  enum:
+                    - permit
+                    - deny
+                    - route
+                dip:
+                  description: Destination IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                dip_mask:
+                  description: Destination IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                dir:
+                  description: Direction
+                  type: string
+                  enum:
+                    - in
+                    - out
+                    - any
+                dmac:
+                  description: Destination MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                dmac_mask:
+                  description: Destination MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                dport:
+                  description: Destination Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                precedence:
+                  type: integer
+                  minimum: 0
+                  maximum: 255
+                protocol:
+                  $ref: common_definitions_v2.yaml#/definitions/acl_protocol
+                sip:
+                  description: Source IP
+                  type: string
+                  oneOf:
+                    - format: CNS_IPv6
+                    - format: CNS_IPv4
+                    - enum:
+                        - any
+                sip_mask:
+                  description: Source IP Mask
+                  oneOf:
+                    - type: string
+                      format: CNS_IPv4
+                    - type: integer
+                      minimum: 0
+                      maximum: 128
+                    - type: string
+                      enum:
+                        - any
+                smac:
+                  description: Source MAC address
+                  anyOf:
+                    - type: string
+                      format: CNS_HYP_MAC
+                    - type: string
+                      enum:
+                        - any
+                smac_mask:
+                  description: Source MAC address mask. "FF-FF-FF-00-00-00" for any.
+                  type: string
+                  format: CNS_HYP_MAC
+                sport:
+                  description: Source Port
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 65535
+                    - type: string
+                      enum:
+                        - any
+                type:
+                  description: Type
+                  type: string
+                  enum:
+                    - ip
+                    - ip6
+                    - mac
+                    - proto
+                    - proto6
+          interface_eth4_port_speed:
+            description: >-
+              Allowed speeds: auto, 10 Mbps, 100 Mbps, 1000 Mbps, 2500 Mbps,
+              5000 Mbps
+            $ref: common_definitions_v2.yaml#/definitions/eth_port_speed
+      firewall:
+        type: object
+        additionalProperties: false
+        properties:
+          dos_protection_ip_spoof:
+            description: >-
+              Enable IP spoof attack protection  (Checks whether spoofed IP
+              Address is reachable before accept)
+            default: false
+            type: boolean
+          dos_protection_ip_spoof_log:
+            description: Enable IP spoof log messages  (Log unroutable source addresses)
+            default: false
+            type: boolean
+          dos_protection_smurf_attack:
+            description: Enable SMURF attack protection  (Do not respond to broadcast ICMP)
+            default: false
+            type: boolean
+          dos_protection_icmp_frag:
+            description: >-
+              Enable fragmented ping attack protection  (Drop fragmented ICMP
+              Packets)
+            default: false
+            type: boolean
+          unsanctioned_ap_detection:
+            description: Enable Rogue AP detection
+            default: false
+            type: boolean
+          wids_num_of_packets:
+            description: Wireless Flood Detection Packets Count
+            default: 500
+            type: integer
+          wids_num_of_minutes:
+            description: Wireless Flood Detection Time Bucket In Minutes
+            default: 2
+            type: integer
+          wids_assoc_flood:
+            description: Detect floods of client associations from clients
+            default: false
+            type: boolean
+          wids_auth_flood:
+            description: Detect floods of client authentication from clients
+            default: false
+            type: boolean
+          wids_deauth_flood:
+            description: Detect floods of client deauthentications from clients
+            default: false
+            type: boolean
+          wids_disassoc_flood:
+            description: Detect floods of client disassociations from clients
+            default: false
+            type: boolean
+          wids_eap_flood:
+            description: Detect floods of EAP messages from clients
+            default: false
+            type: boolean
+      l2tp_tunnel:
+        type: object
+        additionalProperties: false
+        properties:
+          tunnel_l2tp_remote_host:
+            description: IP address or domain
+            default: 0.0.0.0
+            type: string
+            format: CNS_IPv4
+          tunnel_l2tp_username:
+            default: admin
+            type: string
+          tunnel_l2tp_password:
+            default: admin
+            type: string
+          tunnel_encapsulation:
+            default: disabled
+            type: string
+            enum:
+              - disabled
+              - l2tp
+              - l2gre
+          tunnel_l2gre_remote_host:
+            description: IP address or domain
+            default: 0.0.0.0
+            type: string
+            format: CNS_IPv4
+          tunnel_l2gre_dscp:
+            description: Differentiated Service Code Point
+            default: 0
+            type: integer
+            minimum: 0
+            maximum: 63
+          tunnel_l2gre_pmtudisc:
+            description: Path MTU Discovery
+            default: false
+            type: boolean
+          tunnel_l2gre_tcp_mss:
+            description: TCP Maximum Segment Size (472-1460 bytes)
+            default: 1410
+            type: integer
+            minimum: 472
+            maximum: 1460
+          tunnel_l2gre_mss_clamp:
+            description: Enable/disable TCP Maximum Segment Size
+            default: true
+            type: boolean
+          tunnel_l2gre_mtu:
+            description: Configure MTU for L2GRE tunnel (1400-1500 bytes)
+            default: 1500
+            type: integer
+            minimum: 1400
+            maximum: 1500
+          tunnel_l2tp_tcp_mss:
+            description: TCP Maximum Segment Size (422-1410 bytes)
+            default: 1400
+            type: integer
+            minimum: 422
+            maximum: 1410
+          tunnel_l2tp_mss_clamp:
+            description: Enable/disable TCP Maximum Segment Size
+            default: true
+            type: boolean
+          tunnel_l2tp_pmtudisc:
+            description: Path MTU Discovery
+            default: true
+            type: boolean
+      managed_account:
+        description: Managed account ID of the AP Group being created/edited
+        type: string
+      management:
+        type: object
+        additionalProperties: false
+        properties:
+          admin_password:
+            description: >-
+              Configure password for authentication of GUI and CLI sessions (max
+              32 characters)
+            default: admin
+            type: string
+            maxLength: 32
+          management_telnet:
+            description: Enable Telnet access to the device CLI
+            default: false
+            type: boolean
+          management_ssh:
+            description: Enable SSH access to the device CLI
+            default: true
+            type: boolean
+          admin_key:
+            description: Configure SSH key for authentication of CLI sessions
+            default: ''
+            type: string
+          management_http:
+            description: Enable HTTP access to the device GUI
+            default: false
+            type: boolean
+          management_http_port:
+            description: Port number for HTTP access to the device GUI (1-65535)
+            default: 80
+            type: integer
+            minimum: 1
+            maximum: 65535
+          management_https:
+            description: Enable HTTPS access to the device GUI
+            default: true
+            type: boolean
+          management_https_port:
+            description: Port number for HTTPS access to the device GUI (1-65535)
+            default: 443
+            type: integer
+            minimum: 1
+            maximum: 65535
+          ntp_server_1:
+            description: Name or IP Address of Network Time Protocol Server
+            default: ''
+            type: string
+          ntp_server_2:
+            description: Name or IP Address of Network Time Protocol Server
+            default: ''
+            type: string
+          syslog_server_1:
+            description: IP Address of Syslog Server
+            default: ''
+            anyOf:
+              - type: string
+                format: CNS_IPv4_OR_IPv6_OR_HOST
+              - type: string
+                enum:
+                  - ''
+          syslog_server_2:
+            description: IP Address of Syslog Server
+            default: ''
+            anyOf:
+              - type: string
+                format: CNS_IPv4_OR_IPv6_OR_HOST
+              - type: string
+                enum:
+                  - ''
+          syslog_server_port_1:
+            default: 514
+            type: integer
+            minimum: 1
+            maximum: 65535
+          syslog_server_port_2:
+            default: 514
+            type: integer
+            minimum: 1
+            maximum: 65535
+          syslog_severity:
+            description: >-
+              Specify severity of events forwarded to Syslog servers from
+              Emergency at level 0 to Debug at level 7
+            type: integer
+            default: 7
+            minimum: 0
+            maximum: 7
+          snmp_server:
+            description: Enable/Disable SNMP
+            default: true
+            type: boolean
+          snmp_read_community:
+            description: SNMPv2c read-only community string (max 64 characters)
+            type: string
+            maxLength: 64
+          snmp_trap_ip:
+            description: SNMP trap receiver IP Address
+            type: string
+            format: CNS_IPv4
+          snmp_write_community:
+            description: SNMPv2c read-write community string (max 64 characters)
+            type: string
+            maxLength: 64
+          snmp_v3:
+            type: object
+            additionalProperties: false
+            required:
+              - username
+              - password
+              - authentication
+              - access
+              - encryption
+            properties:
+              username:
+                description: SNMPv3 user name (max 32 characters)
+                default: ''
+                anyOf:
+                  - type: string
+                    maxLength: 32
+                  - type: string
+                    enum:
+                      - ''
+              password:
+                description: SNMPv3 password (8 to 32 characters)
+                default: ''
+                anyOf:
+                  - type: string
+                    minLength: 8
+                    maxLength: 32
+                  - type: string
+                    enum:
+                      - ''
+              authentication:
+                default: md5
+                type: string
+                enum:
+                  - md5
+                  - sha
+              access:
+                description: Read-only (ro) or read-write (rw)
+                default: ro
+                type: string
+                enum:
+                  - ro
+                  - rw
+              encryption:
+                default: enabled
+                type: string
+                enum:
+                  - enabled
+                  - disabled
+          time_zone:
+            $ref: ap_group_definitions_v2.yaml#/definitions/time_zone
+          admin_radius:
+            description: Enable RADIUS authentication of GUI/CLI sessions
+            default: false
+            type: boolean
+          admin_radius_secret:
+            description: RADIUS server shared secret
+            default: ''
+            type: string
+          admin_radius_server:
+            description: RADIUS server IP/Hostname
+            default: ''
+            type: string
+      name:
+        description: Unique name of this AP Group.
+        type: string
+      overrides:
+        description: User-Defined Overrides.
+        type:
+          - string
+          - 'null'
+      pppoe:
+        type: object
+        additionalProperties: false
+        properties:
+          pppoe_server:
+            description: Enable/disable PPPoE
+            default: false
+            type: boolean
+          pppoe_server_username:
+            type: string
+          pppoe_server_password:
+            type: string
+          pppoe_server_management_access:
+            description: Enable CLI/GUI/SNMP access via this interface
+            default: false
+            type: boolean
+          pppoe_server_mss_clamp:
+            description: Enable TCP MSS clamping for PPPoE connection
+            default: false
+            type: boolean
+          pppoe_server_mtu:
+            description: Configure MTU for PPPoE connection (500-1492 bytes)
+            oneOf:
+              - type: integer
+                minimum: 500
+                maximum: 1492
+              - type: 'null'
+          pppoe_server_vlan:
+            description: Vlan ID assigned to PPPoE
+            oneOf:
+              - type: integer
+                minimum: 1
+                maximum: 4094
+              - type: 'null'
+          pppoe_service_name:
+            description: Configure pppoe service-name parameters
+            type: string
+      radio:
+        description: Radio configuration
+        type: object
+        additionalProperties: false
+        properties:
+          sdr:
+            description: Model-specific settings
+            type: object
+            additionalProperties: false
+            properties:
+              xv3_8:
+                description: XV3-8 settings
+                type: object
+                additionalProperties: false
+                properties:
+                  radio_1_band:
+                    description: Select the band or disable radio 1.
+                    default: disabled
+                    type: string
+                    enum:
+                      - 2.4ghz
+                      - disabled
+                  radio_2_band:
+                    description: >-
+                      Select the band, split 8x8 5 GHz radio into two 4x4 5 GHz
+                      radios, or disable radio 2.
+                    default: disabled
+                    type: string
+                    enum:
+                      - 5ghz
+                      - 5ghz-split
+                      - disabled
+                  sbs_mode:
+                    description: >-
+                      Enable or disable dual 5 GHz Radio.  Splits 8x8 5 GHz
+                      radio into two 4x4 5 GHz radios. (Legacy.  Replaced by
+                      radio_2_band.  If both sbs_mode and radio_2_band are
+                      provided only radio_2_band will be used.)
+                    default: disabled
+                    type: string
+                    enum:
+                      - enabled
+                      - disabled
+              xe3_4:
+                description: XE3-4 settings
+                type: object
+                additionalProperties: false
+                properties:
+                  radio_1_band:
+                    description: Select the band or disable radio 1.
+                    default: disabled
+                    type: string
+                    enum:
+                      - 2.4ghz
+                      - disabled
+                  radio_2_band:
+                    description: Select the band or disable radio 2.
+                    default: disabled
+                    type: string
+                    enum:
+                      - 5ghz
+                      - disabled
+                  radio_3_band:
+                    description: Select the band or disable radio 3.
+                    default: disabled
+                    type: string
+                    enum:
+                      - 5ghz
+                      - 6ghz
+                      - disabled
+              xe5_8:
+                description: XE5-8 settings
+                type: object
+                additionalProperties: false
+                properties:
+                  radio_1_band:
+                    description: Select the band or disable radio 1.
+                    default: disabled
+                    type: string
+                    enum:
+                      - 2.4ghz
+                      - disabled
+                  radio_2_band:
+                    description: Select the band or disable radio 2.
+                    default: disabled
+                    type: string
+                    enum:
+                      - 5ghz
+                      - 6ghz
+                      - disabled
+                  radio_3_band:
+                    description: Select the band or disable radio 3.
+                    default: disabled
+                    type: string
+                    enum:
+                      - 5ghz
+                      - 6ghz
+                      - disabled
+                  radio_4_band:
+                    description: >-
+                      Select the band, split 8x8 5 GHz radio into two 4x4 5 GHz
+                      radios, or disable radio 4.
+                    default: disabled
+                    type: string
+                    enum:
+                      - 5ghz
+                      - 5ghz-split
+                      - disabled
+          bands:
+            description: Radio configuration per band
+            type: array
+            items:
+              anyOf:
+                - title: 2.4 GHz Radio
+                  description: 2.4 GHz Radio
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - type
+                  properties:
+                    enabled:
+                      description: Enable/Disable operation of this radio
+                      default: true
+                      type: boolean
+                    airtime_fairness:
+                      description: Enable Airtime Fairnesss
+                      type: boolean
+                    auto_rf:
+                      description: Enable Auto RF
+                      type: boolean
+                    auto_rf_channel_holdtime:
+                      description: Configure channel hold time (1-44640)
+                      default: 1440
+                      type: integer
+                      minimum: 1
+                      maximum: 44640
+                    auto_rf_channel_selection_mode:
+                      description: Channel selection done based on interference
+                      default: interference
+                      type: string
+                      enum:
+                        - interference
+                        - channel-utilization
+                    type:
+                      description: Band of the radio
+                      type: string
+                      enum:
+                        - '2.4'
+                    beacon_interval:
+                      description: >-
+                        Beacon interval in ms (50 to 3400 for E-Series.  100 to
+                        3500 in increments of 100 for XV-Series.)
+                      type: integer
+                      minimum: 50
+                      maximum: 3500
+                    channel:
+                      description: >-
+                        Primary operation channel. Valid values vary based on
+                        country_code.
+                      default: auto
+                      type: string
+                      enum:
+                        - auto
+                        - '1'
+                        - '2'
+                        - '3'
+                        - '4'
+                        - '5'
+                        - '6'
+                        - '7'
+                        - '8'
+                        - '9'
+                        - '10'
+                        - '11'
+                        - '12'
+                        - '13'
+                    channel_list:
+                      description: Candidate Channels
+                      default: all-channels
+                      type: string
+                      anyOf:
+                        - type: string
+                          enum:
+                            - all-channels
+                        - type: string
+                          pattern: ^[0-9 ]+$
+                    channel_width:
+                      description: Operating width of the channel
+                      type: integer
+                      enum:
+                        - 20
+                        - 40
+                    enhanced_roaming:
+                      description: >-
+                        Enhanced roaming.  Enable active disconnection of
+                        clients with signal.  Please enable enhanced roaming
+                        only in networks with sufficient signal strength
+                        throughout the coverage area, otherwise clients could
+                        face connectivity issues
+                      type: boolean
+                    enhanced_roaming_threshold:
+                      description: >-
+                        Roam SNR Threshold. SNR below which clients will be
+                        forced to roam (1-100 dB)
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                    minimum_unicast_rate:
+                      description: Configure the minimum unicast management rate (Mbps)
+                      default: '1'
+                      type: string
+                      enum:
+                        - '1'
+                        - '2'
+                        - '5.5'
+                        - '11'
+                        - '6'
+                        - '9'
+                        - '12'
+                        - '18'
+                        - '24'
+                        - '36'
+                        - '48'
+                        - '54'
+                    mode:
+                      description: Allow 802.11 b/g/n clients to connect
+                      default: default
+                      type: string
+                      enum:
+                        - default
+                        - bg
+                        - gn
+                        - 'n'
+                        - b
+                        - gnax
+                        - bgn
+                        - bgnax
+                        - be
+                        - ax-be
+                    multicast_rate:
+                      description: >-
+                        Data-rate to use for transmission of multicast/broadcast
+                        packets
+                      type: string
+                      enum:
+                        - highest-basic
+                        - lowest-basic
+                        - highest-supported
+                    off_channel_scan:
+                      description: Enable OCS
+                      default: false
+                      type: boolean
+                    off_channel_scan_dwell_time:
+                      description: >-
+                        Configure Off-Channel-Scan dwelltime in milliseconds
+                        (50-300)
+                      default: 50
+                      type: integer
+                      minimum: 50
+                      maximum: 300
+                    packet_error_rate_threshold:
+                      description: Configure packet error rate threshold in % (10-90)
+                      default: 30
+                      type: integer
+                      minimum: 10
+                      maximum: 90
+                    power:
+                      $ref: ap_group_definitions_v2.yaml#/definitions/radio_power
+                    short_guard_interval:
+                      description: Enable short guard interval
+                      default: true
+                      type: boolean
+                - title: 5 GHz Radio
+                  description: 5 GHz Radio
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - type
+                  properties:
+                    enabled:
+                      description: Enable/Disable operation of this radio
+                      default: true
+                      type: boolean
+                    airtime_fairness:
+                      description: Enable Airtime Fairnesss
+                      type: boolean
+                    auto_rf:
+                      description: Enable Auto RF
+                      type: boolean
+                    auto_rf_channel_holdtime:
+                      description: Configure channel hold time (1-44640)
+                      default: 1440
+                      type: integer
+                      minimum: 1
+                      maximum: 44640
+                    auto_rf_channel_selection_mode:
+                      description: Channel selection done based on interference
+                      default: interference
+                      type: string
+                      enum:
+                        - interference
+                        - channel-utilization
+                    type:
+                      description: Band of the radio
+                      type: string
+                      enum:
+                        - '5'
+                    beacon_interval:
+                      description: >-
+                        Beacon interval in ms (50 to 3400 for E-Series.  100 to
+                        3500 in increments of 100 for XV-Series.)
+                      type: integer
+                      minimum: 50
+                      maximum: 3500
+                    channel:
+                      description: >-
+                        Primary operation channel. Valid values vary based on
+                        country_code.
+                      default: auto
+                      type: string
+                      enum:
+                        - auto
+                        - '36'
+                        - '40'
+                        - '44'
+                        - '48'
+                        - '52'
+                        - '56'
+                        - '60'
+                        - '64'
+                        - '100'
+                        - '104'
+                        - '108'
+                        - '112'
+                        - '116'
+                        - '120'
+                        - '124'
+                        - '128'
+                        - '132'
+                        - '136'
+                        - '140'
+                        - '149'
+                        - '153'
+                        - '157'
+                        - '161'
+                        - '165'
+                        - '169'
+                        - '173'
+                    channel_list:
+                      description: Candidate Channels
+                      default: all-channels
+                      type: string
+                      anyOf:
+                        - type: string
+                          enum:
+                            - all-channels
+                            - prefer-non-dfs
+                            - prefer-dfs
+                        - type: string
+                          pattern: ^[0-9 ]+$
+                    channel_width:
+                      description: >-
+                        Operating width of the channel (160MHz is only supported
+                        in XV-Series)
+                      type: integer
+                      enum:
+                        - 20
+                        - 40
+                        - 80
+                        - 160
+                    enhanced_roaming:
+                      description: >-
+                        Enhanced roaming.  Enable active disconnection of
+                        clients with signal.  Please enable enhanced roaming
+                        only in networks with sufficient signal strength
+                        throughout the coverage area, otherwise clients could
+                        face connectivity issues
+                      type: boolean
+                    enhanced_roaming_threshold:
+                      description: >-
+                        Roam SNR Threshold. SNR below which clients will be
+                        forced to roam (1-100 dB)
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                    minimum_unicast_rate:
+                      description: Configure the minimum unicast management rate (Mbps)
+                      default: '6'
+                      type: string
+                      enum:
+                        - '6'
+                        - '9'
+                        - '12'
+                        - '18'
+                        - '24'
+                        - '36'
+                        - '48'
+                        - '54'
+                    mode:
+                      description: Allow 802.11 a/n/ac/ax clients to connect
+                      default: default
+                      type: string
+                      enum:
+                        - default
+                        - a
+                        - ac
+                        - an
+                        - 'n'
+                        - nac
+                        - be
+                        - ax-be
+                    multicast_rate:
+                      description: >-
+                        Data-rate to use for transmission of multicast/broadcast
+                        packets
+                      type: string
+                      enum:
+                        - highest-basic
+                        - lowest-basic
+                        - highest-supported
+                    off_channel_scan:
+                      description: Enable OCS
+                      default: false
+                      type: boolean
+                    off_channel_scan_dwell_time:
+                      description: >-
+                        Configure Off-Channel-Scan dwelltime in milliseconds
+                        (50-300)
+                      default: 50
+                      type: integer
+                      minimum: 50
+                      maximum: 300
+                    packet_error_rate_threshold:
+                      description: Configure packet error rate threshold in % (10-90)
+                      default: 30
+                      type: integer
+                      minimum: 10
+                      maximum: 90
+                    power:
+                      $ref: ap_group_definitions_v2.yaml#/definitions/radio_power
+                    short_guard_interval:
+                      description: Enable short guard interval
+                      default: true
+                      type: boolean
+                - title: 6 GHz Radio
+                  description: 6 GHz Radio
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - type
+                  properties:
+                    enabled:
+                      description: Enable/Disable operation of this radio
+                      default: true
+                      type: boolean
+                    airtime_fairness:
+                      description: Enable Airtime Fairnesss
+                      type: boolean
+                    auto_rf:
+                      description: Enable Auto RF
+                      type: boolean
+                    auto_rf_channel_holdtime:
+                      description: Configure channel hold time (1-44640)
+                      default: 1440
+                      type: integer
+                      minimum: 1
+                      maximum: 44640
+                    auto_rf_channel_selection_mode:
+                      description: Channel selection done based on interference
+                      default: interference
+                      type: string
+                      enum:
+                        - interference
+                        - channel-utilization
+                    type:
+                      description: Band of the radio
+                      type: string
+                      enum:
+                        - '6'
+                    beacon_interval:
+                      description: >-
+                        Beacon interval in ms (50 to 3400 for E-Series.  100 to
+                        3500 in increments of 100 for XV-Series.)
+                      type: integer
+                      minimum: 50
+                      maximum: 3500
+                    channel:
+                      description: >-
+                        Primary operation channel. Valid values vary based on
+                        country_code.  Only 'auto' value is allowed. Configure
+                        static channel in 'overrides'.
+                      default: auto
+                      type: string
+                      enum:
+                        - auto
+                    channel_list:
+                      description: Candidate Channels
+                      default: all-channels
+                      type: string
+                      anyOf:
+                        - type: string
+                          enum:
+                            - all-channels
+                        - type: string
+                          pattern: ^[0-9 ]+$
+                    channel_width:
+                      description: >-
+                        Operating width of the channel (160MHz is only supported
+                        in XV-Series)
+                      type: integer
+                      enum:
+                        - 20
+                        - 40
+                        - 80
+                        - 160
+                    enhanced_roaming:
+                      description: >-
+                        Enhanced roaming.  Enable active disconnection of
+                        clients with signal.  Please enable enhanced roaming
+                        only in networks with sufficient signal strength
+                        throughout the coverage area, otherwise clients could
+                        face connectivity issues
+                      type: boolean
+                    enhanced_roaming_threshold:
+                      description: >-
+                        Roam SNR Threshold. SNR below which clients will be
+                        forced to roam (1-100 dB)
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                    minimum_unicast_rate:
+                      description: Configure the minimum unicast management rate (Mbps)
+                      default: '6'
+                      type: string
+                      enum:
+                        - '6'
+                        - '9'
+                        - '12'
+                        - '18'
+                        - '24'
+                        - '36'
+                        - '48'
+                        - '54'
+                    mode:
+                      description: Allow 802.11 a/n/ac/ax clients to connect
+                      default: default
+                      type: string
+                      enum:
+                        - default
+                        - be
+                        - ax-be
+                    multicast_rate:
+                      description: >-
+                        Data-rate to use for transmission of multicast/broadcast
+                        packets
+                      type: string
+                      enum:
+                        - highest-basic
+                        - lowest-basic
+                        - highest-supported
+                    off_channel_scan:
+                      description: Enable OCS
+                      default: false
+                      type: boolean
+                    off_channel_scan_dwell_time:
+                      description: >-
+                        Configure Off-Channel-Scan dwelltime in milliseconds
+                        (50-300)
+                      default: 50
+                      type: integer
+                      minimum: 50
+                      maximum: 300
+                    packet_error_rate_threshold:
+                      description: Configure packet error rate threshold in % (10-90)
+                      default: 30
+                      type: integer
+                      minimum: 10
+                      maximum: 90
+                    power:
+                      $ref: ap_group_definitions_v2.yaml#/definitions/radio_power
+                    short_guard_interval:
+                      description: Enable short guard interval
+                      default: true
+                      type: boolean
+      routes:
+        type: object
+        additionalProperties: false
+        properties:
+          default_gw:
+            description: IP address of default gateway
+            type: string
+            oneOf:
+              - format: CNS_IPv4
+              - enum:
+                  - ''
+          default_gw6:
+            description: IPv6 address of default gateway
+            type: string
+            oneOf:
+              - format: CNS_IPv6
+              - enum:
+                  - ''
+          domain_name:
+            description: Domain name when using IPv4
+            type: string
+            format: CNS_IP_OR_HOST
+          domain_name6:
+            description: Domain name when using IPv6
+            type: string
+            oneOf:
+              - format: CNS_IPv6_OR_HOST
+              - enum:
+                  - ''
+          dns_server_1:
+            description: Primary domain name server
+            type: string
+            oneOf:
+              - format: CNS_IPv4
+              - enum:
+                  - ''
+          dns_server_2:
+            description: Secondary domain name server
+            type: string
+            oneOf:
+              - format: CNS_IPv4
+              - enum:
+                  - ''
+          dnsv6_server_1:
+            description: Primary IPv6 domain name server
+            type: string
+            oneOf:
+              - format: CNS_IPv6
+              - enum:
+                  - ''
+          dnsv6_server_2:
+            description: Secondary IPv6 domain name server
+            type: string
+            oneOf:
+              - format: CNS_IPv6
+              - enum:
+                  - ''
+          gw_precedence_dhcpc:
+            description: IPv4 Gateway Source Precedence for DHCP
+            type: integer
+            minimum: 1
+            maximum: 3
+          gw_precedence_pppoe:
+            description: IPv4 Gateway Source Precedence for PPPoE
+            type: integer
+            minimum: 1
+            maximum: 3
+          gw_precedence_static:
+            description: IPv4 Gateway Source Precedence for Static
+            type: integer
+            minimum: 1
+            maximum: 3
+          gw_precedence_dhcpc6:
+            description: IPv6 Gateway Source Precedence for Auto-config/DHCPv6
+            type: integer
+            minimum: 1
+            maximum: 2
+          gw_precedence_static6:
+            description: IPv6 Gateway Source Precedence for Static
+            type: integer
+            minimum: 1
+            maximum: 2
+          ip_dns_relay:
+            description: DNS Proxy
+            type: boolean
+          ipv6_preference:
+            description: Prefer IPv6 address over IPv4 for addresses resolved via DNS
+            type: boolean
+          ip_port_forward:
+            description: Port Forwarding
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - port
+                - protocol
+                - to_ip_addr
+              properties:
+                port:
+                  description: Port
+                  type: integer
+                  minimum: 1
+                  maximum: 65535
+                protocol:
+                  description: Protocol
+                  type: string
+                  enum:
+                    - tcp
+                    - udp
+                to_ip_addr:
+                  description: IP Address
+                  type: string
+                  format: CNS_IPv4
+          ip_route:
+            description: IPv4 Multiple Route Entries
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                dest_network:
+                  description: Destination network with subnet mask
+                  type: string
+                  pattern: ^([0-9]{1,3}\.){3}[0-9]{1,3}(/([0-9]|[1-2][0-9]|3[0-2]))?$
+                gateway:
+                  description: Gateway
+                  type: string
+                  format: CNS_IPv4
+          ipv6_route:
+            description: IPv6 Multiple Route Entries
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                dest_network:
+                  description: Destination network with subnet mask
+                  type: string
+                  pattern: >-
+                    ^s*((([0-9A-Fa-f]{1,4}:){7}([0-9A-Fa-f]{1,4}|:))|(([0-9A-Fa-f]{1,4}:){6}(:[0-9A-Fa-f]{1,4}|((25[0-5]|2[0-4]d|1dd|[1-9]?d)(.(25[0-5]|2[0-4]d|1dd|[1-9]?d)){3})|:))|(([0-9A-Fa-f]{1,4}:){5}(((:[0-9A-Fa-f]{1,4}){1,2})|:((25[0-5]|2[0-4]d|1dd|[1-9]?d)(.(25[0-5]|2[0-4]d|1dd|[1-9]?d)){3})|:))|(([0-9A-Fa-f]{1,4}:){4}(((:[0-9A-Fa-f]{1,4}){1,3})|((:[0-9A-Fa-f]{1,4})?:((25[0-5]|2[0-4]d|1dd|[1-9]?d)(.(25[0-5]|2[0-4]d|1dd|[1-9]?d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){3}(((:[0-9A-Fa-f]{1,4}){1,4})|((:[0-9A-Fa-f]{1,4}){0,2}:((25[0-5]|2[0-4]d|1dd|[1-9]?d)(.(25[0-5]|2[0-4]d|1dd|[1-9]?d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){2}(((:[0-9A-Fa-f]{1,4}){1,5})|((:[0-9A-Fa-f]{1,4}){0,3}:((25[0-5]|2[0-4]d|1dd|[1-9]?d)(.(25[0-5]|2[0-4]d|1dd|[1-9]?d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){1}(((:[0-9A-Fa-f]{1,4}){1,6})|((:[0-9A-Fa-f]{1,4}){0,4}:((25[0-5]|2[0-4]d|1dd|[1-9]?d)(.(25[0-5]|2[0-4]d|1dd|[1-9]?d)){3}))|:))|(:(((:[0-9A-Fa-f]{1,4}){1,7})|((:[0-9A-Fa-f]{1,4}){0,5}:((25[0-5]|2[0-4]d|1dd|[1-9]?d)(.(25[0-5]|2[0-4]d|1dd|[1-9]?d)){3}))|:)))(%.+)?s*(/([0-9]|[1-9][0-9]|1[0-1][0-9]|12[0-8]))?$
+                gateway:
+                  description: Gateway
+                  type: string
+                  format: CNS_IPv6
+      services:
+        type: object
+        additionalProperties: false
+        properties:
+          bonjour_gw:
+            description: Enable Bonjour
+            type: boolean
+          bonjour_rules:
+            description: Bonjour rules
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                from_vlan:
+                  description: From VLAN
+                  type: integer
+                  minimum: 1
+                  maximum: 4094
+                protocol:
+                  description: Protocol
+                  type: string
+                  enum:
+                    - airprint
+                    - lpd/lpr
+                    - scanner
+                    - afp
+                    - nfs
+                    - ftp
+                    - apple-tv
+                    - airport-base-station
+                    - airtunes/raop
+                    - itunes-home-sharing
+                    - time-capsule-backups
+                    - ssh
+                    - http
+                    - telnet
+                    - ichat
+                    - webdav
+                    - remote-appleevents
+                    - pdl-data-stream
+                    - remote-io-usb-printer
+                    - daap
+                    - dpap
+                    - image-capture-sharing
+                    - xserve-raid
+                    - distributed-compiler
+                    - apple-password-server
+                    - workgroup-manager
+                    - server-admin
+                service_name:
+                  description: Service Name
+                  type: string
+                to_vlan:
+                  description: To VLAN
+                  type: integer
+                  minimum: 1
+                  maximum: 4094
+          enable_app_visibilty:
+            type: boolean
+            default: true
+            description: Enables application visibility.
+          dhcp_option82:
+            description: Enable DHCP Option 82
+            type: boolean
+          dhcpopt82_circuit_id:
+            description: >-
+              Insert DHCP Option 82 circuitID information.  Blank string for
+              none.
+            anyOf:
+              - type: string
+              - type: string
+                enum:
+                  - ''
+                  - all
+                  - hostname
+                  - apmac
+                  - bssid
+                  - ssid
+                  - vlanid
+                  - siteid
+          dhcpopt82_remote_id:
+            description: >-
+              Insert DHCP Option 82 remoteID information.  Blank string for
+              none.
+            anyOf:
+              - type: string
+              - type: string
+                enum:
+                  - ''
+                  - hostname
+                  - apmac
+                  - bssid
+                  - ssid
+                  - vlanid
+                  - siteid
+                  - stamac
+          dhcpopt82_vlan_id:
+            description: Configure VLAN to have DHCP Option 82 (1-4094)
+            type: integer
+            minimum: 1
+            maximum: 4094
+          ldap_server_host:
+            description: Configure LDAP server IP address
+            type: string
+            oneOf:
+              - format: CNS_IPv4
+              - enum:
+                  - ''
+          ldap_server_port:
+            description: Configure LDAP server port address.  Blank string to disable.
+            default: ''
+            anyOf:
+              - type: integer
+                minimum: 1
+                maximum: 65535
+              - type: string
+                enum:
+                  - ''
+          natlog_server_ip:
+            description: Configure NAT Logging server IP address
+            default: ''
+            anyOf:
+              - type: string
+                format: CNS_IPv4
+              - type: string
+                enum:
+                  - ''
+          natlog_server_port:
+            description: >-
+              Configure NAT Logging server port address.  Blank string to
+              disable.
+            default: ''
+            anyOf:
+              - type: integer
+                minimum: 1
+                maximum: 65535
+              - type: string
+                enum:
+                  - ''
+          natlog_interval:
+            description: Configure NAT logging interval (5-3600) seconds
+            type: integer
+            minimum: 5
+            maximum: 3600
+          location_api_server:
+            description: >-
+              Configure HTTP/HTTPS server to send report to with the port
+              number. '' to disable.
+            default: ''
+            type: string
+          location_api_interval:
+            description: Configure Location API interval (2-3600) seconds
+            type: integer
+            minimum: 2
+            maximum: 3600
+          location_bt_api_server:
+            description: >-
+              Configure HTTP/HTTPS server for Bluetooth to send report to with
+              the port number. '' to disable.
+            default: ''
+            type: string
+          location_bt_api_interval:
+            description: Configure Location API interval (10-3600) seconds for Bluetooth
+            type: integer
+            minimum: 10
+            maximum: 3600
+          location_api_mac_anonymization:
+            description: Ignore Anonymized MACs
+            type: boolean
+            default: false
+          aeroscout_wifi_enabled:
+            description: Enable AeroScout Wi-Fi
+            type: boolean
+            default: false
+          aeroscout_bluetooth_enabled:
+            description: Enable AeroScout Bluetooth
+            type: boolean
+            default: false
+          aeroscout_srv_host:
+            description: Configure AeroScout Host
+            default: ''
+            anyOf:
+              - type: string
+                format: CNS_IPv4
+              - type: string
+                enum:
+                  - ''
+          aeroscout_srv_port:
+            description: Configure AeroScout Port
+            default: ''
+            anyOf:
+              - type: integer
+                minimum: 1
+                maximum: 65535
+              - type: string
+                enum:
+                  - ''
+      shared:
+        type: boolean
+        default: false
+        description: >-
+          Indicates if this AP Group should be sharable with managed accounts. 
+          Only applicable for Base Infrastructure AP Groups.  Defaults to
+          false.  Only supported for POST requests.
+      vlans:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - id
+            - ip_mode
+            - ip_addr
+            - subnet_mask
+            - nat
+            - zero_conf
+            - management_access
+            - circuit_id
+            - remote_id
+            - dhcp_request_opt_all
+            - ipv6_mode
+            - ipv6_addr
+            - ipv6_prefix_len
+            - ipv6_request_opt_all
+          properties:
+            id:
+              description: VLAN ID should be between 1 and 4094
+              type: integer
+              minimum: 1
+              maximum: 4094
+            ip_mode:
+              description: IP Address mode
+              type: string
+              enum:
+                - dhcp
+                - static
+            ip_addr:
+              description: Static IPv4 IP address
+              type: string
+              oneOf:
+                - format: CNS_IPv4
+                - enum:
+                    - ''
+            subnet_mask:
+              description: Static IPv4 netmask
+              type: string
+              oneOf:
+                - format: CNS_IPv4
+                - enum:
+                    - ''
+            nat:
+              description: Hides IP Addresses under this SVI using NAT
+              type: boolean
+            zero_conf:
+              description: >-
+                Zeroconf IP: Support 169.254.x.x local IP address.  Only
+                applicable for VLAN 1
+              type: boolean
+            management_access:
+              description: CLI/GUI/SNMP access via this interface
+              type: string
+              default: allow-wired-wireless
+              enum:
+                - block
+                - allow-wired
+                - allow-wired-wireless
+            relay_dhcp_server_ip:
+              description: Enable relay agent and assign DHCP server
+              type: string
+              format: CNS_IPv4
+            circuit_id:
+              description: DHCP Option 82 Circuit ID.
+              default: ''
+              anyOf:
+                - type: string
+                - type: string
+                  enum:
+                    - disabled
+                    - hostname
+                    - apmac
+                    - bssid
+                    - ssid
+            remote_id:
+              description: DHCP Option 82 Remote ID.
+              default: ''
+              anyOf:
+                - type: string
+                - type: string
+                  enum:
+                    - disabled
+                    - hostname
+                    - apmac
+                    - bssid
+                    - ssid
+              type: string
+            dhcp_request_opt_all:
+              description: Enable dhcp request option all on this interface
+              type: boolean
+            ipv6_mode:
+              description: IPv6 mode
+              type: string
+              enum:
+                - disabled
+                - static
+                - stateless-dhcpv6
+                - stateful-dhcpv6
+                - auto
+            ipv6_addr:
+              description: IPv6 Address.  "0::0" if not in use.
+              type: string
+              format: CNS_IPv6
+            ipv6_prefix_len:
+              description: IPv6 Prefix Length.  0 for non-Static ipv6_mode.
+              default: 0
+              type: integer
+              minimum: 0
+              maximum: 127
+            ipv6_request_opt_all:
+              description: Enable IPv6 request option all on this interface
+              type: boolean
+            management_svi_enable6:
+              description: Use IPv6 Gateway, DNS, DHCPv6 options received on this interface
+              type: boolean
+      vlan_pool:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - vlan_ids
+            - vlan_name
+          properties:
+            vlan_ids:
+              description: VLAN ID List. e.g 1-10,15,100
+              type: string
+              pattern: >-
+                ^(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?:
+                *-
+                *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?(?:
+                *,
+                *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?:
+                *-
+                *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?)*$
+            vlan_name:
+              description: VLAN Pool Name
+              type: string
+              pattern: ^([a-zA-Z0-9_\-]{1,64})$
+      wlans:
+        type: array
+        minItems: 1
+        description: Ordered name(s) of WLANs that should be attached to the AP Group.
+        maxItems: 16
+        uniqueItems: true
+        items:
+          type: string
+      access_control:
+        description: Name of access control policy and enabled/disabled
+        type: object
+        additionalProperties: false
+        properties:
+          enable_acp:
+            type: boolean
+            default: false
+            description: Indicates if access control policy is attached to the AP Group.
+          ap_group_acp:
+            type: string
+            description: >-
+              Name of access control policy that should be attached to the AP
+              Group.
+          user_group_policies:
+            type: array
+            description: >-
+              List of user group policies that should be attached to the AP
+              Group.
+            maxItems: 16
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - name
+                - radius_filter_id
+                - acp
+              properties:
+                name:
+                  type: string
+                  description: Name of user group policy.
+                radius_filter_id:
+                  type: string
+                  description: RADIUS Filter-ID
+                  minLength: 1
+                  maxLength: 32
+                acp:
+                  type: string
+                  description: >-
+                    Name of access control policy that should be attached to the
+                    user group policy. Only Non-MAC Based Policy is supported.
+                vlan:
+                  type: integer
+                  description: VLAN ID
+                  minimum: 1
+                  maximum: 4094
+          device_policies:
+            type: array
+            description: List of device policies that should be attached to the AP Group.
+            maxItems: 16
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - name
+                - device_class
+                - device_type
+                - acp
+              properties:
+                name:
+                  type: string
+                  description: Name of user group policy.
+                device_class:
+                  type: string
+                  description: Device Class
+                  enum:
+                    - ap
+                    - appliance
+                    - car
+                    - desktop
+                    - game
+                    - notebook
+                    - phone
+                    - player
+                    - tablet
+                    - watch
+                device_type:
+                  type: string
+                  description: Device Type
+                  enum:
+                    - all
+                    - android
+                    - any
+                    - appletv
+                    - archos
+                    - blackberry
+                    - chrome
+                    - danger
+                    - directv
+                    - docomo
+                    - ericsson
+                    - googletv
+                    - ipad
+                    - iphone
+                    - ipod
+                    - kddi
+                    - kindle
+                    - linux
+                    - mac
+                    - nintendo
+                    - nokia
+                    - palm
+                    - playstation
+                    - samsung
+                    - symbian
+                    - thermostat
+                    - vodafone
+                    - webos
+                    - wii
+                    - windows
+                    - winmobile
+                    - xbox
+                acp:
+                  type: string
+                  description: >-
+                    Name of access control policy that should be attached to the
+                    device policy. Only Non-MAC Based Policy is supported.
+  country_code:
+    description: |
+      Country code based on the below two letter code.<br><br>
+      Other -> ot<br>
+      Algeria -> dz<br>
+      Angola -> ao<br>
+      Argentina -> ar<br>
+      Armenia -> am<br>
+      Australia -> au<br>
+      Austria -> at<br>
+      Azerbaijan -> az<br>
+      Bahrain -> bh<br>
+      Belgium -> be<br>
+      Belarus -> by<br>
+      Bhutan -> bt<br>
+      Bosnia and Herzegovina -> ba<br>
+      Botswana -> bw<br>
+      Brazil -> br<br>
+      Bulgaria -> bg<br>
+      Canada -> ca<br>
+      Congo-Kinshasa -> cd<br>
+      Chile -> cl<br>
+      China -> cn<br>
+      Colombia -> co<br>
+      Croatia -> hr<br>
+      Cyprus -> cy<br>
+      Czech Republic -> cz<br>
+      Denmark -> dk<br>
+      Ecuador -> ec<br>
+      Estonia -> ee<br>
+      Egypt -> eg<br>
+      Finland -> fi<br>
+      France -> fr<br>
+      Georgia -> ge<br>
+      Germany -> de<br>
+      Ghana -> gh<br>
+      Greece -> gr<br>
+      Guam -> gu<br>
+      Hong Kong -> hk<br>
+      Hungary -> hu<br>
+      Iceland -> is<br>
+      India -> in<br>
+      Indonesia -> id<br>
+      Ireland -> ie<br>
+      Israel -> il<br>
+      Italy -> it<br>
+      Japan -> jp<br>
+      Kazakhstan -> kz<br>
+      Kenya -> ke<br>
+      Korea Republic -> kr<br>
+      Kyrgyzstan -> kg<br>
+      Latvia -> lv<br>
+      Lesoto -> ls<br>
+      Liechtenstein -> li<br>
+      Sri Lanka -> lk<br>
+      Lithuania -> lt<br>
+      Luxembourg -> lu<br>
+      Macedonia -> mk<br>
+      Myanmaar -> mm<br>
+      Madagascar -> mg<br>
+      Malawi -> mw<br>
+      Malaysia -> my<br>
+      Malta -> mt<br>
+      Mauritius -> mu<br>
+      Mexico -> mx<br>
+      Moldova -> md<br>
+      Mozambique -> mz<br>
+      Namibia -> na<br>
+      Netherlands -> nl<br>
+      Netherlands Antilles -> an<br>
+      New Zealand -> nz<br>
+      Nigeria -> ng<br>
+      Norway -> no<br>
+      Oman -> om<br>
+      Peru -> pe<br>
+      Philippines -> ph<br>
+      Poland -> pl<br>
+      Portugal -> pt<br>
+      Puerto Rico -> pr<br>
+      Romania -> ro<br>
+      Russia -> ru<br>
+      Republic of Serbia -> rs<br>
+      Seychelles -> sc<br>
+      Singapore -> sg<br>
+      Slovakia -> sk<br>
+      Senegal -> sn<br>
+      Slovenia -> si<br>
+      South Africa -> za<br>
+      Spain -> es<br>
+      Swaziland -> sz<br>
+      Sweden -> se<br>
+      Switzerland -> ch<br>
+      Taiwan -> tw<br>
+      Tanzania -> tz<br>
+      Tajikistan -> tj<br>
+      Thailand -> th<br>
+      Turkey -> tr<br>
+      Turkmenistan -> tm<br>
+      Uganda -> ug<br>
+      Ukraine -> ua<br>
+      United Arab Emirates -> ae<br>
+      United Kingdom -> gb<br>
+      United States -> us<br>
+      Virgin Islands US -> vi<br>
+      Uzbekistan -> uz<br>
+      Venezuela -> ve<br>
+      Vietnam -> vn<br>
+      Zambia -> zm<br>
+      Zimbabwe -> zw<br>
+    default: ot
+    type: string
+    enum:
+      - ot
+      - dz
+      - ao
+      - ar
+      - am
+      - au
+      - at
+      - az
+      - bh
+      - be
+      - by
+      - bt
+      - ba
+      - bw
+      - br
+      - bg
+      - ca
+      - cd
+      - cl
+      - cn
+      - co
+      - hr
+      - cy
+      - cz
+      - dk
+      - ec
+      - ee
+      - eg
+      - fi
+      - fr
+      - ge
+      - de
+      - gh
+      - gr
+      - gu
+      - hk
+      - hu
+      - is
+      - in
+      - id
+      - ie
+      - il
+      - it
+      - jp
+      - kz
+      - ke
+      - kr
+      - kg
+      - lv
+      - ls
+      - li
+      - lk
+      - lt
+      - lu
+      - mk
+      - mm
+      - mg
+      - mw
+      - my
+      - mt
+      - mu
+      - mx
+      - md
+      - mz
+      - na
+      - nl
+      - an
+      - nz
+      - ng
+      - 'no'
+      - om
+      - pe
+      - ph
+      - pl
+      - pt
+      - pr
+      - ro
+      - ru
+      - rs
+      - sc
+      - sg
+      - sk
+      - sn
+      - si
+      - za
+      - es
+      - sz
+      - se
+      - ch
+      - tw
+      - tz
+      - tj
+      - th
+      - tr
+      - tm
+      - ug
+      - ua
+      - ae
+      - gb
+      - us
+      - vi
+      - uz
+      - ve
+      - vn
+      - zm
+      - zw
+  radio_power:
+    description: Radio transmit power in dBm (4 to 30; subject to regulatory limit)
+    default: auto
+    type: string
+    enum:
+      - auto
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      - '13'
+      - '14'
+      - '15'
+      - '16'
+      - '17'
+      - '18'
+      - '19'
+      - '20'
+      - '21'
+      - '22'
+      - '23'
+      - '24'
+      - '25'
+      - '26'
+      - '27'
+      - '28'
+      - '29'
+      - '30'
+  time_zone:
+    description: >-
+      Configure time zone on the device (Mandatory parameter while creating AP
+      Group)
+    type: string
+    enum:
+      - africa-abidjan
+      - africa-accra
+      - africa-addis-ababa
+      - africa-algiers
+      - africa-asmara
+      - africa-bamako
+      - africa-bangui
+      - africa-banjul
+      - africa-bissau
+      - africa-blantyre
+      - africa-brazzaville
+      - africa-bujumbura
+      - africa-casablanca
+      - africa-ceuta
+      - africa-conakry
+      - africa-dakar
+      - africa-dar-es-salaam
+      - africa-djibouti
+      - africa-douala
+      - africa-el-aaiun
+      - africa-freetown
+      - africa-gaborone
+      - africa-harare
+      - africa-johannesburg
+      - africa-kampala
+      - africa-khartoum
+      - africa-kigali
+      - africa-kinshasa
+      - africa-lagos
+      - africa-libreville
+      - africa-lome
+      - africa-luanda
+      - africa-lubumbashi
+      - africa-lusaka
+      - africa-malabo
+      - africa-maputo
+      - africa-maseru
+      - africa-mbabane
+      - africa-mogadishu
+      - africa-monrovia
+      - africa-nairobi
+      - africa-ndjamena
+      - africa-niamey
+      - africa-nouakchott
+      - africa-ouagadougou
+      - africa-porto-novo
+      - africa-sao-tome
+      - africa-tripoli
+      - africa-tunis
+      - africa-windhoek
+      - america-adak
+      - america-anchorage
+      - america-anguilla
+      - america-antigua
+      - america-araguaina
+      - america-argentina-buenos-aires
+      - america-argentina-catamarca
+      - america-argentina-cordoba
+      - america-argentina-jujuy
+      - america-argentina-la-rioja
+      - america-argentina-mendoza
+      - america-argentina-rio-gallegos
+      - america-argentina-salta
+      - america-argentina-san-juan
+      - america-argentina-tucuman
+      - america-argentina-ushuaia
+      - america-aruba
+      - america-asuncion
+      - america-atikokan
+      - america-bahia
+      - america-barbados
+      - america-belem
+      - america-belize
+      - america-blanc-sablon
+      - america-boa-vista
+      - america-bogota
+      - america-boise
+      - america-cambridge-bay
+      - america-campo-grande
+      - america-cancun
+      - america-caracas
+      - america-cayenne
+      - america-cayman
+      - america-chicago
+      - america-chihuahua
+      - america-costa-rica
+      - america-cuiaba
+      - america-curacao
+      - america-danmarkshavn
+      - america-dawson
+      - america-dawson-creek
+      - america-denver
+      - america-detroit
+      - america-dominica
+      - america-edmonton
+      - america-eirunepe
+      - america-el-salvador
+      - america-fortaleza
+      - america-glace-bay
+      - america-goose-bay
+      - america-grand-turk
+      - america-grenada
+      - america-guadeloupe
+      - america-guatemala
+      - america-guayaquil
+      - america-guyana
+      - america-halifax
+      - america-havana
+      - america-hermosillo
+      - america-indiana-indianapolis
+      - america-indiana-knox
+      - america-indiana-marengo
+      - america-indiana-petersburg
+      - america-indiana-tell-city
+      - america-indiana-vevay
+      - america-indiana-vincennes
+      - america-indiana-winamac
+      - america-inuvik
+      - america-iqaluit
+      - america-jamaica
+      - america-juneau
+      - america-kentucky-louisville
+      - america-kentucky-monticello
+      - america-la-paz
+      - america-lima
+      - america-los-angeles
+      - america-maceio
+      - america-managua
+      - america-manaus
+      - america-marigot
+      - america-martinique
+      - america-matamoros
+      - america-mazatlan
+      - america-menominee
+      - america-merida
+      - america-mexico-city
+      - america-miquelon
+      - america-moncton
+      - america-monterrey
+      - america-montevideo
+      - america-montreal
+      - america-montserrat
+      - america-nassau
+      - america-new-york
+      - america-nipigon
+      - america-nome
+      - america-noronha
+      - america-north-dakota-center
+      - america-north-dakota-new-salem
+      - america-ojinaga
+      - america-panama
+      - america-pangnirtung
+      - america-paramaribo
+      - america-phoenix
+      - america-port-of-spain
+      - america-port-au-prince
+      - america-porto-velho
+      - america-puerto-rico
+      - america-rainy-river
+      - america-rankin-inlet
+      - america-recife
+      - america-regina
+      - america-rio-branco
+      - america-santa-isabel
+      - america-santarem
+      - america-santo-domingo
+      - america-sao-paulo
+      - america-scoresbysund
+      - america-shiprock
+      - america-st-barthelemy
+      - america-st-johns
+      - america-st-kitts
+      - america-st-lucia
+      - america-st-thomas
+      - america-st-vincent
+      - america-swift-current
+      - america-tegucigalpa
+      - america-thule
+      - america-thunder-bay
+      - america-tijuana
+      - america-toronto
+      - america-tortola
+      - america-vancouver
+      - america-whitehorse
+      - america-winnipeg
+      - america-yakutat
+      - america-yellowknife
+      - antarctica-casey
+      - antarctica-davis
+      - antarctica-dumont-d-urville
+      - antarctica-macquarie
+      - antarctica-mawson
+      - antarctica-mc-murdo
+      - antarctica-rothera
+      - antarctica-south-pole
+      - antarctica-syowa
+      - antarctica-vostok
+      - arctic-longyearbyen
+      - asia-aden
+      - asia-almaty
+      - asia-anadyr
+      - asia-aqtau
+      - asia-aqtobe
+      - asia-ashgabat
+      - asia-baghdad
+      - asia-bahrain
+      - asia-baku
+      - asia-bangkok
+      - asia-beirut
+      - asia-bengaluru
+      - asia-bishkek
+      - asia-brunei
+      - asia-chennai
+      - asia-choibalsan
+      - asia-chongqing
+      - asia-colombo
+      - asia-damascus
+      - asia-dhaka
+      - asia-dili
+      - asia-dubai
+      - asia-dushanbe
+      - asia-gaza
+      - asia-harbin
+      - asia-ho-chi-minh
+      - asia-hong-kong
+      - asia-hovd
+      - asia-irkutsk
+      - asia-jakarta
+      - asia-jayapura
+      - asia-jerusalem
+      - asia-kabul
+      - asia-kamchatka
+      - asia-karachi
+      - asia-kashgar
+      - asia-kathmandu
+      - asia-kolkata
+      - asia-krasnoyarsk
+      - asia-kuala-lumpur
+      - asia-kuching
+      - asia-kuwait
+      - asia-macau
+      - asia-magadan
+      - asia-makassar
+      - asia-manila
+      - asia-mumbai
+      - asia-muscat
+      - asia-new-delhi
+      - asia-nicosia
+      - asia-novokuznetsk
+      - asia-novosibirsk
+      - asia-omsk
+      - asia-oral
+      - asia-phnom-penh
+      - asia-pontianak
+      - asia-pyongyang
+      - asia-qatar
+      - asia-qyzylorda
+      - asia-rangoon
+      - asia-riyadh
+      - asia-sakhalin
+      - asia-samarkand
+      - asia-seoul
+      - asia-shanghai
+      - asia-singapore
+      - asia-taipei
+      - asia-tashkent
+      - asia-tbilisi
+      - asia-tehran
+      - asia-thimphu
+      - asia-tokyo
+      - asia-ulaanbaatar
+      - asia-urumqi
+      - asia-vientiane
+      - asia-vladivostok
+      - asia-yakutsk
+      - asia-yekaterinburg
+      - asia-yerevan
+      - atlantic-azores
+      - atlantic-bermuda
+      - atlantic-canary
+      - atlantic-cape-verde
+      - atlantic-faroe
+      - atlantic-madeira
+      - atlantic-reykjavik
+      - atlantic-south-georgia
+      - atlantic-st-helena
+      - atlantic-stanley
+      - australia-adelaide
+      - australia-brisbane
+      - australia-broken-hill
+      - australia-currie
+      - australia-darwin
+      - australia-eucla
+      - australia-hobart
+      - australia-lindeman
+      - australia-lord-howe
+      - australia-melbourne
+      - australia-perth
+      - australia-sydney
+      - europe-amsterdam
+      - europe-andorra
+      - europe-athens
+      - europe-belgrade
+      - europe-berlin
+      - europe-bratislava
+      - europe-brussels
+      - europe-bucharest
+      - europe-budapest
+      - europe-chisinau
+      - europe-copenhagen
+      - europe-dublin
+      - europe-gibraltar
+      - europe-guernsey
+      - europe-helsinki
+      - europe-isle-of-man
+      - europe-istanbul
+      - europe-jersey
+      - europe-kaliningrad
+      - europe-kiev
+      - europe-lisbon
+      - europe-ljubljana
+      - europe-london
+      - europe-luxembourg
+      - europe-madrid
+      - europe-malta
+      - europe-mariehamn
+      - europe-minsk
+      - europe-monaco
+      - europe-moscow
+      - europe-oslo
+      - europe-paris
+      - europe-podgorica
+      - europe-prague
+      - europe-riga
+      - europe-rome
+      - europe-samara
+      - europe-san-marino
+      - europe-sarajevo
+      - europe-simferopol
+      - europe-skopje
+      - europe-sofia
+      - europe-stockholm
+      - europe-tallinn
+      - europe-tirane
+      - europe-uzhgorod
+      - europe-vaduz
+      - europe-vatican
+      - europe-vienna
+      - europe-vilnius
+      - europe-volgograd
+      - europe-warsaw
+      - europe-zagreb
+      - europe-zaporozhye
+      - europe-zurich
+      - indian-antananarivo
+      - indian-chagos
+      - indian-christmas
+      - indian-cocos
+      - indian-comoro
+      - indian-kerguelen
+      - indian-mahe
+      - indian-maldives
+      - indian-mauritius
+      - indian-mayotte
+      - indian-reunion
+      - pacific-apia
+      - pacific-auckland
+      - pacific-chatham
+      - pacific-efate
+      - pacific-enderbury
+      - pacific-fakaofo
+      - pacific-fiji
+      - pacific-funafuti
+      - pacific-galapagos
+      - pacific-gambier
+      - pacific-guadalcanal
+      - pacific-guam
+      - pacific-honolulu
+      - pacific-johnston
+      - pacific-kiritimati
+      - pacific-kosrae
+      - pacific-kwajalein
+      - pacific-majuro
+      - pacific-marquesas
+      - pacific-midway
+      - pacific-nauru
+      - pacific-niue
+      - pacific-norfolk
+      - pacific-noumea
+      - pacific-pago-pago
+      - pacific-palau
+      - pacific-pitcairn
+      - pacific-ponape
+      - pacific-port-moresby
+      - pacific-rarotonga
+      - pacific-saipan
+      - pacific-tahiti
+      - pacific-tarawa
+      - pacific-tongatapu
+      - pacific-truk
+      - pacific-wake
+      - pacific-wallis

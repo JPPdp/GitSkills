@@ -1,0 +1,15 @@
+# Never commit real credentials — .env.example / .env.sample templates only
+.env
+*.env
+!*.env.example
+!*.env.sample
+
+# Raw .skill archives downloaded from claude.ai — extracted into plugins/, not committed
+download/
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# skill-creator eval workspaces (test runs, snapshots, feedback) live beside the skill but never ship
+*-workspace/

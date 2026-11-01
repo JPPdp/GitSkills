@@ -1,0 +1,45 @@
+definitions:
+  application_groups:
+    type: array
+    default: []
+    maxItems: 16
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          maxLength: 64
+          pattern: ^[\w\-]{1,64}$
+        desc:
+          type: string
+        applications:
+          anyOf:
+            - type: 'null'
+            - type: array
+              items:
+                $ref: application.yaml#/definitions/application
+        categories:
+          anyOf:
+            - type: 'null'
+            - type: array
+              items:
+                type: string
+                enum:
+                  - social
+                  - message
+                  - web_srvc
+                  - stream
+                  - mail
+                  - filexfer
+                  - network
+                  - games
+                  - other
+                  - vpn_tun
+                  - remote
+                  - monitor
+                  - collab
+                  - proxy
+                  - database

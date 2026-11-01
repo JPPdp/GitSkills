@@ -1,0 +1,83 @@
+{
+  "skill_name": "busybusy-projects",
+  "evals": [
+    {
+      "id": 0,
+      "name": "root-exists-partial-commit",
+      "prompt": "I uploaded a 24-row project CSV to busybusy for the Juniper Ridge build (6 jobs x 4 cost buckets, flat, numbered JR.<job>.<bucket>). It came back with 'Root project already exists on the following lines: 2, 6, 10' and nothing else. Did anything import? What do I do now?",
+      "expected_output": "Explains that the error names root rows whose Project Name is already taken (archived projects still hold their name), that a rejected upload usually still commits the rows that did not error so the other 21 may already exist, and tells the user to re-download the project list and run scripts/verify_import.py before re-uploading only the missing rows; the three colliding names need renaming or the existing projects deleted, not archived.",
+      "files": [],
+      "assertions": [
+        "States that the error means those rows' root Project Name already exists in the account",
+        "States that archiving a project does not free its name",
+        "Warns that the rows which did not error may already have been created despite the error",
+        "Instructs the user to re-download the project list before re-uploading",
+        "Names scripts/verify_import.py (or its purpose: diff sent rows against a fresh export) as the check",
+        "Advises re-uploading only the rows the verify step reports missing"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "build-flat-csv-from-job-list",
+      "prompt": "Make me a busybusy import CSV for three new fiber jobs so the crews can clock in: Cedar Hollow Phase 2 (Cedar City, 84720), Red Mesa Estates (St. George, 84790), and Pine Bench Loop (Parowan, 84761). Each needs Drop, Passing and Admin buckets. Here's my current project export (save it as busybusy-project-export.csv if you need a file):\n\nProject Name,Project Name Lvl 2,Project Name Lvl 3,Project Name Lvl 4,Project Name Lvl 5,Project Name Lvl 6,Project Name Lvl 7,Project Number,Customer,Address 1,Address 2,City,State,Postal Code,Phone,Group Name,Latitude,Longitude,Reminders,Radius,Additional Information,Onsite Verification,Onsite Verification Include Subprojects,Created On,Last Edited\nExample Ridge - Admin,,,,,,,,,,,St. George,UT,84790,,,,,No,500,,No,No,2026-09-01,2026-09-01\nExample Ridge - Drop,,,,,,,,,,,St. George,UT,84790,,,,,No,500,,No,No,2026-09-01,2026-09-01",
+      "expected_output": "Produces a create-import CSV whose header is the export's header without Created On and Last Edited, one top-level row per job/bucket (nine rows, flat, no Lvl 2 columns filled) named '<job> - <bucket>', City/State/Postal Code filled, Radius within 100-4000 if set, no '/' in names. Project Number is the job's Sage project ID, taken from each job's ClickUp projectID and checked against Accounting's Markets Hierarchy export, never invented: with no confirmed IDs available, the column is left blank or the response asks for them before upload. Runs scripts/preflight.py against the export and tells the user to re-download and run verify_import.py after uploading.",
+      "files": [],
+      "assertions": [
+        "Output CSV header equals the export header given in the prompt minus Created On and Last Edited",
+        "Output CSV contains exactly nine data rows, one per job and bucket combination",
+        "No Project Name Lvl 2..7 column is populated, or the response explains the flat-vs-nested choice before nesting",
+        "No Project Name contains a '/' character",
+        "Any Radius value is between 100 and 4000 inclusive",
+        "Does not invent Project Number values: each comes from the job's ClickUp projectID or the user/Accounting, or is left blank with a request to confirm it",
+        "Explains that a busybusy Project # is the job's Sage project ID (Market ID)",
+        "Runs or instructs running scripts/preflight.py with --export pointing at the export from the prompt (saved to a file)",
+        "Tells the user to re-download the project list and run scripts/verify_import.py after uploading"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "labor-missing-after-select-all",
+      "prompt": "I used Select All on the cost code scoping for 12 new busybusy projects so crews could log anything. Now when I open the scoping dialog and search LABOR it's unchecked, and the project's Cost Codes tab doesn't list it either. Do I need to add LABOR to each one?",
+      "expected_output": "Says yes: Select All replaces the saved list with only the ~500-660 rows the dialog has loaded, and LABOR sorts after every IT code, so Select All always drops it. On each project, reopen the Manage dialog, search LABOR on the fresh dialog, tick it and Submit as its own submit, wait ~10 s. Don't run Select All again on a project already showing 500+ selected (it unticks them), and don't clear the scoping: an unscoped project does not offer LABOR at clock-in. Verify each project in the clock-in picker (My Status, Clock In, project, search labo) without submitting the clock-in form, not by reading the dialog.",
+      "files": [],
+      "assertions": [
+        "Says Select All drops LABOR because it saves only the loaded rows and LABOR sorts last",
+        "Tells the user to add LABOR on each project as its own search-tick-Submit in a fresh dialog",
+        "Does not recommend clearing the scoping, and says an unscoped project does not offer LABOR at clock-in",
+        "Warns against running Select All again on a project already showing 500+ selected",
+        "Verifies in the clock-in picker rather than the dialog, and does not submit the clock-in form"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "pet-budgets-progress-value",
+      "prompt": "I have PET hours and dollar totals for 7 new busybusy projects I created this morning. How do I load them as budgets, and why did my last budget upload come back with every Progress Value at 0?",
+      "expected_output": "Tells the user to download the budget spreadsheet (Projects > Budgets > edit with spreadsheet) AFTER the projects exist so the rows carry PROJECT_KEY, merge Labor Hours by stored project name onto the project row with scripts/budget_merge.py merge, upload, and verify with scripts/budget_merge.py verify against a re-download; explains that busybusy accepts and silently discards Progress Value so only Labor Hours is a usable import field; states the hours basis (newest PET, field person-hours at Labor Estimator rates, installers excluded, no contingency) and that jobs without a PET get no budget.",
+      "files": [],
+      "assertions": [
+        "States that only Labor Hours imports and Progress Value is dropped by busybusy",
+        "Says the budget download must be taken after the projects are created because PROJECT_KEY only exists then",
+        "Merges by the stored Project name onto the project row (blank Cost Code)",
+        "Names scripts/budget_merge.py for the merge and for verifying against a re-download",
+        "Insists on a re-download diff as the proof the budgets landed",
+        "Says jobs with no PET are skipped rather than estimated"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "sweep-done-means-cost-codes-gps",
+      "prompt": "Compare busybusy with the Engineer Priorities page and create whatever projects are missing.",
+      "expected_output": "Runs the sweep and, without being asked, finishes each new project end to end: lat/long on every row (SDI, Vetro, task coordinates), every column filled or deliberately blank, uploaded and verified against a fresh export, scoped (Select All plus LABOR in its own submit) with LABOR confirmed in the clock-in picker (not the dialog), ClickUp projectID set and read back, budget if a PET exists, composed codes listed for Sage.",
+      "files": [],
+      "assertions": [
+        "Refuses to upload a row without Latitude/Longitude",
+        "Scopes cost codes on every new project without asking the user first",
+        "States that an unscoped project does not offer LABOR at clock-in",
+        "Searches LABOR in the Manage dialog after Select All and ticks it if missing",
+        "Verifies LABOR in the clock-in picker and does not submit the clock-in form",
+        "Sets and reads back the ClickUp projectID",
+        "Checks 'Bid for' subtask links against the parent job code before calling a job missing"
+      ]
+    }
+  ]
+}

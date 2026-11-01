@@ -1,0 +1,3394 @@
+openapi: 3.0.1
+info:
+  title: Ticketing and Scheduled Maintenance
+  description: Ticketing and Scheduled Maintenance.
+  version: 4.0.5
+servers:
+  - url: https://api-test.lumen.com
+    description: Sandbox
+security:
+  - OAuth2: []
+tags:
+  - name: Outbound Information
+  - name: Trouble Tickets
+  - name: Configuration Requests (MACD)
+  - name: Notifications
+  - name: Ticketable Inventory
+paths:
+  /OutboundTblTktNotifyV2:
+    post:
+      tags:
+        - Outbound Information
+      summary: Ticket notifications sent to the receiving API.
+      description: Trouble ticket notifications sent to the receiving API upon ticket updates or changes.
+      operationId: troubleTicketNotificationV2UsingPOST_2
+      parameters:
+        - name: authorization
+          in: header
+          description: Customer authorization value.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/outboundTroubleTicketNotificationsV2'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+        '201':
+          description: Created
+          content: {}
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content: {}
+        '404':
+          description: Not Found
+          content: {}
+      deprecated: false
+      x-codegen-request-body-name: body
+  /OutboundTblTktNotifyV3:
+    post:
+      tags:
+        - Outbound Information
+      summary: Ticket notifications sent to the receiving API.
+      description: Trouble ticket notifications sent to the receiving API upon ticket updates or changes.
+      operationId: troubleTicketNotificationV3UsingPOST_2
+      parameters:
+        - name: authorization
+          in: header
+          description: customer authorization value
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/outboundTroubleTicketNotificationsV3'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+        '201':
+          description: Created
+          content: {}
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content: {}
+        '404':
+          description: Not Found
+          content: {}
+      deprecated: false
+      x-codegen-request-body-name: body
+  /OutboundPctTktNotifyV1:
+    post:
+      tags:
+        - Outbound Information
+      summary: Potential notifications sent to the receiving API.
+      description: Potential ticket notifications sent to the receiving API upon potential ticket updates or changes.
+      operationId: pctTicketNotificationV1UsingPOST_1
+      parameters:
+        - name: authorization
+          in: header
+          description: Customer authorization value.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/outboundPctTicketNotificationsV1'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+        '201':
+          description: Created
+          content: {}
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content: {}
+        '404':
+          description: Not Found
+          content: {}
+      deprecated: false
+      x-codegen-request-body-name: body
+  /OutboundPctTktNotifyV2:
+    post:
+      tags:
+        - Outbound Information
+      summary: Potential notifications sent to the receiving API.
+      description: Potential ticket notifications sent to the receiving API upon potential ticket updates or changes.
+      operationId: pctTicketNotificationV2UsingPOST_1
+      parameters:
+        - name: authorization
+          in: header
+          description: customer authorization value
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/outboundPctTicketNotificationsV2'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+        '201':
+          description: Created
+          content: {}
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content: {}
+        '404':
+          description: Not Found
+          content: {}
+      deprecated: false
+      x-codegen-request-body-name: body
+  /OutboundSchedMaintNotifyV2:
+    post:
+      tags:
+        - Outbound Information
+      summary: Maintenance notifications sent to the receiving API.
+      description: Scheduled maintenance notifications sent to the receiving API upon scheduled maintenance updates or changes.
+      operationId: SchedMaintNotificationUsingPOST_2
+      parameters:
+        - name: authorization
+          in: header
+          description: Customer authorization value.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+        '201':
+          description: Created
+          content: {}
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content: {}
+        '404':
+          description: Not Found
+          content: {}
+      deprecated: false
+      x-codegen-request-body-name: body
+  /OutboundServiceInventoryNotifyV1:
+    post:
+      tags:
+        - Outbound Information
+      summary: Service notifications sent to the receiving API.
+      description: Service inventory notifications sent to the receiving API upon service inventory updates or changes.
+      operationId: outboundServiceInventoryNotifyUsingPOST_1
+      parameters:
+        - name: authorization
+          in: header
+          description: Customer authorization value.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OutboundServiceInventoryNotificationsV1'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content: {}
+        '201':
+          description: Created
+          content: {}
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content: {}
+        '404':
+          description: Not Found
+          content: {}
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticket/{ticket}:
+    put:
+      tags:
+        - Trouble Tickets
+      summary: Update a ticket.
+      description: Updates a specified ticket.
+      operationId: troubleTicketUpdate
+      parameters:
+        - name: ticket
+          in: path
+          description: Ticket ID. Ticket must be classified as customer trouble, open, and owned by the requesting customer.
+          required: true
+          schema:
+            type: string
+          example: 12323
+        - name: validationOnly
+          in: query
+          description: Option to only validate the request. Set to <code>true</code> to validate the request without updating the ticket. Set to <code>false</code> to complete the request and update the ticket.
+          required: false
+          schema:
+            type: boolean
+            default: false
+          example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRequestPayload'
+        required: true
+      responses:
+        '200':
+          description: OK. The request is validated and, if applicable, updates the ticket.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+        '400':
+          description: Bad Request. One or more data validations has failed.  The ticket was not updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticket/{ticket}/escalate:
+    post:
+      tags:
+        - Trouble Tickets
+      summary: Escalate a ticket.
+      description: Escalates a specific ticket.
+      operationId: troubleTicketAddEscalate
+      parameters:
+        - name: ticket
+          in: path
+          description: Ticket ID. Ticket must be classified as customer trouble, open, and owned by the requesting customer. Escalations are limited to one escalation per hour and the highest escalation level is Level 5.
+          required: true
+          schema:
+            type: string
+          example: 1232
+        - name: validationOnly
+          in: query
+          description: Option to only validate the request without escalating the ticket. Set to <code>true</code> to only validate the request. Set to <code>false</code> to complete the request and escalate the ticket.
+          required: false
+          schema:
+            type: boolean
+          example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EscalateRequestPayload'
+        required: true
+      responses:
+        '200':
+          description: OK. The request is validated and, if applicable, the ticket is escalated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+        '400':
+          description: Bad Request. One or more data validations has failed. The ticket was not escalated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticket/{ticket}/attachment:
+    post:
+      tags:
+        - Trouble Tickets
+      summary: Attach a file to a ticket.
+      description: Adds an attachment to a specific case with the given <code>ticket</code> ID.
+      operationId: troubleTicketAddAttachment
+      parameters:
+        - name: ticket
+          in: path
+          description: Ticket ID. Ticket must be classified as customer trouble, open, and owned by the requesting customer.
+          required: true
+          schema:
+            type: string
+          example: 123
+        - name: validationOnly
+          in: query
+          description: Option to only validate the request without attaching a file to the ticket. Set to <code>true</code> to only validate the request. Set to <code>false</code> to complete the request and attach the file to the ticket.
+          required: false
+          schema:
+            type: boolean
+          example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InboundTroubleTicketAttachData'
+        required: true
+      responses:
+        '200':
+          description: OK. The request is validated and, if applicable, the file is attatched to the ticket.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+        '400':
+          description: Bad Request. One or more data validations has failed.  The attachment was not added to the ticket.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceManagement/v4/Configuration/serviceRequest/metadata:
+    post:
+      tags:
+        - Configuration Requests (MACD)
+      summary: Retrieve configuration ticket metadata.
+      description: |
+
+        Retrieves required metadata details for creating a configuration service request ticket.
+
+        A configuration service request allows you to submit a ticket for move, add, change, and disconnect orders, also known as a MACD request.
+      operationId: macdTicketGetMetaData
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MetadataRequestPayload'
+      responses:
+        '200':
+          description: OK. Metadata used to create a trouble ticket for the specified service ID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetadataResponsePayload'
+        '400':
+          description: Bad Request. One or more data validations has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetadataResponsePayload'
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticket/metadata:
+    post:
+      tags:
+        - Trouble Tickets
+      summary: Retrieve trouble ticket metadata.
+      description: Retrieves required metadata details for creating a trouble ticket.
+      operationId: troubleTicketGetMetaData
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MetadataRequestPayload'
+      responses:
+        '200':
+          description: OK. The request retrieves the required metadata used in creating a trouble ticket for the specified service ID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetadataResponsePayload'
+        '400':
+          description: Bad Request. One or more data validations has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetadataResponsePayload'
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticket:
+    post:
+      tags:
+        - Trouble Tickets
+      summary: Create a ticket.
+      description: Creates a trouble ticket.
+      operationId: troubleTicketCreateUsingPOST
+      parameters:
+        - name: validationOnly
+          in: query
+          description: Option to only validate the request without creating a ticket. Set to <code>true</code> to only validate the request. Set to <code>false</code> to complete request and create a trouble ticket.
+          required: false
+          schema:
+            type: boolean
+          example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRequestPayload'
+        required: true
+      responses:
+        '200':
+          description: OK. The request is validated and, if applicable, creates the trouble ticket.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+        '400':
+          description: Bad Request. One or more data validations has failed. The ticket was not created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceManagement/v4/Configuration/serviceRequest:
+    post:
+      tags:
+        - Configuration Requests (MACD)
+      summary: Create a configuration ticket.
+      description: |
+
+        Creates a configuration service request ticket based on a valid request body.
+
+        A configuration service request allows you to submit a ticket for move, add, change, and disconnect orders, also known as a MACD request.
+      operationId: macdTicketCreateUsingPOST
+      parameters:
+        - name: validationOnly
+          in: query
+          description: Option to only validate the request without creating the ticket. Set to <code>true</code> to only validate the request. Set to <code>false</code> to complete the request and create the configuration service request ticket.
+          required: false
+          schema:
+            type: boolean
+          example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateConfigurationRequestPayload'
+        required: true
+      responses:
+        '200':
+          description: OK. The request is validated and, if applicable, creates the configuration service request ticket.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+        '400':
+          description: Bad Request. One or more data validations has failed. The ticket was not created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticket/{ticket}/dismiss:
+    put:
+      tags:
+        - Trouble Tickets
+      summary: Dismiss a potential trouble ticket.
+      description: Dismisses a potential trouble ticket using the <code>ticket</code> ID.
+      operationId: dismissPotentialTrouble
+      parameters:
+        - name: ticket
+          in: path
+          description: Ticket ID. Ticket must be classified as potential trouble, open, and owned by the requesting customer.
+          required: true
+          schema:
+            type: string
+          example: 123
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DismissRequestPayload'
+        required: true
+      responses:
+        '200':
+          description: OK. The request is validated and, if applicable, dismisses the specified trouble ticket.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+        '400':
+          description: Bad Request. One or more data validations has failed. The ticket was not updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticket/{ticket}/convertToCustomerTrouble:
+    put:
+      tags:
+        - Trouble Tickets
+      summary: Convert a ticket to a customer trouble ticket.
+      description: Converts a potential trouble ticket to a customer trouble ticket using the <code>ticket</code> ID.
+      operationId: potentialTroubleTicketConvertUsingPUT
+      parameters:
+        - name: ticket
+          in: path
+          description: The ticket to be converted from potential trouble ticket to customer trouble ticket.
+          required: true
+          schema:
+            type: string
+          example: 123
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConvertRequestPayload'
+        required: true
+      responses:
+        '200':
+          description: OK. The request converts the potential trouble ticket to a customer trouble ticket.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+        '400':
+          description: Bad Request. One or more data validations has failed. The ticket was not converted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketApiResponsePayload'
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticket/notifications:
+    get:
+      tags:
+        - Notifications
+      summary: List notifications.
+      description: Returns a list of ticket notifications.
+      operationId: troubleNotificationSummary
+      parameters:
+        - name: createdAfter
+          in: query
+          description: Search parameter of the earliest notification to return in ISO8601 GMT format.
+          required: false
+          schema:
+            type: string
+          example: '2023-10-12T10:10:10'
+        - name: createdBefore
+          in: query
+          description: Search parameter of the latest notification to return in ISO8601 GMT format.
+          required: false
+          schema:
+            type: string
+          example: '2023-10-12T23:59:59'
+        - name: includeReadNotifications
+          in: query
+          description: If <code>true</code>, the response includes previously read notifications. Otherwise, these notifications are excluded. Defaults to <code>false</code>.
+          required: false
+          schema:
+            type: boolean
+            default: false
+          example: false
+        - name: pageNumber
+          in: query
+          description: The page number used to paginate the results. Defaults to 1.
+          required: true
+          schema:
+            type: integer
+            default: 1
+          example: 1
+        - name: pageSize
+          in: query
+          description: The page size used to paginate the results. Max size is 500. Defaults to 250.
+          required: true
+          schema:
+            type: integer
+            default: 250
+          example: 250
+        - name: serviceIdentifier
+          in: query
+          description: Unique identifier of a service.
+          required: false
+          schema:
+            type: string
+          example: ABBB12345
+      responses:
+        '200':
+          description: OK. The request retrieves a  detailed list of notifications.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalApiGetNotificationSummaryResponse'
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content: {}
+        '404':
+          description: Not Found
+          content: {}
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticket/notifications/{identifier}:
+    get:
+      tags:
+        - Notifications
+      summary: Retrieve notification details.
+      description: Retrieves details about a specified notification.
+      operationId: troubleNotificationDetail
+      parameters:
+        - name: identifier
+          in: path
+          description: The notification identifier.
+          required: true
+          schema:
+            type: string
+          example: 20231012
+      responses:
+        '200':
+          description: OK. The request retrieves details about the specified notification.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalApiGetNotificationDetailResponse'
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content: {}
+        '404':
+          description: Not Found
+          content: {}
+      deprecated: false
+      x-codegen-request-body-name: body
+  /ServiceAssurance/v4/Trouble/ticketableInventory:
+    get:
+      tags:
+        - Ticketable Inventory
+      summary: Get ticketable services.
+      description: Retrieves a list of services you can submit tickets for.
+      operationId: troubleInventory
+      parameters:
+        - name: busOrgId
+          in: query
+          description: Code identifying the business organization. This is also known as the busOrg ID.
+          required: true
+          schema:
+            type: string
+          example: 1-Q6OI
+        - name: pageNumber
+          in: query
+          description: The page number used to paginate the results. Defaults to 1.
+          required: true
+          schema:
+            type: integer
+            default: 1
+          example: 1
+        - name: pageSize
+          in: query
+          description: Number of items on each page in the response. Max size is 350. Defaults to 250.
+          required: true
+          schema:
+            type: integer
+            default: 250
+          example: 250
+      responses:
+        '200':
+          description: OK. The request retrieves a list of services that can use ticket notifications.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalTicketableInventoryResponse'
+        '400':
+          description: Bad Request
+          content: {}
+        '401':
+          description: Unauthorized
+          content: {}
+        '403':
+          description: Forbidden
+          content: {}
+        '404':
+          description: Not Found
+          content: {}
+        '422':
+          description: Invalid Value
+          content: {}
+      deprecated: false
+      x-codegen-request-body-name: body
+components:
+  schemas:
+    outboundPctTicketNotificationsV1:
+      title: Outbound Potential Trouble Ticket Notifications V1
+      type: object
+      properties:
+        apiName:
+          type: string
+          description: Name of the API.
+          example: Outbound Potential Trouble Ticket Notifications
+        apiVersion:
+          type: string
+          description: Version of the trouble ticket notification API being used.
+          example: '1'
+        versionExpires:
+          type: string
+          description: Date that this version will no longer be supported. Null if there is not a planned new version.
+          format: date-time
+        newVersion:
+          type: string
+          description: Planned new version of the API. Null if there is not a planned new version. New versions are created for tag additions, changes, and deletes. New versions are not created for new values of the tags.
+          example: ''
+        newVersionStarts:
+          type: string
+          description: Start date of new version of the API. Null if there is not a planned new version. Customer is responsible for updating their systems to accept both versions of the API during the overlap between start of the new version and expiration of the previous version.
+          format: date-time
+        apiInfo:
+          type: string
+          description: URL for technical information on the API.
+          example: https://developer.centurylink.com/api/144
+        from:
+          type: string
+          description: Sending company name.
+          example: Lumen
+        ticket:
+          type: string
+          description: Ticket ID.
+          example: '14236543'
+        ticketType:
+          type: string
+          description: Ticket Case Type.
+          example: Potential Trouble
+        notificationType:
+          type: string
+          description: Type of Notification.
+          example: Ticket Created
+        nextUpdateTime:
+          type: string
+          description: Next update promised time. Null if there is a comment.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        nextUpdateComment:
+          type: string
+          description: Next Update Comment if there is no promised time. Null if there is a time.
+          example: Awaiting Customer Reply, None Planned, Ticket Closed
+        customerName:
+          type: string
+          description: End Customer Name.
+          example: I.M. Customer LLC.
+        billingAccountNumber:
+          type: string
+          description: Bill Account Number
+          example: 321A-456, 88231345
+        customerTicketId:
+          type: string
+          description: Customer Ticket ID.
+          example: ''
+        parentTicketId:
+          type: string
+          description: Lumen Parent Ticket ID such as a Network Outage Ticket ID.
+          example: '14236429'
+        serviceIdentifier:
+          type: string
+          description: Unique identifier of a service.
+          example: '449991123'
+        ticketCreatedOn:
+          type: string
+          description: Original Service ID used to create the ticket.
+          example: DEF321, 4499111
+        product:
+          type: string
+          description: Product Name.
+          example: IP VPN
+        bandwidth:
+          type: string
+          description: Service Bandwidth.
+          example: 10GIG
+        symptom:
+          type: string
+          description: Symptom Reported.
+          example: Latency, Down
+        ticketOpened:
+          type: string
+          description: Ticket Created.
+          format: date-time
+          example: '2026-03-01T12:32:12Z'
+        ticketClosed:
+          type: string
+          description: Ticket Closed
+          format: date-time
+          example: '2026-03-01T16:23:10Z'
+        aLocationName:
+          type: string
+          description: A Location Name - Editable by the customer in the portal.
+          example: IMC Headquarters
+        aLocationAddress:
+          type: string
+          description: A Address Line 1.
+          example: 123 Main St
+        aLocationCity:
+          type: string
+          description: A City.
+          example: Kansas City
+        aLocationState:
+          type: string
+          description: A State.
+          example: KS
+        aLocationCountry:
+          type: string
+          description: A Country.
+          example: UNITED STATES
+        aLocationTimeZone:
+          type: string
+          description: A Location Time Zone.
+          example: America/Chicago
+        zLocationName:
+          type: string
+          description: Z Location Name - Editable by the customer in the portal.
+          example: IMC East Warehouse
+        zLocationAddress:
+          type: string
+          description: Z Address Line 1.
+          example: 456 Center St
+        zLocationCity:
+          type: string
+          description: Z City.
+          example: Utica
+        zLocationState:
+          type: string
+          description: Z State.
+          example: New York
+        zLocationCountry:
+          type: string
+          description: Z Country.
+          example: UNITED STATES
+        zLocationTimeZone:
+          type: string
+          description: Z Location Time Zone.
+          example: America/New_York
+        updateLink:
+          type: string
+          description: Customer can present this link to their user to directly send email update or customer system can store update internally and then send via email.  Only send information intended for Lumen.  Do not send internal information such as reassignment of ticket to another user or status changes.  This link is provided on Ticket Created and Ticket Updated notifications.
+          example: ''
+        feedbackLink:
+          type: string
+          description: Feedback is reviewed by a dedicated team M-F 8-5.  Positive feedback is forwarded to Lumen Technician and Manager.  Negative feedback is sent to the manager for follow-up with Customer.  Customer can present this link to their user to directly send email feedback or customer system can store feedback internally and then send via email.  Feedback link is only provided on Ticket Closed Notifications.
+          example: ''
+        legalNotice:
+          type: string
+          description: The information in these notifications is confidential between Lumen and the customer.  The customer is responsible for ensuring that their employees do not share the information with third parties including contractors or consultants hired by the customer.
+          example: The information in this communication is confidential and may not be disclosed to third parties or shared further without the express permission of Lumen.
+        serviceHierarchy:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_serviceHierarchy'
+        portalContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_portalContacts'
+        telephoneContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_telephoneContacts'
+        notesHistory:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_notesHistory'
+    outboundPctTicketNotificationsV2:
+      title: Outbound Potential Trouble Ticket Notifications V1
+      type: object
+      properties:
+        apiName:
+          type: string
+          description: Name of the API.
+          example: Outbound Potential Trouble Ticket Notifications
+        apiVersion:
+          type: string
+          description: Version of the trouble ticket notification API being used.
+          example: '2'
+        versionExpires:
+          type: string
+          description: Date that this version will no longer be supported. Null if there is not a planned new version.
+          format: date-time
+        newVersion:
+          type: string
+          description: Planned new version of the API. Null if there is not a planned new version. New versions are created for tag additions, changes, and deletes. New versions are not created for new values of the tags.
+          example: ''
+        newVersionStarts:
+          type: string
+          description: Start date of new version of the API. Null if there is not a planned new version. Customer is responsible for updating their systems to accept both versions of the API during the overlap between start of the new version and expiration of the previous version.
+          format: date-time
+        apiInfo:
+          type: string
+          description: URL for technical information on the API.
+          example: https://developer.centurylink.com/api/144
+        from:
+          type: string
+          description: Sending company name.
+          example: Lumen
+        ticket:
+          type: string
+          description: Ticket ID.
+          example: '14236543'
+        ticketType:
+          type: string
+          description: Ticket Case Type.
+          example: Potential Trouble
+        notificationType:
+          type: string
+          description: Type of Notification.
+          example: Ticket Created
+        nextUpdateTime:
+          type: string
+          description: Next update promised time. Null if there is a comment.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        nextUpdateComment:
+          type: string
+          description: Next Update Comment if there is no promised time. Null if there is a time.
+          example: Awaiting Customer Reply, None Planned, Ticket Closed
+        customerName:
+          type: string
+          description: End Customer Name.
+          example: I.M. Customer LLC.
+        billingAccountNumber:
+          type: string
+          description: Bill Account Number
+          example: 321A-456, 88231345
+        customerTicketId:
+          type: string
+          description: Customer Ticket ID.
+          example: ''
+        parentTicketId:
+          type: string
+          description: Lumen Parent Ticket ID such as a Network Outage Ticket ID.
+          example: '14236429'
+        serviceIdentifier:
+          type: string
+          description: Unique identifier of a service.
+          example: '449991123'
+        ticketCreatedOn:
+          type: string
+          description: Original Service ID used to create the ticket.
+          example: DEF321, 4499111
+        product:
+          type: string
+          description: Product Name.
+          example: IP VPN
+        bandwidth:
+          type: string
+          description: Service Bandwidth.
+          example: 10GIG
+        symptom:
+          type: string
+          description: Symptom Reported.
+          example: Latency, Down
+        ticketOpened:
+          type: string
+          description: Ticket Created.
+          format: date-time
+          example: '2026-03-01T12:32:12Z'
+        ticketClosed:
+          type: string
+          description: Ticket Closed
+          format: date-time
+          example: '2026-03-01T16:23:10Z'
+        aLocationName:
+          type: string
+          description: A Location Name - Editable by the customer in the portal.
+          example: IMC Headquarters
+        aLocationAddress:
+          type: string
+          description: A Address Line 1.
+          example: 123 Main St
+        aLocationCity:
+          type: string
+          description: A City.
+          example: Kansas City
+        aLocationState:
+          type: string
+          description: A State.
+          example: KS
+        aLocationCountry:
+          type: string
+          description: A Country.
+          example: UNITED STATES
+        aLocationTimeZone:
+          type: string
+          description: A Location Time Zone.
+          example: America/Chicago
+        zLocationName:
+          type: string
+          description: Z Location Name - Editable by the customer in the portal.
+          example: IMC East Warehouse
+        zLocationAddress:
+          type: string
+          description: Z Address Line 1.
+          example: 456 Center St
+        zLocationCity:
+          type: string
+          description: Z City.
+          example: Utica
+        zLocationState:
+          type: string
+          description: Z State.
+          example: New York
+        zLocationCountry:
+          type: string
+          description: Z Country.
+          example: UNITED STATES
+        zLocationTimeZone:
+          type: string
+          description: Z Location Time Zone.
+          example: America/New_York
+        updateLink:
+          type: string
+          description: Customer can present this link to their user to directly send email update or customer system can store update internally and then send via email.  Only send information intended for Lumen.  Do not send internal information such as reassignment of ticket to another user or status changes.  This link is provided on Ticket Created and Ticket Updated notifications.
+          example: ''
+        feedbackLink:
+          type: string
+          description: Feedback is reviewed by a dedicated team M-F 8-5.  Positive feedback is forwarded to Lumen Technician and Manager.  Negative feedback is sent to the manager for follow-up with Customer.  Customer can present this link to their user to directly send email feedback or customer system can store feedback internally and then send via email.  Feedback link is only provided on Ticket Closed Notifications.
+          example: ''
+        legalNotice:
+          type: string
+          description: The information in these notifications is confidential between Lumen and the customer.  The customer is responsible for ensuring that their employees do not share the information with third parties including contractors or consultants hired by the customer.
+          example: The information in this communication is confidential and may not be disclosed to third parties or shared further without the express permission of Lumen.
+        serviceHierarchy:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_serviceHierarchy'
+        portalContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_portalContacts'
+        telephoneContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_telephoneContacts'
+        notesHistory:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV2_notesHistory'
+    outboundTroubleTicketNotificationsV2:
+      title: Outbound Trouble Ticket Notifications V2
+      type: object
+      properties:
+        apiName:
+          type: string
+          description: Name of the API.
+          example: Outbound Trouble Ticket Notifications
+        apiVersion:
+          type: string
+          description: Version of the trouble ticket notification API being used.
+          example: '2'
+        versionExpires:
+          type: string
+          description: Date that this version will no longer be supported. Null if there is not a planned new version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        newVersion:
+          type: string
+          description: Planned new version of the API. Null if there is not a planned new version. New versions are created for tag additions, changes, and deletes. New versions are not created for new values of the tags.
+          example: '6'
+        newVersionStarts:
+          type: string
+          description: Start date of new version of the API. Null if there is not a planned new version. Customer is responsible for updating their systems to accept both versions of the API during the overlap between start of the new version and expiration of the previous version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        apiInfo:
+          type: string
+          description: URL for technical information on the API.
+          example: https://developer.lumen.com/api/ticketing-and-scheduled-maintenance
+        from:
+          type: string
+          description: Sending company name.
+          example: Lumen
+        ticket:
+          type: string
+          description: Ticket ID.
+          example: '14236543'
+        ticketType:
+          type: string
+          description: Ticket Case Type.
+          example: Customer Trouble, MACD, Potential Trouble
+        notificationType:
+          type: string
+          description: Type of Notification.
+          example: Ticket Created, Ticket Updated, Ticket Closed, Auto Close
+        nextUpdateTime:
+          type: string
+          description: Next update promised time. Null if there is a comment.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        nextUpdateComment:
+          type: string
+          description: Next Update Comment if there is no promised time. Null if there is a time.
+          example: Awaiting Customer Reply, None Planned, Ticket Closed
+        customerName:
+          type: string
+          description: End Customer Name.
+          example: I.M. Customer LLC.
+        billingAccountNumber:
+          type: string
+          description: Bill Account Number
+          example: 321A-456, 88231345
+        customerTicketId:
+          type: string
+          description: Customer Ticket ID.
+          example: 302711-321
+        parentTicketId:
+          type: string
+          description: Lumen Parent Ticket ID such as a Network Outage Ticket ID.
+          example: '14236429'
+        serviceIdentifier:
+          type: string
+          description: Unique identifier of a service.
+          example: '449991123'
+        ticketCreatedOn:
+          type: string
+          description: Original Service ID used to create the ticket.
+          example: DEF321, 4499111
+        product:
+          type: string
+          description: Product Name.
+          example: IP VPN
+        bandwidth:
+          type: string
+          description: Service Bandwidth.
+          example: 10GIG
+        symptom:
+          type: string
+          description: Symptom Reported.
+          example: Latency, Down
+        ticketOpened:
+          type: string
+          description: Ticket Created.
+          format: date-time
+          example: '2026-03-01T12:32:12Z'
+        ticketClosed:
+          type: string
+          description: Ticket Closed
+          format: date-time
+          example: '2026-03-01T16:23:10Z'
+        autoCloseDate:
+          type: string
+          description: Date in future when the ticket will automatically close if the customer does not send a Turn Off Auto Close reply.
+          format: date-time
+          example: '2026-03-01T16:23:10Z'
+        closeImmediately:
+          type: string
+          description: This URL is included when the ticket is set to Auto Close.  Customer can present this link to their user to directly send email update or customer system can store update internally and then send this email.  When this email is received the ticket will be closed immediately and the customer will receive a Ticket Closed notification.
+          example: mailto:SMC@Lumen.com?subject=RE%3A%20Lumen%20Ticket%20#:%20[Ticket]%20Close%20Immediately&body=Please%20Close%20Ticket%3A%20[Ticket]
+        turnOffAutoClose:
+          type: string
+          description: This URL is included when the ticket is set to Auto Close.  Customer can present this link to their user to directly send email update or customer system can store update internally and then send this email.  When this email is received Auto Close is turned off and a Ticket Updated notification is sent to the customer.
+          example: mailto:SMC@Lumen.com?subject=RE%3A%20Lumen%20Ticket%20#:%20[Ticket]%20Turn%20Off%20Auto%20Close&body=Reason%20for%20turning%20off%20auto%20close%3A%20
+        aLocationName:
+          type: string
+          description: A Location Name - Editable by the customer in the portal.
+          example: IMC Headquarters
+        aLocationAddress:
+          type: string
+          description: A Address Line 1.
+          example: 123 Main St
+        aLocationCity:
+          type: string
+          description: A City.
+          example: Kansas City
+        aLocationState:
+          type: string
+          description: A State.
+          example: KS
+        aLocationCountry:
+          type: string
+          description: A Country.
+          example: UNITED STATES
+        aLocationTimeZone:
+          type: string
+          description: A Location Time Zone.
+          example: America/Chicago
+        zLocationName:
+          type: string
+          description: Z Location Name - Editable by the customer in the portal.
+          example: IMC East Warehouse
+        zLocationAddress:
+          type: string
+          description: Z Address Line 1.
+          example: 456 Center St
+        zLocationCity:
+          type: string
+          description: Z City.
+          example: Utica
+        zLocationState:
+          type: string
+          description: Z State.
+          example: New York
+        zLocationCountry:
+          type: string
+          description: Z Country.
+          example: UNITED STATES
+        zLocationTimeZone:
+          type: string
+          description: Z Location Time Zone.
+          example: America/New_York
+        repairArea:
+          type: string
+          description: Area of repair.
+          example: Cabling, Hardware, Software
+        repairAction:
+          type: string
+          description: Repair Action
+          example: Spliced, Replaced, Reset
+        repairSummary:
+          type: string
+          description: Closure Summary.
+          example: Customer router was replaced.
+        updateLink:
+          type: string
+          description: Customer can present this link to their user to directly send email update or customer system can store update internally and then send via email.  Only send information intended for Lumen.  Do not send internal information such as reassignment of ticket to another user or status changes.  This link is provided on Ticket Created and Ticket Updated notifications.
+          example: 'mailto:smc@Lumen.com?Subject= Lumen Ticket #: [TICKET_ID] Customer Update'
+        feedbackLink:
+          type: string
+          description: Feedback is reviewed by a dedicated team M-F 8-5.  Positive feedback is forwarded to Lumen Technician and Manager.  Negative feedback is sent to the manager for follow-up with Customer.  Customer can present this link to their user to directly send email feedback or customer system can store feedback internally and then send via email.  Feedback link is only provided on Ticket Closed Notifications.
+          example: mailto:srv_mgmt_fdbk@Lumen.com?Subject=Ticket_[TICKET_ID]_Feedback
+        legalNotice:
+          type: string
+          description: The information in these notifications is confidential between Lumen and the customer.  The customer is responsible for ensuring that their employees do not share the information with third parties including contractors or consultants hired by the customer.
+          example: The information in this communication is confidential and may not be disclosed to third parties or shared further without the express permission of Lumen.
+        serviceHierarchy:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_serviceHierarchy'
+        dispatchAuthorization:
+          $ref: '#/components/schemas/outboundTroubleTicketNotificationsV2_dispatchAuthorization'
+        localContact:
+          $ref: '#/components/schemas/outboundTroubleTicketNotificationsV2_localContact'
+        testAuthorization:
+          $ref: '#/components/schemas/outboundTroubleTicketNotificationsV2_testAuthorization'
+        portalContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_portalContacts'
+        telephoneContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_telephoneContacts'
+        notesHistory:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_notesHistory'
+    outboundTroubleTicketNotificationsV3:
+      title: Outbound Trouble Ticket Notifications V3
+      type: object
+      properties:
+        apiName:
+          type: string
+          description: Name of the API.
+          example: Outbound Trouble Ticket Notifications
+        apiVersion:
+          type: string
+          description: Version of the trouble ticket notification API being used.
+          example: '3'
+        versionExpires:
+          type: string
+          description: Date that this version will no longer be supported. Null if there is not a planned new version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        newVersion:
+          type: string
+          description: Planned new version of the API. Null if there is not a planned new version. New versions are created for tag additions, changes, and deletes. New versions are not created for new values of the tags.
+          example: '6'
+        newVersionStarts:
+          type: string
+          description: Start date of new version of the API. Null if there is not a planned new version. Customer is responsible for updating their systems to accept both versions of the API during the overlap between start of the new version and expiration of the previous version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        apiInfo:
+          type: string
+          description: URL for technical information on the API.
+          example: https://developer.lumen.com/api/ticketing-and-scheduled-maintenance
+        from:
+          type: string
+          description: Sending company name.
+          example: Lumen
+        ticket:
+          type: string
+          description: Ticket ID.
+          example: '14236543'
+        ticketType:
+          type: string
+          description: Ticket Case Type.
+          example: Customer Trouble, MACD, Potential Trouble
+        notificationType:
+          type: string
+          description: Type of Notification.
+          example: Ticket Created, Ticket Updated, Ticket Closed, Auto Close
+        nextUpdateTime:
+          type: string
+          description: Next update promised time. Null if there is a comment.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        nextUpdateComment:
+          type: string
+          description: Next Update Comment if there is no promised time. Null if there is a time.
+          example: Awaiting Customer Reply, None Planned, Ticket Closed
+        customerName:
+          type: string
+          description: End Customer Name.
+          example: I.M. Customer LLC.
+        billingAccountNumber:
+          type: string
+          description: Bill Account Number
+          example: 321A-456, 88231345
+        customerTicketId:
+          type: string
+          description: Customer Ticket ID.
+          example: 302711-321
+        parentTicketId:
+          type: string
+          description: Lumen Parent Ticket ID such as a Network Outage Ticket ID.
+          example: '14236429'
+        serviceIdentifier:
+          type: string
+          description: Unique identifier of a service.
+          example: '449991123'
+        ticketCreatedOn:
+          type: string
+          description: Original Service ID used to create the ticket.
+          example: DEF321, 4499111
+        product:
+          type: string
+          description: Product Name.
+          example: IP VPN
+        bandwidth:
+          type: string
+          description: Service Bandwidth.
+          example: 10GIG
+        symptom:
+          type: string
+          description: Symptom Reported.
+          example: Latency, Down
+        ticketOpened:
+          type: string
+          description: Ticket Created.
+          format: date-time
+          example: '2026-03-01T12:32:12Z'
+        ticketClosed:
+          type: string
+          description: Ticket Closed
+          format: date-time
+          example: '2026-03-01T16:23:10Z'
+        autoCloseDate:
+          type: string
+          description: Date in future when the ticket will automatically close if the customer does not send a Turn Off Auto Close reply.
+          format: date-time
+          example: '2026-03-01T16:23:10Z'
+        closeImmediately:
+          type: string
+          description: This URL is included when the ticket is set to Auto Close.  Customer can present this link to their user to directly send email update or customer system can store update internally and then send this email.  When this email is received the ticket will be closed immediately and the customer will receive a Ticket Closed notification.
+          example: mailto:SMC@Lumen.com?subject=RE%3A%20Lumen%20Ticket%20#:%20[Ticket]%20Close%20Immediately&body=Please%20Close%20Ticket%3A%20[Ticket]
+        turnOffAutoClose:
+          type: string
+          description: This URL is included when the ticket is set to Auto Close.  Customer can present this link to their user to directly send email update or customer system can store update internally and then send this email.  When this email is received Auto Close is turned off and a Ticket Updated notification is sent to the customer.
+          example: mailto:SMC@Lumen.com?subject=RE%3A%20Lumen%20Ticket%20#:%20[Ticket]%20Turn%20Off%20Auto%20Close&body=Reason%20for%20turning%20off%20auto%20close%3A%20
+        aLocationName:
+          type: string
+          description: A Location Name - Editable by the customer in the portal.
+          example: IMC Headquarters
+        aLocationAddress:
+          type: string
+          description: A Address Line 1.
+          example: 123 Main St
+        aLocationCity:
+          type: string
+          description: A City.
+          example: Kansas City
+        aLocationState:
+          type: string
+          description: A State.
+          example: KS
+        aLocationCountry:
+          type: string
+          description: A Country.
+          example: UNITED STATES
+        aLocationTimeZone:
+          type: string
+          description: A Location Time Zone.
+          example: America/Chicago
+        zLocationName:
+          type: string
+          description: Z Location Name - Editable by the customer in the portal.
+          example: IMC East Warehouse
+        zLocationAddress:
+          type: string
+          description: Z Address Line 1.
+          example: 456 Center St
+        zLocationCity:
+          type: string
+          description: Z City.
+          example: Utica
+        zLocationState:
+          type: string
+          description: Z State.
+          example: New York
+        zLocationCountry:
+          type: string
+          description: Z Country.
+          example: UNITED STATES
+        zLocationTimeZone:
+          type: string
+          description: Z Location Time Zone.
+          example: America/New_York
+        repairArea:
+          type: string
+          description: Area of repair.
+          example: Cabling, Hardware, Software
+        repairAction:
+          type: string
+          description: Repair Action
+          example: Spliced, Replaced, Reset
+        repairSummary:
+          type: string
+          description: Closure Summary.
+          example: Customer router was replaced.
+        updateLink:
+          type: string
+          description: Customer can present this link to their user to directly send email update or customer system can store update internally and then send via email.  Only send information intended for Lumen.  Do not send internal information such as reassignment of ticket to another user or status changes.  This link is provided on Ticket Created and Ticket Updated notifications.
+          example: 'mailto:smc@Lumen.com?Subject= Lumen Ticket #: [TICKET_ID] Customer Update'
+        feedbackLink:
+          type: string
+          description: Feedback is reviewed by a dedicated team M-F 8-5.  Positive feedback is forwarded to Lumen Technician and Manager.  Negative feedback is sent to the manager for follow-up with Customer.  Customer can present this link to their user to directly send email feedback or customer system can store feedback internally and then send via email.  Feedback link is only provided on Ticket Closed Notifications.
+          example: mailto:srv_mgmt_fdbk@Lumen.com?Subject=Ticket_[TICKET_ID]_Feedback
+        legalNotice:
+          type: string
+          description: The information in these notifications is confidential between Lumen and the customer.  The customer is responsible for ensuring that their employees do not share the information with third parties including contractors or consultants hired by the customer.
+          example: The information in this communication is confidential and may not be disclosed to third parties or shared further without the express permission of Lumen.
+        serviceHierarchy:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_serviceHierarchy'
+        dispatchAuthorization:
+          $ref: '#/components/schemas/outboundTroubleTicketNotificationsV2_dispatchAuthorization'
+        localContact:
+          $ref: '#/components/schemas/outboundTroubleTicketNotificationsV2_localContact'
+        testAuthorization:
+          $ref: '#/components/schemas/outboundTroubleTicketNotificationsV2_testAuthorization'
+        portalContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_portalContacts'
+        telephoneContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV1_telephoneContacts'
+        milestone:
+          type: string
+          example: Repair
+        notesHistory:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundPctTicketNotificationsV2_notesHistory'
+    outboundScheduledMaintenanceNotificationsV2:
+      title: Outbound Scheduled Maintenance Notifications
+      type: object
+      properties:
+        apiName:
+          type: string
+          description: Name of the API.
+          example: Outbound Scheduled Maintenance Notifications
+        apiVersion:
+          type: string
+          description: Version of the scheduled maintenance notification API being used.
+          example: '2'
+        versionExpires:
+          type: string
+          description: Date that this version will no longer be supported. Null if there is not a planned new version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        newVersion:
+          type: string
+          description: Planned new version of the API.  Null if there is not a planned new version.  New versions are created for tag additional changes, and deletes.  New versions are not created for new values of the tags.
+          example: '6'
+        newVersionStarts:
+          type: string
+          description: Start date of new version of the API.  Null if there is not a planned new version.  Customer is responsible for updating their systems to accept both versions of the API during the overlap between start of the new version and expiration of the previous version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        apiInfo:
+          type: string
+          description: URL for technical information on the API.
+          example: https://developer.lumen.com/api/ticketing-and-scheduled-maintenance
+        from:
+          type: string
+          description: Sending company name.
+          example: Lumen
+        schedMaintId:
+          type: string
+          description: Scheduled Maintenance/Window ID.
+          example: 14236543-1
+        status:
+          type: string
+          description: Status of the Scheduled Maintenance/Window.
+          example: Scheduled
+        summary:
+          type: string
+          description: Summary of what is being done.
+          example: Lumen will move a fiber optic cable.
+        lastModDt:
+          type: string
+          description: Last Modified Date
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        inquiryLink:
+          type: string
+          description: Use this link to open a case for assistance on this scheduled maintenance.
+          example: 'mailto:Sched-Maint@Lumen.com?subject=RE: Lumen Scheduled Maintenance %23: 14236543&body=How can we assist you%3F%20%0D%0A%0D%0AYour Name%3A%0D%0AYour Phone%3A%0D%0AYour Business Name%3A%0D%0A'
+        feedbackLink:
+          type: string
+          description: Feedback is reviewed by a dedicated team M-F 8-5.  Positive feedback is forwarded to Lumen Technician and Manager.  Negative feedback is sent to the manager for follow-up with Customer.  Customer can present this link to their user to directly send email feedback or customer system can store feedback internally and then send via email.  Feedback link is only provided on Window Work Ended Notifications.
+          example: mailto:srv_mgmt_fdbk@lumen.com?Subject=Scheduled_Maintenance_14236543-1_Feedback_NA
+        legalNotice:
+          type: string
+          description: The information in these notifications is confidential between Lumen and the customer. The customer is responsible for ensuring that their employees do not share the information with third parties including contractors or consultants hired by the customer.
+          example: The information in this communication is confidential and may not be disclosed to third parties or shared further without the express permission of Lumen.
+        windows:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_windows'
+        serviceImpacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_serviceImpacts'
+        notes:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_notes'
+        portalContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_portalContacts'
+        telephoneContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_telephoneContacts'
+    outboundScheduledMaintenanceNotificationsV3:
+      title: Outbound Scheduled Maintenance Notifications
+      type: object
+      properties:
+        apiName:
+          type: string
+          description: Name of the API.
+          example: Outbound Scheduled Maintenance Notifications
+        apiVersion:
+          type: string
+          description: Version of the scheduled maintenance notification API being used.
+          example: '3'
+        versionExpires:
+          type: string
+          description: Date that this version will no longer be supported. Null if there is not a planned new version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        newVersion:
+          type: string
+          description: Planned new version of the API.  Null if there is not a planned new version.  New versions are created for tag additional changes, and deletes.  New versions are not created for new values of the tags.
+          example: '6'
+        newVersionStarts:
+          type: string
+          description: Start date of new version of the API.  Null if there is not a planned new version.  Customer is responsible for updating their systems to accept both versions of the API during the overlap between start of the new version and expiration of the previous version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        apiInfo:
+          type: string
+          description: URL for technical information on the API.
+          example: https://developer.lumen.com/api/ticketing-and-scheduled-maintenance
+        from:
+          type: string
+          description: Sending company name.
+          example: Lumen
+        schedMaintId:
+          type: string
+          description: Scheduled Maintenance/Window ID.
+          example: 14236543-1
+        status:
+          type: string
+          description: Status of the Scheduled Maintenance/Window.
+          example: Scheduled
+        summary:
+          type: string
+          description: Summary of what is being done.
+          example: Lumen will move a fiber optic cable.
+        lastModDt:
+          type: string
+          description: Last Modified Date
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        inquiryLink:
+          type: string
+          description: Use this link to open a case for assistance on this scheduled maintenance.
+          example: 'mailto:Sched-Maint@Lumen.com?subject=RE: Lumen Scheduled Maintenance %23: 14236543&body=How can we assist you%3F%20%0D%0A%0D%0AYour Name%3A%0D%0AYour Phone%3A%0D%0AYour Business Name%3A%0D%0A'
+        feedbackLink:
+          type: string
+          description: Feedback is reviewed by a dedicated team M-F 8-5.  Positive feedback is forwarded to Lumen Technician and Manager.  Negative feedback is sent to the manager for follow-up with Customer.  Customer can present this link to their user to directly send email feedback or customer system can store feedback internally and then send via email.  Feedback link is only provided on Window Work Ended Notifications.
+          example: mailto:srv_mgmt_fdbk@lumen.com?Subject=Scheduled_Maintenance_14236543-1_Feedback_NA
+        legalNotice:
+          type: string
+          description: The information in these notifications is confidential between Lumen and the customer. The customer is responsible for ensuring that their employees do not share the information with third parties including contractors or consultants hired by the customer.
+          example: The information in this communication is confidential and may not be disclosed to third parties or shared further without the express permission of Lumen.
+        windows:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV3_windows'
+        serviceImpacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_serviceImpacts'
+        notes:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_notes'
+        portalContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_portalContacts'
+        telephoneContacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_telephoneContacts'
+    OutboundServiceInventoryNotificationsV1:
+      title: Outbound Service Inventory Notifications V1
+      type: object
+      properties:
+        apiName:
+          type: string
+          description: Name of the API.
+          example: Outbound Service Inventory JSON Notifications
+        apiVersion:
+          type: string
+          description: Version of the API being used.
+          example: '1'
+        versionExpires:
+          pattern: yyyy-MM-dd'T'HH:mm:ss'Z'
+          type: string
+          description: Date that this version will no longer be supported. Null if there is not a planned new version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        newVersion:
+          type: string
+          description: Planned new version of the API. Null if there is not a planned new version. New versions are created for tag additions, changes, and deletes. New versions are not created for new values of the tags.
+          example: '6'
+        newVersionStarts:
+          pattern: yyyy-MM-dd'T'HH:mm:ss'Z'
+          type: string
+          description: Start date of new version of the API. Null if there is not a planned new version. Customer is responsible for updating their systems to accept both versions of the API during the overlap between start of the new version and expiration of the previous version.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        apiInfo:
+          type: string
+          description: URL for technical information on the API.
+          example: https://developer.lumen.com/api/ticketing-and-scheduled-maintenance
+        from:
+          type: string
+          description: Sending company name.
+          example: Lumen
+        legalNotice:
+          type: string
+          description: The information in these notifications is confidential between Lumen and the customer. The customer is responsible for ensuring that their employees do not share the information with third parties including contractors or consultants hired by the customer.
+          example: The information in this communication is confidential and may not be disclosed to third parties or shared further without the express permission of Lumen.
+        serviceInventory:
+          type: array
+          items:
+            $ref: '#/components/schemas/OutboundServiceInventoryNotificationsV1_serviceInventory'
+      description: A payload that contains a customer's inventory data used for creating a ticket.
+    UpdateRequestPayload:
+      title: Inbound Trouble Ticket Update
+      type: object
+      properties:
+        inboundTroubleTicketUpdate:
+          $ref: '#/components/schemas/InboundTroubleTicketUpdate'
+    EscalateRequestPayload:
+      title: Inbound Trouble Ticket Escalate
+      type: object
+      properties:
+        inboundTroubleTicketEscalate:
+          $ref: '#/components/schemas/InboundTroubleTicketEscalate'
+    InboundTroubleTicketAttachData:
+      title: Inbound Trouble Ticket Add Attachment
+      required:
+        - description
+        - file
+        - uploaderCountryCode
+        - uploaderEmail
+        - uploaderName
+        - uploaderPhone
+      type: object
+      properties:
+        file:
+          type: string
+          description: file
+          format: base64
+        uploaderEmail:
+          type: string
+          description: Email address of the uploader
+          example: uploader@example.com
+        uploaderName:
+          type: string
+          description: Name of the uploader
+          example: Nancy Thompson
+        uploaderCountryCode:
+          type: string
+          description: Country code of the uploader
+          example: US
+        uploaderPhone:
+          type: string
+          description: Phone number of the uploader
+          example: '1234567890'
+        description:
+          type: string
+          description: Description of the attachment
+          example: Screenshot of the issue
+        encoding:
+          type: string
+          description: Encoding of the attachment
+        mimeType:
+          type: string
+          description: Mime Type of the attachment
+    DismissRequestPayload:
+      title: Dismiss Potential Trouble Ticket
+      type: object
+      properties:
+        inboundPotentialTroubleDismiss:
+          $ref: '#/components/schemas/DismissRequestPayload_inboundPotentialTroubleDismiss'
+    MetadataRequestPayload:
+      title: Inbound Trouble Ticket Get Metadata
+      type: object
+      properties:
+        inboundTroubleTicketMetaData:
+          $ref: '#/components/schemas/MetadataRequestPayload_inboundTroubleTicketMetaData'
+    MetadataResponsePayload:
+      title: Inbound Trouble Ticket Get Metadata Response
+      type: object
+      properties:
+        ExternalApiGetMetaResponse:
+          $ref: '#/components/schemas/MetadataResponsePayload_ExternalApiGetMetaResponse'
+    CreateRequestPayload:
+      title: Inbound Trouble Ticket Create
+      type: object
+      properties:
+        inboundTroubleTicketCreate:
+          $ref: '#/components/schemas/CreateRequestPayload_inboundTroubleTicketCreate'
+    ConvertRequestPayload:
+      title: Inbound PotentialTrouble Ticket Convert
+      type: object
+      properties:
+        inboundConvertPotentialTroubleToCustomerTrouble:
+          $ref: '#/components/schemas/ConvertRequestPayload_inboundConvertPotentialTroubleToCustomerTrouble'
+    CreateConfigurationRequestPayload:
+      title: Inbound Configuration Ticket Create
+      type: object
+      properties:
+        inboundConfigurationTicketCreate:
+          $ref: '#/components/schemas/CreateConfigurationRequestPayload_inboundConfigurationTicketCreate'
+    ExternalApiGetNotificationDetailResponse:
+      title: External Api Get Notification Detail Response
+      type: object
+      properties:
+        ExternalApiGetNotificationDetailResponse:
+          $ref: '#/components/schemas/ExternalApiGetNotificationDetailResponse_ExternalApiGetNotificationDetailResponse'
+    ExternalApiGetNotificationSummaryResponse:
+      title: External Api Get Notification Summary Response
+      type: object
+      properties:
+        ExternalApiGetNotificationSummaryResponse:
+          $ref: '#/components/schemas/ExternalApiGetNotificationSummaryResponse_ExternalApiGetNotificationSummaryResponse'
+    NotificationSummary:
+      title: Notification Summary
+      type: object
+      properties:
+        recordType:
+          type: string
+          description: The notification type of the record; can be either 'ticket' or 'change'
+          example: ticket
+          enum:
+            - ticket
+            - change
+        notificationType:
+          type: string
+          description: If the <code>recordType</code> is 'ticket', the case type of the ticket matches (i.e. 'Customer Trouble'). If the <code>recordType</code> is 'change', it would be 'Scheduled Maintenance'.
+          example: Customer Trouble
+        identifier:
+          type: string
+          description: The ticket ID, schedule maintenance ID, or schedule maintenance window ID. The identifier used to get details about the notification using <code>getNotificationDetails</code>.
+          example: 20346823-1
+        createdTime:
+          type: string
+          description: The notification creation date time in ISO 8601 format and GMT timezone.
+          format: date-time
+          example: '2023-10-26T07:15:43Z'
+        serviceIdentifier:
+          type: string
+          description: this field is populated where record type is ticket otherwise it is pruned from the payload. It represents the service identifier value for a case or gcr. Lumen reserves the right to prune this field at any time
+          example: ABBB12345
+    ExternalTicketableInventoryResponse:
+      title: Inventory Response
+      type: object
+      properties:
+        externalTicketableInventoryResponse:
+          $ref: '#/components/schemas/ExternalTicketableInventoryResponse_externalTicketableInventoryResponse'
+    TicketContact:
+      title: Ticket Contact
+      required:
+        - countryCode
+        - email
+        - name
+        - phone
+      type: object
+      properties:
+        name:
+          type: string
+          description: Contact name.
+          example: Mary T.
+        countryCode:
+          type: string
+          description: Contact phone country code.
+          example: '001'
+        phone:
+          type: string
+          description: Contact phone number
+          example: '3183214321'
+        email:
+          type: string
+          description: Contact email
+          example: Mary@Company.com
+      description: A customer point of contact
+    DispatchAuthorization:
+      title: Dispatch Authorization
+      type: object
+      properties:
+        premiseDispatchInstructions:
+          type: string
+          description: Required based on metadata. The instructions for the dispatch authorization.  Updates can be made to individuals days by only including the tag pair for the days to be updated.
+          example: Please arrive at the side door.
+        allowed:
+          type: boolean
+          description: Required based on metadata. Allow for dispatch authorization. When set to <code>true</code>, then at least one day must have a valid time slot.
+          example: true
+        aSunFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Sunday. Value must be 00:00 to 23:59.
+          example: '13:32'
+        aSunTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Sunday. Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        aMonFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Monday. Value must be 00:00 to 23:59.
+          example: '13:32'
+        aMonTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Monday. Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        aTueFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Tuesday. Value must be 00:00 to 23:59.
+          example: '13:32'
+        aTueTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Tuesday. Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        aWedFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Wednesday. Value must be 00:00 to 23:59.
+          example: '13:32'
+        aWedTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Wednesday. Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        aThuFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Thursday. Value must be 00:00 to 23:59.
+          example: '13:32'
+        aThuTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Thursday. Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        aFriFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Friday. Value must be 00:00 to 23:59.
+          example: '13:32'
+        aFriTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Friday. Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        aSatFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Saturday. Value must be 00:00 to 23:59.
+          example: '13:32'
+        aSatTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Saturday. Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+    TestAuthorization:
+      title: Test Authorization
+      type: object
+      properties:
+        premiseTestingInstructions:
+          type: string
+          description: Required based on metadata. The instructions for the testing authorization.
+          example: Test Times are in CST time zone.
+        allowed:
+          type: boolean
+          description: Required based on metadata. Allow for testing authorization. When set to <code>true</code>, then at least one day must have a valid time slot.
+          example: true
+        tSunFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Sunday.  Value must be 00:00 to 23:59.
+          example: '13:32'
+        tSunTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Sunday.  Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        tMonFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Monday.  Value must be 00:00 to 23:59.
+          example: '13:32'
+        tMonTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Monday. Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        tTueFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Tuesday.  Value must be 00:00 to 23:59.
+          example: '13:32'
+        tTueTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Tuesday.  Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        tWedFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Wednesday.  Value must be 00:00 to 23:59.
+          example: '13:32'
+        tWedTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Wednesday.  Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        tThuFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Thursday.  Value must be 00:00 to 23:59.
+          example: '13:32'
+        tThuTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Thursday. Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        tFriFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Friday.  Value must be 00:00 to 23:59.
+          example: '13:32'
+        tFriTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Friday.  Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+        tSatFrom:
+          type: string
+          description: HH24:MI The start time of the time slot on Saturday.  Value must be 00:00 to 23:59.
+          example: '13:32'
+        tSatTo:
+          type: string
+          description: HH24:MI The end time of the time slot on Saturday.  Value must be 00:00 to 23:59 and after the From time.
+          example: '15:32'
+    LocalContact:
+      required:
+        - lconAddress1
+        - lconCity
+        - lconCountry
+        - lconName
+        - lconPhone
+        - lconState
+        - lconZip
+      type: object
+      properties:
+        lconAddress1:
+          type: string
+          description: Local contact address 1.
+          example: 123 Main St
+        lconAddress2:
+          type: string
+          description: Local contact address 2.
+          example: Unit 301
+        lconCity:
+          type: string
+          description: Local contact city.
+          example: Broomfield
+        lconState:
+          type: string
+          description: Local contact state.
+          example: CO
+        lconCountry:
+          type: string
+          description: Local contact country.
+          example: USA
+        lconZip:
+          type: string
+          description: Local contact zip code.
+          example: '80021'
+        lconName:
+          type: string
+          description: Local contact name
+          example: Dave W.
+        lconPhone:
+          type: string
+          description: Local contact phone number
+          example: '3181231234'
+        lconEmail:
+          type: string
+          description: Local contact email
+          example: Dave.Ware@xyz.com
+    TicketApiResponsePayload:
+      title: TicketApiResponse
+      type: object
+      properties:
+        externalApiResponse:
+          $ref: '#/components/schemas/TicketApiResponsePayload_externalApiResponse'
+      description: An object returned from Lumen's e-bonding services
+    VersionedApiResponse:
+      title: VersionedApiResponse
+      type: object
+      properties:
+        apiVersion:
+          type: string
+          description: API Version used to process this request
+          example: '1'
+        versionExpires:
+          pattern: yyyy-MM-dd'T'HH:mm:ss'Z'
+          type: string
+          description: Date that this version will no longer be supported. Null if there is not a planned new version. ISO8601 Json date format. e.g 2026-03-01T13:32:12Z
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        newVersion:
+          type: string
+          description: Planned new version of the API. Null if there is not a planned new version. New versions are created for tag additions, changes, and deletes. New versions are not created for new values of the tags.
+          example: '6'
+        newVersionStarts:
+          pattern: yyyy-MM-dd'T'HH:mm:ss'Z'
+          type: string
+          description: Start date of new version of the API. Null if there is not a planned new version. ISO8601 Json date format. e.g 2026-03-01T13:32:12Z. Customer is responsible for updating their systems to accept both versions of the API during the overlap between start of the new version and expiration of the previous version.
+          format: date-time
+      description: An object returned from Lumen's e-bonding services
+    ApiResponse:
+      title: ApiResponse
+      type: object
+      properties:
+        apiName:
+          type: string
+          description: Name of the API.
+          example: Inbound Trouble Ticket Update
+        apiInfo:
+          type: string
+          description: URL for technical information on the API.
+          example: https://developer.lumen.com/api/ticketing-and-scheduled-maintenance
+        dataException:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiResponse_dataException'
+      description: An object returned from Lumen's e-bonding services
+    TroubleTime:
+      title: Trouble Time
+      required:
+        - ongoing
+        - startTime
+      type: object
+      properties:
+        ongoing:
+          type: boolean
+          description: Indicates if the issue persists or not.
+          example: true
+        startTime:
+          pattern: yyyy-MM-dd'T'HH:mm:ss'Z'
+          type: string
+          description: The time the trouble started
+          format: date
+        endTime:
+          pattern: yyyy-MM-dd'T'HH:mm:ss'Z'
+          type: string
+          description: Required if <code>ongoing</code> is FALSE. The time the trouble ended.
+          format: date
+    outboundPctTicketNotificationsV1_serviceHierarchy:
+      type: object
+      properties:
+        serviceId:
+          type: string
+          description: Service Identifier.
+          example: '449991123'
+        service:
+          type: string
+          description: Product Name.
+          example: IP VPN
+        componentId:
+          type: string
+          description: Service Component ID.
+          example: '332291423'
+        component:
+          type: string
+          description: Service Component Name.
+          example: Port
+        equipSerialNbr:
+          type: string
+          description: Serial number of customer premise equipment.
+          example: A432-18
+        cpeDeviceName:
+          type: string
+          description: Name of customer premise equipment.
+          example: AWSPYNW
+        diverseFrom:
+          type: string
+          description: ID of service that this service is diverse from.
+          example: '448888231'
+        diversityRole:
+          type: string
+          description: Role in diversity schema.
+          example: Primary, Backup
+    outboundPctTicketNotificationsV1_portalContacts:
+      type: object
+      properties:
+        portalName:
+          type: string
+          description: Portal Name
+          example: MyLevel3Portal
+        portalUrl:
+          type: string
+          description: Portal URL
+          example: https://my.level3.com
+    outboundPctTicketNotificationsV1_telephoneContacts:
+      type: object
+      properties:
+        phoneArea:
+          type: string
+          description: Area supported by the phone number.
+          example: Ticketing Hot Line, North America
+        countryCode:
+          type: string
+          description: Country Code
+          example: '001'
+        phoneNumber:
+          type: string
+          description: Ticket Hot Line bypasses IVR and connects caller directly to the Lumen technician working the ticket, other area numbers are general repair line numbers.
+          example: '3034464670'
+    outboundPctTicketNotificationsV1_notesHistory:
+      type: object
+      properties:
+        noteDate:
+          type: string
+          description: Note Created.
+          format: date-time
+          example: '2026-03-01T13:10:04Z'
+        noteContent:
+          type: string
+          description: Note Contents
+          example: Field technician has been dispatched to customer site.
+    outboundPctTicketNotificationsV2_notesHistory:
+      type: object
+      properties:
+        noteDate:
+          type: string
+          description: Note Created.
+          format: date-time
+          example: '2026-03-01T13:10:04Z'
+        noteContent:
+          type: string
+          description: Note Contents
+          example: Field technician has been dispatched to customer site.
+        noteSource:
+          type: string
+          description: The source of the external note. 'Lumen' if the note was added to the ticket by Lumen. 'Customer' if the note was added to the ticket by the customer.
+          example: Lumen
+          enum:
+            - Lumen
+            - Customer
+    outboundTroubleTicketNotificationsV2_dispatchAuthorization:
+      type: object
+      properties:
+        premiseDispatchInstructions:
+          type: string
+          description: The instructions for the dispatch authorization.
+          example: Please arrive at the side door.
+        aSunFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Sunday.
+          example: '13:32'
+        aSunTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Sunday.
+          example: '15:32'
+        aMonFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Monday.
+          example: '13:32'
+        aMonTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Monday.
+          example: '15:32'
+        aTueFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Tuesday.
+          example: '13:32'
+        aTueTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Tuesday.
+          example: '15:32'
+        aWedFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Wednesday.
+          example: '13:32'
+        aWedTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Wednesday.
+          example: '15:32'
+        aThuFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Thursday.
+          example: '13:32'
+        aThuTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Thursday.
+          example: '15:32'
+        aFriFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Friday.
+          example: '13:32'
+        aFriTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Friday.
+          example: '15:32'
+        aSatFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Saturday.
+          example: '13:32'
+        aSatTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Saturday.
+          example: '15:32'
+    outboundTroubleTicketNotificationsV2_localContact:
+      type: object
+      properties:
+        lconAddress1:
+          type: string
+          description: Local contact address 1.
+          example: 123 Main St
+        lconAddress2:
+          type: string
+          description: Local contact address 2.
+          example: Unit 301
+        lconCity:
+          type: string
+          description: Local contact city.
+          example: Broomfield
+        lconState:
+          type: string
+          description: Local contact state.
+          example: CO
+        lconCountry:
+          type: string
+          description: Local contact country.
+          example: USA
+        lconZip:
+          type: string
+          description: Local contact zip code.
+          example: '80021'
+        lconName:
+          type: string
+          description: Local contact name
+          example: Dave W.
+        lconPhone:
+          type: string
+          description: Local contact phone number
+          example: '3181231234'
+    outboundTroubleTicketNotificationsV2_testAuthorization:
+      type: object
+      properties:
+        premiseTestingInstructions:
+          type: string
+          description: The instructions for the testing authorization
+          example: Test Times are in CST time zone.
+        tSunFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Sunday.
+          example: '13:32'
+        tSunTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Sunday.
+          example: '15:32'
+        tMonFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Monday.
+          example: '13:32'
+        tMonTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Monday.
+          example: '15:32'
+        tTueFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Tuesday.
+          example: '13:32'
+        tTueTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Tuesday.
+          example: '15:32'
+        tWedFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Wednesday.
+          example: '13:32'
+        tWedTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Wednesday.
+          example: '15:32'
+        tThuFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Thursday.
+          example: '13:32'
+        tThuTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Thursday.
+          example: '15:32'
+        tFriFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Friday.
+          example: '13:32'
+        tFriTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Friday.
+          example: '15:32'
+        tSatFrom:
+          type: string
+          description: HH24:MI The start time of the timeslot on Saturday.
+          example: '13:32'
+        tSatTo:
+          type: string
+          description: HH24:MI The end time of the timeslot on Saturday.
+          example: '15:32'
+    outboundScheduledMaintenanceNotificationsV2_workLocations:
+      type: object
+      properties:
+        workLocCity:
+          type: string
+          description: City where work will be done.
+          example: Boston
+        workLocState:
+          type: string
+          description: State where work will be done.
+          example: Massachusetts
+        workLocCountry:
+          type: string
+          description: Country where work will be done.
+          example: USA
+    outboundScheduledMaintenanceNotificationsV2_windows:
+      type: object
+      properties:
+        windowId:
+          type: string
+          description: Window Identifier.
+          example: 14236543-1
+        windowType:
+          type: string
+          description: Type of Window.
+          example: Primary/Alternate Night
+        status:
+          type: string
+          description: Window Status.
+          example: Scheduled, Postponed, Cancelled, Completed
+        startDate:
+          type: string
+          description: Window Planned Start.
+          format: date-time
+          example: '2026-03-06T04:00:00Z'
+        endDate:
+          type: string
+          description: Window Planned End.
+          format: date-time
+          example: '2026-03-06T08:00:00Z'
+        lastModDt:
+          type: string
+          description: Last Modified Date.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        workLocations:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV2_workLocations'
+    outboundScheduledMaintenanceNotificationsV2_serviceImpacts:
+      type: object
+      properties:
+        windowId:
+          type: string
+          description: Window Identifier.
+          example: 14236543-1
+        customerName:
+          type: string
+          description: Customer Name.
+          example: I.M.Customer
+        customerId:
+          type: string
+          description: Customer Number.
+          example: 1-A123B456
+        circuitId:
+          type: string
+          description: Circuit Identifier.
+          example: ABCD1234
+        altCircuitId:
+          type: string
+          description: Alternative Circuit Identifier.
+          example: FA456
+        bandwidth:
+          type: string
+          description: Circuit Bandwidth.
+          example: DS3
+        impactType:
+          type: string
+          description: Type of Impact.
+          example: Outage
+        durationMs:
+          type: integer
+          description: Impact Durration in Milliseconds.
+          format: int64
+          example: 7200000
+        status:
+          type: string
+          description: Service Impact Status.
+          example: Scheduled
+        orderNumber:
+          type: string
+          description: Circuit Order Number.
+          example: 1-3T5677
+        aLocation:
+          type: string
+          description: A end service location name and address.  Names are editable by the customer in the portal.
+          example: Corporate HQ, 1234 Main ST.  Boston, MA
+        zLocation:
+          type: string
+          description: Z end service location name and address.  Names are editable by the customer in the portal.
+          example: West Field Office, 456 3rd ST, Cambridge, MA
+        lastModDt:
+          type: string
+          description: Last Modified Date.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+    outboundScheduledMaintenanceNotificationsV2_notes:
+      type: object
+      properties:
+        noteItem:
+          type: string
+          description: Scheduled Maintenance/Window ID.
+          example: 14236543-1
+        noteDate:
+          type: string
+          description: Note Created.
+          format: date-time
+          example: '2026-03-01T13:10:04Z'
+        noteContent:
+          type: string
+          description: Note Contents
+          example: Field technician has been dispatched to customer site.
+    outboundScheduledMaintenanceNotificationsV2_portalContacts:
+      type: object
+      properties:
+        portalName:
+          type: string
+          description: Portal Name.
+          example: MyLevel3Portal
+        portalUrl:
+          type: string
+          description: Portal URL.
+          example: https://my.level3.com
+    outboundScheduledMaintenanceNotificationsV2_telephoneContacts:
+      type: object
+      properties:
+        phoneArea:
+          type: string
+          description: The area supported by the phone number.
+          example: Ticketing Hot Line, North America
+        countryCode:
+          type: string
+          description: Country Code.
+          example: '001'
+        phoneNumber:
+          type: string
+          description: Ticket Hot Line bypasses IVR and connects calls directly to the Lumen technician working the ticket, other area numbers are general repair line numbers.
+          example: '3034464670'
+    outboundScheduledMaintenanceNotificationsV3_workLocations:
+      type: object
+      properties:
+        workLocCity:
+          type: string
+          description: City where work will be done.
+          example: Boston
+        workLocState:
+          type: string
+          description: State where work will be done.
+          example: Massachusetts
+        workLocCountry:
+          type: string
+          description: Country where work will be done.
+          example: USA
+        workLocLatitude:
+          type: string
+          description: Latitude where work will be done.
+          example: '34.27094'
+        workLocLongitude:
+          type: string
+          description: Longitude where work will be done.
+          example: '-96.01248'
+    outboundScheduledMaintenanceNotificationsV3_windows:
+      type: object
+      properties:
+        windowId:
+          type: string
+          description: Window Identifier.
+          example: 14236543-1
+        windowType:
+          type: string
+          description: Type of Window.
+          example: Primary/Alternate Night
+        status:
+          type: string
+          description: Window Status.
+          example: Scheduled, Postponed, Cancelled, Completed
+        startDate:
+          type: string
+          description: Window Planned Start.
+          format: date-time
+          example: '2026-03-06T04:00:00Z'
+        endDate:
+          type: string
+          description: Window Planned End.
+          format: date-time
+          example: '2026-03-06T08:00:00Z'
+        lastModDt:
+          type: string
+          description: Last Modified Date.
+          format: date-time
+          example: '2026-03-01T13:32:12Z'
+        workLocations:
+          type: array
+          items:
+            $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV3_workLocations'
+    OutboundServiceInventoryNotificationsV1_serviceInventory:
+      type: object
+      properties:
+        aAddress:
+          type: string
+          description: A Address Line 1
+          example: 123 Main St
+        aCity:
+          type: string
+          description: A City
+          example: Utica
+        aCountry:
+          type: string
+          description: A Country
+          example: UNITED STATES
+        aLocationName:
+          type: string
+          description: A Location Name - Editable by the customer in the portal.
+          example: IMC Headquarters
+        aPostalCd:
+          type: string
+          description: A Postal Code
+          example: '60615'
+        aRegion:
+          type: string
+          description: A Region
+          example: EMEA
+        aState:
+          type: string
+          description: A State
+          example: KS
+        bandwidth:
+          type: string
+          description: Circuit Bandwidth
+          example: DS3
+        billAccountId:
+          type: string
+          description: Billing account id
+          example: '803452443'
+        billAccountName:
+          type: string
+          description: Billing account name
+          example: IMC Technologies - Ohio
+        busOrgId:
+          type: string
+          description: Bus org ID
+          example: 1-A123
+        busOrgName:
+          type: string
+          description: Bus org name
+          example: IMC Technologies
+        component:
+          type: string
+          description: Service Component Name
+          example: Port
+        parentProduct:
+          type: string
+          description: Parent product
+          example: IP VPN
+        parentServiceId:
+          type: string
+          description: Parent service ID
+          example: '449991123'
+        product:
+          type: string
+          description: Product Name
+          example: IP VPN
+        productFamily:
+          type: string
+          description: Product family
+          example: IP
+        serviceComponentId:
+          type: string
+          description: Service component ID
+          example: '33204345'
+        serviceId:
+          type: string
+          description: Service Identifier
+          example: '449991123'
+        zAddress:
+          type: string
+          description: Z Address Line 1
+          example: 456 Center St
+        zCity:
+          type: string
+          description: Z City
+          example: Utica
+        zCountry:
+          type: string
+          description: Z Country
+          example: UNITED STATES
+        zLocationName:
+          type: string
+          description: Z Location Name - Editable by the customer in the portal.
+          example: IMC East Warehouse
+        zPostalCd:
+          type: string
+          description: Z Postal Code
+          example: '30615'
+        zRegion:
+          type: string
+          description: Z Region
+          example: North America
+        zState:
+          type: string
+          description: Z State
+          example: New York
+      description: List of inventory service items.
+    InboundTroubleTicketUpdate_updatedBy:
+      required:
+        - countryCode
+        - email
+        - name
+        - phone
+      type: object
+      properties:
+        name:
+          type: string
+          description: Contact name.
+          example: Mary T.
+        countryCode:
+          type: string
+          description: Contact phone country code.
+          example: '001'
+        phone:
+          type: string
+          description: Contact phone number
+          example: '3183214321'
+        email:
+          type: string
+          description: Contact email
+          example: Mary@Company.com
+      description: The person requesting the update of the ticket.  This info is always required and will be included as an external note on the ticket.
+    InboundTroubleTicketUpdate_ticketClose:
+      type: object
+      properties:
+        closeImmediately:
+          type: boolean
+          description: When set to <code>true</code> and the ticket is set to Auto Close, the ticket will be closed immediately. If the ticket is not set to Auto Close, an external note will be added to the ticket requesting that the ticket be closed.
+          example: false
+        turnOffAutoClose:
+          type: boolean
+          description: When set to <code>true</code> and the ticket is set to Auto Close, Auto Close will be turned off. This tag will be ignored if the ticket is NOT set to Auto Close.
+          example: true
+        turnOffAutoCloseReason:
+          type: string
+          description: Required when <code>turnOffAutoClose</code> is <code>true</code>. The reason for turning off Auto Close. This text will be added as an external note on the ticket.
+          example: The problem has returned
+      description: Ticket Closure Request
+    InboundTroubleTicketUpdate_ticketContact:
+      required:
+        - countryCode
+        - email
+        - name
+        - phone
+      type: object
+      properties:
+        name:
+          type: string
+          description: Contact name.
+          example: Mary T.
+        countryCode:
+          type: string
+          description: Contact phone country code.
+          example: '001'
+        phone:
+          type: string
+          description: Contact phone number.
+          example: '3183214321'
+        email:
+          type: string
+          description: Contact email.
+          example: Mary@Company.com
+      description: The primary customer point of contact for this ticket. If this tag is not present, the primary ticket contact will not be updated.
+    InboundTroubleTicketUpdate_secondaryTicketContact:
+      required:
+        - countryCode
+        - email
+        - name
+        - phone
+      type: object
+      properties:
+        name:
+          type: string
+          description: Contact name.
+          example: Mary T.
+        countryCode:
+          type: string
+          description: Contact phone country code.
+          example: '001'
+        phone:
+          type: string
+          description: Contact phone number
+          example: '3183214321'
+        email:
+          type: string
+          description: Contact email.
+          example: Mary@Company.com
+      description: The secondary customer point of contact for this ticket. If this tag is not present, the secondary ticket contact will not be updated.
+    InboundTroubleTicketUpdate:
+      title: InboundTroubleTicketUpdate
+      required:
+        - updatedBy
+      type: object
+      properties:
+        updatedBy:
+          $ref: '#/components/schemas/InboundTroubleTicketUpdate_updatedBy'
+        note:
+          type: string
+          description: |-
+            This is note from the customer that will be visible from the portal and will be included in the external note history in ticket notifications. The following special characters must be replaced -
+            Backspace with \b Form Feed with \f Newline with \n Carriage Return with \r Tab with \t Double Quote with \" Backslash with \\
+            This tag need not be included if an external note is not required.
+          example: Service error count has reached 10,000
+        customerTicketId:
+          type: string
+          description: Customer Ticket ID. This tag is not necessary if updates are not required.
+          example: 302711-321
+        ticketClose:
+          $ref: '#/components/schemas/InboundTroubleTicketUpdate_ticketClose'
+        dispatchAuthorization:
+          $ref: '#/components/schemas/DispatchAuthorization'
+        localContact:
+          $ref: '#/components/schemas/LocalContact'
+        testAuthorization:
+          $ref: '#/components/schemas/TestAuthorization'
+        ticketContact:
+          $ref: '#/components/schemas/InboundTroubleTicketUpdate_ticketContact'
+        secondaryTicketContact:
+          $ref: '#/components/schemas/InboundTroubleTicketUpdate_secondaryTicketContact'
+    InboundTroubleTicketEscalate_requestedBy:
+      required:
+        - countryCode
+        - email
+        - name
+        - phone
+      type: object
+      properties:
+        name:
+          type: string
+          description: Contact name.
+          example: Mary T.
+        countryCode:
+          type: string
+          description: Contact phone country code.
+          example: '001'
+        phone:
+          type: string
+          description: Contact phone number.
+          example: '3183214321'
+        email:
+          type: string
+          description: Contact email.
+          example: Mary@Company.com
+      description: The the person requesting escalation. This info is always required and will be included as an external note on the ticket.
+    InboundTroubleTicketEscalate_callbackContact:
+      required:
+        - countryCode
+        - email
+        - name
+        - phone
+      type: object
+      properties:
+        name:
+          type: string
+          description: Contact name.
+          example: Mary T.
+        countryCode:
+          type: string
+          description: Contact phone country code.
+          example: '001'
+        phone:
+          type: string
+          description: Contact phone number.
+          example: '3183214321'
+        email:
+          type: string
+          description: Contact email.
+          example: Mary@Company.com
+      description: Required if <code>callbackRequested</code> is <code>true</code>. The person to be called regarding the escalation.
+    InboundTroubleTicketEscalate:
+      title: InboundTroubleTicketEscalate
+      required:
+        - callbackRequested
+        - escalationReason
+        - requestedBy
+      type: object
+      properties:
+        escalationReason:
+          type: string
+          description: Reason that the customer is requesting an increase in the ticket escalation level. This text will be included as an external note on the ticket.
+          example: We have not received an update in over 2 hours.
+        requestedBy:
+          $ref: '#/components/schemas/InboundTroubleTicketEscalate_requestedBy'
+        callbackRequested:
+          type: boolean
+          description: When set to <code>true</code>, a manager will call back to discuss the current ticket status.
+          example: true
+        callbackContact:
+          $ref: '#/components/schemas/InboundTroubleTicketEscalate_callbackContact'
+    DismissRequestPayload_inboundPotentialTroubleDismiss_requestBy:
+      required:
+        - countryCode
+        - email
+        - name
+        - phone
+      type: object
+      properties:
+        name:
+          type: string
+          description: Contact name.
+          example: Mary T.
+        countryCode:
+          type: string
+          description: Contact phone country code.
+          example: '001'
+        phone:
+          type: string
+          description: Contact phone number.
+          example: '3183214321'
+        email:
+          type: string
+          description: Contact email.
+          example: Mary@Company.com
+      description: The the person requesting the dismiss. This info is always required.
+    DismissRequestPayload_inboundPotentialTroubleDismiss:
+      required:
+        - requestBy
+      type: object
+      properties:
+        note:
+          type: string
+          description: An optional external note that will be added to the ticket.
+          example: No trouble is being experienced; this ticket can be dismissed.
+        requestBy:
+          $ref: '#/components/schemas/DismissRequestPayload_inboundPotentialTroubleDismiss_requestBy'
+    MetadataRequestPayload_inboundTroubleTicketMetaData_requestBy:
+      required:
+        - countryCode
+        - email
+        - name
+        - phone
+      type: object
+      properties:
+        name:
+          type: string
+          description: Contact name.
+          example: Mary T.
+        countryCode:
+          type: string
+          description: Contact phone country code.
+          example: '001'
+        phone:
+          type: string
+          description: Contact phone number.
+          example: '3183214321'
+        email:
+          type: string
+          description: Contact email.
+          example: Mary@Company.com
+      description: The the person requesting the meta data. This info is always required.
+    MetadataRequestPayload_inboundTroubleTicketMetaData:
+      required:
+        - requestBy
+      type: object
+      properties:
+        telephoneNumber:
+          type: string
+          description: The Telephone Number for which the metadata will used to create a new trouble ticket. The Telephone Number must be a valid telephone number belonging to the customer. Required if <code>parentServiceId</code> is not provided.
+          example: '1234567890'
+        parentServiceId:
+          type: string
+          description: The Parent Service ID for which the metadata will used to create a new trouble ticket.  Service ID must be a Parent Service ID that is included in the Outbound Service Inventory push to the customer. Required if <code>telephoneNumber</code> is not provided.
+          example: ABCD1234
+        requestBy:
+          $ref: '#/components/schemas/MetadataRequestPayload_inboundTroubleTicketMetaData_requestBy'
+    MetadataResponsePayload_ExternalApiGetMetaResponse_symptoms:
+      type: object
+      properties:
+        value:
+          type: string
+          description: Valid trouble ticket symptom for this service ID.
+          example: Line or Circuit Down
+      description: List of valid symptoms
+    MetadataResponsePayload_ExternalApiGetMetaResponse_requiredTags:
+      type: object
+      properties:
+        value:
+          type: string
+          description: JSON tags that must be included when requesting a trouble ticket creation on this service ID/telephone number.
+          example: dispatchAuthorization
+      description: List of required JSON tags
+    MetadataResponsePayload_ExternalApiGetMetaResponse_timeZones:
+      type: object
+      properties:
+        value:
+          type: string
+          description: Valid Time Zones for use in tags that requires a time zone.
+          example: Pacific/Fiji
+      description: List of Olson Time Zone
+    MetadataResponsePayload_ExternalApiGetMetaResponse:
+      type: object
+      properties:
+        symptoms:
+          type: array
+          items:
+            $ref: '#/components/schemas/MetadataResponsePayload_ExternalApiGetMetaResponse_symptoms'
+        requiredTags:
+          type: array
+          items:
+            $ref: '#/components/schemas/MetadataResponsePayload_ExternalApiGetMetaResponse_requiredTags'
+        timeZones:
+          type: array
+          items:
+            $ref: '#/components/schemas/MetadataResponsePayload_ExternalApiGetMetaResponse_timeZones'
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - $ref: '#/components/schemas/VersionedApiResponse'
+    CreateRequestPayload_inboundTroubleTicketCreate_phoneTrouble:
+      required:
+        - troubleBetweenNumbers
+      type: object
+      properties:
+        troubleBetweenNumbers:
+          type: boolean
+          description: Indicates if trouble is experienced between two telephone numbers.
+          example: true
+        originatingTn:
+          type: string
+          description: The originating telephone number of the call. Required if <code>troubleBetweenNumbers</code> is <code>true</code>.
+          example: '3181231234'
+        terminatingTn:
+          type: string
+          description: The terminating telephone number of the call. Required if <code>troubleBetweenNumbers</code> is <code>true</code>.
+          example: '3183214321'
+      description: Required based on metadata. Indicates if trouble is experienced between two telephone numbers.
+    CreateRequestPayload_inboundTroubleTicketCreate_localContact:
+      required:
+        - lconAddress1
+        - lconCity
+        - lconCountry
+        - lconName
+        - lconPhone
+        - lconState
+        - lconZip
+      type: object
+      properties:
+        lconAddress1:
+          type: string
+          description: Local contact address 1.
+          example: 123 Main St
+        lconAddress2:
+          type: string
+          description: Local contact address 2.
+          example: Unit 301
+        lconCity:
+          type: string
+          description: Local contact city.
+          example: Broomfield
+        lconState:
+          type: string
+          description: Local contact state.
+          example: CO
+        lconCountry:
+          type: string
+          description: Local contact country.
+          example: USA
+        lconZip:
+          type: string
+          description: Local contact zip code.
+          example: '80021'
+        lconName:
+          type: string
+          description: Local contact name.
+          example: Dave W.
+        lconPhone:
+          type: string
+          description: Local contact phone number.
+          example: '3181231234'
+        lconEmail:
+          type: string
+          description: Local contact email.
+          example: Dave.Ware@xyz.com
+      description: Required when dispatch is allowed.
+    CreateRequestPayload_inboundTroubleTicketCreate:
+      required:
+        - symptom
+      type: object
+      properties:
+        telephoneNumber:
+          type: string
+          description: The Telephone Number which the Inbound service will use to create a new trouble ticket. The Telephone Number must be a valid telephone number belonging to the customer. <code>telephoneNumber</code> must be <code>null</code> if customer is using <code>parentServiceId</code> to create the ticket.
+          example: '1234567890'
+        parentServiceId:
+          type: string
+          description: Parent service ID of the service to be ticketed. The parent service ID must be from the Outbound Inventory Data that is sent to the customer on a daily basis. <code>parentServiceId</code> must be <code>null</code> if customer is utilizing <code>telephoneNumber</code> to create the ticket.
+          example: ABCD1234
+        symptom:
+          type: string
+          description: Symptom being reported. This symptom must be from metadata sent to the customer on the Get Metadata call for the parent service ID.
+          example: Line or Circuit Down
+        note:
+          type: string
+          description: This is a note from the customer that will be visible from the portal and will be included in the external note history in ticket notifications. Please replace - Backspace with \b Form Feed with \f Newline with \n Carriage Return with \r Tab with \t Double Quote with \" Backslash with \\
+          example: Service error count has reached 10,000
+        customerTicketId:
+          type: string
+          description: Customer ticket ID.
+          example: 302711-321
+        phoneTrouble:
+          $ref: '#/components/schemas/CreateRequestPayload_inboundTroubleTicketCreate_phoneTrouble'
+        ticketContact:
+          $ref: '#/components/schemas/TicketContact'
+        secondaryTicketContact:
+          $ref: '#/components/schemas/TicketContact'
+        dispatchAuthorization:
+          $ref: '#/components/schemas/DispatchAuthorization'
+        localContact:
+          $ref: '#/components/schemas/CreateRequestPayload_inboundTroubleTicketCreate_localContact'
+        testAuthorization:
+          $ref: '#/components/schemas/TestAuthorization'
+        localEquipmentValidated:
+          type: boolean
+          description: REQUIRED BASED ON METADATA - If the local equipment has been validated.
+          example: true
+        troubleTime:
+          $ref: '#/components/schemas/TroubleTime'
+    ConvertRequestPayload_inboundConvertPotentialTroubleToCustomerTrouble:
+      required:
+        - parentServiceId
+        - symptom
+      type: object
+      properties:
+        parentServiceId:
+          type: string
+          description: Parent service ID of the service to be ticketed. The parent service ID must be from the Outbound Inventory Data that is sent to the customer on a daily basis. The parent service ID should be same as which is present on the ticket that needs to be converted from potential trouble to customer trouble.
+          example: ABCD1234
+        symptom:
+          type: string
+          description: Symptom being reported. This symptom must be from metadata sent to the customer on the Get Metadata call for the parent service ID.
+          example: Line or Circuit Down
+        note:
+          type: string
+          description: This is a note from the customer that will be visible from the portal and will be included in the external note history in ticket notifications. Please replace - Backspace with \b Form Feed with \f Newline with \n Carriage Return with \r Tab with \t Double Quote with \" Backslash with \\
+          example: Service error count has reached 10,000
+        customerTicketId:
+          type: string
+          description: The customer's ticket ID associated with this trouble.
+          example: 302711-321
+        phoneTrouble:
+          $ref: '#/components/schemas/CreateRequestPayload_inboundTroubleTicketCreate_phoneTrouble'
+        ticketContact:
+          $ref: '#/components/schemas/TicketContact'
+        secondaryTicketContact:
+          $ref: '#/components/schemas/TicketContact'
+        dispatchAuthorization:
+          $ref: '#/components/schemas/DispatchAuthorization'
+        localContact:
+          $ref: '#/components/schemas/CreateRequestPayload_inboundTroubleTicketCreate_localContact'
+        testAuthorization:
+          $ref: '#/components/schemas/TestAuthorization'
+        localEquipmentValidated:
+          type: boolean
+          description: Required based on metadata. If the local equipment has been validated.
+          example: true
+        troubleTime:
+          $ref: '#/components/schemas/TroubleTime'
+    CreateConfigurationRequestPayload_inboundConfigurationTicketCreate:
+      required:
+        - parentServiceId
+        - symptom
+      type: object
+      properties:
+        parentServiceId:
+          type: string
+          description: Parent service ID of the service to be ticketed. The parent service ID must be from the Outbound Inventory Data that is sent to the customer on a daily basis.
+          example: ABCD1234
+        symptom:
+          type: string
+          description: Symptom being reported. This symptom must be from metadata sent to the customer on the Get MACD Metadata call for the parent service ID.
+          example: Add Subnet
+        note:
+          type: string
+          description: This is a note from the customer that will be visible from the portal and will be included in the external note history in ticket notifications.  Please replace - Backspace with \b Form Feed with \f Newline with \n Carriage Return with \r Tab with \t Double Quote with \" Backslash with \\
+          example: Need to Move to new location
+        customerTicketId:
+          type: string
+          description: Customer ticket ID.
+          example: 302711-321
+        ticketContact:
+          $ref: '#/components/schemas/TicketContact'
+    ExternalApiGetNotificationDetailResponse_ExternalApiGetNotificationDetailResponse_dataException:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+          description: Error message details
+      description: Describes an exception that occurred within Lumen's service.
+    ExternalApiGetNotificationDetailResponse_ExternalApiGetNotificationDetailResponse:
+      type: object
+      properties:
+        ticket:
+          $ref: '#/components/schemas/outboundTroubleTicketNotificationsV3'
+        change:
+          $ref: '#/components/schemas/outboundScheduledMaintenanceNotificationsV3'
+        dataException:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExternalApiGetNotificationDetailResponse_ExternalApiGetNotificationDetailResponse_dataException'
+    ExternalApiGetNotificationSummaryResponse_ExternalApiGetNotificationSummaryResponse:
+      type: object
+      properties:
+        searchCriteria:
+          type: string
+          description: The criteria used to get notification summary.
+          example: createdBefore=2023-10-10T00:00:01
+        totalRecords:
+          type: integer
+          description: The total number of notifications matching the specified criteria.
+          example: 1003
+        start:
+          type: integer
+          description: The specified start parameter.
+        notificationSummary:
+          type: array
+          description: The summary level notification results based on the specified criteria.
+          items:
+            $ref: '#/components/schemas/NotificationSummary'
+        dataException:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExternalApiGetNotificationDetailResponse_ExternalApiGetNotificationDetailResponse_dataException'
+    ExternalTicketableInventoryResponse_externalTicketableInventoryResponse_responseHeader:
+      type: object
+      properties:
+        searchCriteria:
+          type: string
+          description: The criteria used to get ticketable inventory.
+          example: query parameter
+        total:
+          type: integer
+          description: The total number of inventory records matching the specified criteria.
+          example: 10000
+        start:
+          type: integer
+          description: The start index used to paginate the results.
+          example: 10000
+        end:
+          type: integer
+          description: The end index used to paginate the results.
+          example: 10000
+        createdTime:
+          type: string
+          description: The time the inventory record was generated/refreshed in ISO8601 format.
+          format: date-time
+          example: '2023-10-26T07:15:43Z'
+    ExternalTicketableInventoryResponse_externalTicketableInventoryResponse_serviceInventory:
+      type: object
+      properties:
+        aAddress:
+          type: string
+          description: A Address Line
+          example: 123 Main St
+        aCity:
+          type: string
+          description: A City
+          example: Utica
+        aCountry:
+          type: string
+          description: A Country
+          example: United States
+        aLocationName:
+          type: string
+          description: A Location Name - Editable by the customer in the portal.
+          example: IMC Headquarters
+        aPostalCd:
+          type: string
+          description: A Postal Code
+          example: '60615'
+        aRegion:
+          type: string
+          description: A Region
+          example: EMEA
+        aState:
+          type: string
+          description: A State
+          example: KS
+        bandwidth:
+          type: string
+          description: Circuit Bandwidth
+          example: DS3
+        billAccountId:
+          type: string
+          description: Billing account id
+          example: '803452443'
+        billAccountName:
+          type: string
+          description: Billing account name
+          example: IMC Technologies - Ohio
+        busOrgId:
+          type: string
+          description: Bus org ID
+          example: 1-A123
+        busOrgName:
+          type: string
+          description: Bus org name
+          example: IMC Technologies
+        component:
+          type: string
+          description: Service Component Name
+          example: Port
+        parentProduct:
+          type: string
+          description: Parent product
+          example: IP VPN
+        parentServiceId:
+          type: string
+          description: Parent service ID
+          example: '449991123'
+        product:
+          type: string
+          description: Product Name
+          example: IP VPN
+        productFamily:
+          type: string
+          description: Product family
+          example: IP
+        serviceComponentId:
+          type: string
+          description: Service component ID
+          example: '33204345'
+        serviceId:
+          type: string
+          description: Service Identifier
+          example: '449991123'
+        zAddress:
+          type: string
+          description: Z Address Line 1
+          example: 456 Center St
+        zCity:
+          type: string
+          description: Z City
+          example: Utica
+        zCountry:
+          type: string
+          description: Z Country
+          example: UNITED STATES
+        zLocationName:
+          type: string
+          description: Z Location Name - Editable by the customer in the portal.
+          example: IMC East Warehouse
+        zPostalCd:
+          type: string
+          description: Z Postal Code
+          example: '30615'
+        zRegion:
+          type: string
+          description: Z Region
+          example: North America
+        zState:
+          type: string
+          description: Z State
+          example: New York
+      description: List of inventory service items.
+    ExternalTicketableInventoryResponse_externalTicketableInventoryResponse:
+      properties:
+        responseHeader:
+          $ref: '#/components/schemas/ExternalTicketableInventoryResponse_externalTicketableInventoryResponse_responseHeader'
+        serviceInventory:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExternalTicketableInventoryResponse_externalTicketableInventoryResponse_serviceInventory'
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - $ref: '#/components/schemas/VersionedApiResponse'
+    TicketApiResponsePayload_externalApiResponse:
+      properties:
+        ticket:
+          type: string
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - $ref: '#/components/schemas/VersionedApiResponse'
+    ApiResponse_dataException:
+      type: object
+      properties:
+        code:
+          type: string
+        detail:
+          type: string
+          description: Error message details.
+          example: Error message details.
+      description: Describes an exception that occurred within Lumen's service.
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://api-test.lumen.com/oauth/v2/token
+          scopes: {}

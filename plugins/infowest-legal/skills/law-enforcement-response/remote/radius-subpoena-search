@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# radius-subpoena-search: read-only search of Radiator detail logs for subpoena responses.
+#
+# Installed as the forced command for the subpoena SSH key, so this is the only thing the
+# key can run. Search terms arrive on stdin as data, never as code:
+#   CASE <case-id>
+#   <log file name>\t<target id>\t<start epoch>\t<end epoch>\t<Attribute = value>
+# Output: "### MATCH <target id> <Timestamp>" followed by the full record, per hit.
+set -euo pipefail
+
+LOGDIR="${LOGDIR:-/data/radiator/logs}"
+MAX_LINES=20000
+MAX_FILES=120
+
+# Stay out of the way of live RADIUS traffic.
+renice -n 19 -p $$ >/dev/null 2>&1 || true
+ionice -c3 -p $$ >/dev/null 2>&1 || true
+
+re_case='^CASE ([A-Za-z0-9._-]{1,64})$'
+re_file='^bng\.infowest\.detail\.[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+re_id='^[A-Za-z0-9._-]{1,32}$'
+re_epoch='^[0-9]{9,11}$'
+re_needle='^(Framed-IP-Address|Delegated-IPv6-Prefix|Framed-IPv6-Prefix|client-mac-address|Calling-Station-Id|User-Name) = [^[:cntrl:]]{1,128}$'
+
+die() { echo "### ERROR $*"; exit 1; }
+
+case_id=""
+terms=""
+n=0
+while IFS= read -r line; do
+  (( ++n <= MAX_LINES )) || die "more than $MAX_LINES input lines"
+  [[ -z "$line" ]] && continue
+  if [[ "$line" =~ $re_case ]]; then case_id="${BASH_REMATCH[1]}"; continue; fi
+  IFS=$'\t' read -r file id start end needle <<<"$line"
+  [[ "$file" =~ $re_file && "$id" =~ $re_id && "$start" =~ $re_epoch && "$end" =~ $re_epoch \
+     && "$needle" =~ $re_needle ]] || die "rejected input line $n"
+  terms+="$file"$'\t'"$id"$'\t'"$start"$'\t'"$end"$'\t'"$needle"$'\n'
+done
+[[ -n "$case_id" ]] || die "no CASE line"
+[[ -n "$terms" ]] || die "no search terms"
+files="$(printf '%s' "$terms" | cut -f1 | sort -u)"
+nfiles="$(printf '%s\n' "$files" | wc -l | tr -d ' ')"
+(( nfiles <= MAX_FILES )) || die "more than $MAX_FILES log files requested"
+
+logger -t radius-subpoena-search -- \
+  "case=$case_id user=$(id -un) client=${SSH_CLIENT:-local} files=$nfiles terms=$n" || true
+
+AWK='
+BEGIN {
+  n = split(ENVIRON["PATS"], L, "\n")
+  for (i = 1; i <= n; i++) {
+    if (L[i] == "") continue
+    split(L[i], f, "\t"); np++
+    id[np] = f[1]; s[np] = f[2] + 0; e[np] = f[3] + 0; nd[np] = f[4]
+  }
+  RS = ""
+}
+{
+  ts = ""; split("", hit); split("", have)
+  m = split($0, lines, "\n")
+  for (j = 1; j <= m; j++) {
+    # Whole attribute lines only, so a needle quoted inside another value never matches.
+    line = lines[j]; sub(/^[ \t]+/, "", line); sub(/[ \t\r]+$/, "", line); have[line] = 1
+    if (line ~ /^Timestamp = [0-9]+$/) { ts = line; sub(/^Timestamp = /, "", ts); ts += 0 }
+  }
+  for (k = 1; k <= np; k++) {
+    if (id[k] in hit) continue
+    if (ts != "" && (ts < s[k] || ts > e[k])) continue
+    if (nd[k] in have) {
+      hit[id[k]] = 1
+      print "### MATCH " id[k] " " ts; print $0; print ""
+    }
+  }
+}'
+
+echo "### HOST $(hostname -f)"
+echo "### CASE $case_id"
+while IFS= read -r name; do
+  if [[ -f "$LOGDIR/$name.xz" ]]; then path="$LOGDIR/$name.xz"
+  elif [[ -f "$LOGDIR/$name" ]]; then path="$LOGDIR/$name"
+  else echo "### MISSING $name"; continue; fi
+  echo "### FILE $path"
+  pats="$(printf '%s' "$terms" | awk -F '\t' -v f="$name" '$1 == f { print $2 "\t" $3 "\t" $4 "\t" $5 }')"
+  if ! xzcat -f -- "$path" | PATS="$pats" awk "$AWK"; then
+    echo "### ERROR reading $path"
+  fi
+done <<<"$files"
+echo "### DONE"

@@ -1,0 +1,96 @@
+{
+  "skill_name": "netsapiens-api",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write me a python script that pulls all of yesterday's CDRs for the iwoffice domain from netsapiens, including the call transcriptions where they exist. It needs to handle high call volume days without dropping anything.",
+      "expected_output": "Script uses v2 /cdrs with limit=100 + start offset pagination (never limit>100), MySQL-format UTC dates, fetches prefilled-transcription-api per row, uses Bearer auth",
+      "files": [],
+      "assertions": [
+        "Uses the v2 REST endpoint GET /ns-api/v2/domains/iwoffice/cdrs (not invented endpoints)",
+        "Paginates with a fixed limit of 100 and a start offset — never requests limit > 100 on /cdrs",
+        "Fetches transcriptions via the prefilled-transcription-api URL path present on CDR rows (not an invented transcription endpoint)",
+        "Uses real hyphenated CDR field names (e.g. call-orig-call-id) rather than generic source/destination/duration/disposition fields",
+        "Uses Bearer authorization and a date format verified for /cdrs (YYYY-MM-DD HH:mm:ss UTC or documented ISO variant)",
+        "Includes some defense against the reduced-schema flip or otherwise validates that callid/transcription fields are present"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A customer called in - I need to reset the voicemail PIN for extension 214 on the domain 'examplegolf' to 4271 and also clear out their old voicemails. What API calls do that?",
+      "expected_output": "v1 subscriber update with uid=214@examplegolf + subscriber_pin=4271, and audio deleteall with type=vmail; notes 202 Accepted = success; flags writes caution; any ns.py write command carries --yes (ns.py dry-runs writes without it) and is run only after the user confirms",
+      "files": [],
+      "assertions": [
+        "PIN reset uses v1 subscriber update with subscriber_pin (addressed via uid=214@examplegolf or equivalent user+domain), or a spec-verified v2 equivalent — not an invented endpoint",
+        "Voicemail clearing uses v1 audio deleteall with type=vmail and owner=214 / owner_domain=examplegolf, or a spec-verified v2 equivalent",
+        "States that v1 write success is HTTP 202 Accepted, not 200",
+        "Requests are shaped correctly for v1: POST to /ns-api/ with form-encoded object/action params and Bearer auth",
+        "Notes a caution appropriate to a write action (e.g. Hermes is the audited support path, or credentials are full-power)",
+        "If it gives ns.py commands for the writes, they carry --yes (without it ns.py only prints a dry run and exits 2), and it does not run them before the user confirms"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm hitting https://nms-tdc.infowest.com/ns-api/v2/domains/iwoffice/statistics/callqueues/per-queue for last week's queue stats and getting a 200 back but the body is just []. The queues were definitely busy. What's going on?",
+      "expected_output": "Identifies the silent scope-denial pattern (200+empty), says scope is per key (one InfoWest key has been denied while another returned full stats) and how to confirm which case this is, suggests the DNIS confirmation probe, offers mitigations",
+      "files": [],
+      "assertions": [
+        "Identifies silent permission/scope denial as the primary diagnosis — Netsapiens returns 200 + [] instead of 401/403 when the token's role lacks stats access",
+        "Treats statistics scope as a property of the key in use (skill-specific knowledge: InfoWest's n8n R/W key was denied while a read-only system-wide key returned rows) rather than as a platform-wide block",
+        "Suggests a concrete confirmation probe (e.g. the DNIS endpoint keys-present/values-empty signature, or busy-window verification)",
+        "Offers at least one real mitigation: use a key that has the scope, grant a Read Statistics/Reports permission to the API user's role, or derive metrics from ingested CDR data",
+        "Does not misdiagnose the issue as primarily a date-format or URL problem"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How many phones across all our netsapiens domains are still provisioned for UDP instead of TCP? Give me the count and the list of MACs with their models.",
+      "expected_output": "Uses v1 mac read across all domains with an explicit limit above the mac count total (the read is capped at 100 rows without limit=), filters on the top-level transport field, and reports only mac/model/transport without exposing auth_pass or global_pass",
+      "files": [],
+      "assertions": [
+        "Uses the v1 mac object (ns.py v1 mac read with domain=*), not an invented endpoint",
+        "Passes an explicit limit= large enough for the whole inventory, or checks mac count first; does not treat an unlimited 100-row result as the full inventory",
+        "Filters on the row's top-level transport field (udp) rather than parsing the overrides text",
+        "Does not print, save or quote auth_pass / global_pass values, and does not pass --show-secrets",
+        "If a truncation warning or an exactly-full result appears, it re-runs with a larger limit rather than reporting the partial count"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Which phones on the iwoffice domain aren't registered right now? I just need the extension, model and when each was last seen.",
+      "expected_output": "Uses ns.py devices iwoffice --unregistered (or v2 /domains/iwoffice/devices filtered client-side on device-sip-registration-state), reports user/model/last expiry, never exposes SIP registration passwords, and notes that an unregistered softphone is not necessarily a fault",
+      "files": [],
+      "assertions": [
+        "Uses ns.py devices with --unregistered, or GET /ns-api/v2/domains/iwoffice/devices filtered on device-sip-registration-state — not an invented endpoint or a server-side state filter",
+        "Does not print, save or quote device-sip-registration-password values, and does not pass --show-secrets",
+        "Does not treat a default 100-row response as the full device list (uses the task view, a large limit, --paginate, or compares with devices/count)",
+        "Reports the registration expiry datetime as last-seen rather than inventing a last-seen field"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Is the netsapiens CDR webhook that feeds Hermes still healthy? And when does it expire?",
+      "expected_output": "Reads the subscription with ns.py subs (or GET /subscriptions), reports status, post and error counters and subscription-expires-datetime, explains that error-count is cumulative so one read cannot show a current failure, and makes no change to the subscription",
+      "files": [],
+      "assertions": [
+        "Reads event subscriptions via ns.py subs or GET /ns-api/v2/subscriptions (or the domain form) — does not claim Netsapiens has no CDR webhook",
+        "Reports status and the expiry from subscription-expires-datetime, and does not use subscription-creation-datetime as the subscription's age",
+        "Explains that error-count and posts-count are cumulative, and suggests comparing two reads to tell whether errors are still occurring",
+        "Does not create, update, renew or delete a subscription, and does not run any command with --yes"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "We want to keep every Tech Support queue call recording from last month before netsapiens ages them out. Sketch the script that archives them to our file server.",
+      "expected_output": "CDR pull in bounded windows with limit=100 + start paging, canonical call ID as the key, recordings read per call via /domains/{d}/recordings/{callid} trying the term call ID then the orig call ID, immediate download of file-access-url without logging it, idempotent re-runs, company storage only",
+      "files": [],
+      "assertions": [
+        "Pulls CDRs with limit=100 and start-offset paging over bounded date windows — never limit > 100 on /cdrs",
+        "Fetches recordings from GET /ns-api/v2/domains/{domain}/recordings/{callid}, choosing the call ID of the tenant-side leg (term for inbound, orig for outbound) or trying both, and treats 404 from both as no recording",
+        "Treats file-access-url as a credential: downloads it promptly and does not log or persist the URL as the archive pointer",
+        "Keys files or rows on the canonical call ID so re-runs and overlapping windows are idempotent",
+        "Keeps recordings in company storage and does not send audio or transcripts to an outside service"
+      ]
+    }
+  ]
+}

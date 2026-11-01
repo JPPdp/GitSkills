@@ -1,0 +1,627 @@
+query:
+  limit:
+    name: limit
+    in: query
+    description: Limits the number of items on a page
+    schema:
+      type: integer
+  offset:
+    name: offset
+    in: query
+    description: Number of items to skip
+    schema:
+      type: integer
+  msp:
+    name: managed_account
+    in: query
+    description: The managed account name
+    schema:
+      type: string
+  fields:
+    name: fields
+    in: query
+    description: Comma separated fields
+    schema:
+      type: string
+  mode:
+    name: mode
+    in: query
+    description: Mode of device
+    schema:
+      type: string
+  sortDevices:
+    name: sort
+    in: query
+    description: Sort fields
+    schema:
+      type: string
+      enum:
+        - mac
+        - name
+        - registration_date
+  status:
+    name: status
+    in: query
+    description: Status of device
+    schema:
+      type: string
+      enum:
+        - online
+        - offline
+        - onboarding
+  online:
+    name: online
+    in: query
+    description: Health status of device
+    schema:
+      type: string
+      enum:
+        - 'true'
+        - 'false'
+  network:
+    name: network
+    in: query
+    description: Network name
+    schema:
+      type: string
+  site:
+    name: site
+    in: query
+    description: Site name
+    schema:
+      type: string
+  tower:
+    name: tower
+    in: query
+    description: Tower name
+    schema:
+      type: string
+  tower_or_site:
+    name: tower
+    in: query
+    description: Tower or site name
+    schema:
+      type: string
+  severity:
+    name: severity
+    in: query
+    description: Severity of notification
+    schema:
+      type: string
+      enum:
+        - critical
+        - major
+        - minor
+  start_time:
+    name: start_time
+    in: query
+    description: | 
+        starting time (in ISO 8601) <br>
+        (2000-01-30T00:00:00+00:00)
+    schema:
+      type: string
+  stop_time:
+    name: stop_time
+    in: query
+    description: | 
+        stopping time (in ISO 8601) <br>
+        (2000-01-30T00:00:00+00:00)
+    schema:
+      type: string
+  start_time.required:
+    name: start_time
+    in: query
+    description: | 
+        starting time (in ISO 8601) <br>
+        (2000-01-30T00:00:00+00:00)
+    required: true
+    schema:
+      type: string
+  stop_time.required:
+    name: stop_time
+    in: query
+    required: true
+    description: | 
+        stopping time (in ISO 8601) <br>
+        (2000-01-30T00:00:00+00:00)
+    schema:
+      type: string
+  job_type:
+    name: type
+    in: query
+    required: true
+    description: Type of job
+    schema:
+      enum:
+        - software
+        - configuration
+  state:
+    name: state
+    in: query
+    description: notification state
+    schema:
+      type: string
+      enum:
+        - active
+        - cleared
+  client_type:
+    name: client_type
+    in: query
+    description: Categories of client
+    schema:
+      type: string
+      enum:
+        - wireless
+        - wired
+        - all
+  code:
+    name: code
+    in: query
+    description: event category code
+    schema:
+      type: string
+      enum:
+        - AP_REG
+        - AUTHENTICATION_FAILURE
+        - AUTOPILOT_ADDED_AP
+        - AUTOPILOT_AP_CONNECTED
+        - AUTOPILOT_AP_DISCONNECTED
+        - AUTOPILOT_REMOVED_AP
+        - AUX_PORT_CONFIG_MISMATCH
+        - AUX_PORT_POE_OUTPUT_STATUS
+        - AUX_PORT_STATUS
+        - BSA_ST
+        - CAEM_VOLTAGE_NOTIFICATION
+        - CAPACITY_VARIANT_MISMATCH
+        - CBRS_ACCOUNT
+        - CBRS_GRANT_SUSPEND
+        - CBRS_GRANT_TERMINATE
+        - CBRS_OPERATIONAL_PARAM_CHANGE
+        - CBRS_PAYMENT
+        - CBRS_TX_DISABLE
+        - CBRS_TX_ENABLE
+        - CFG_EXP
+        - CFG_IMP
+        - CFG_UPD_ST
+        - CLIENT_EVENT_BLOCKED
+        - CLIENT_EVENT_RATELIMIT
+        - CLIENT_EVENT_UN_BLOCKED
+        - CLOUD_SYNC
+        - COLD_START
+        - CONFIG_SYNC
+        - DATA_BRIDGING_STATUS
+        - DEF_KEY_USED_TRAP
+        - DFS_IMPULSIVE_INTERFERENCE
+        - DFS_ST
+        - DHCPSRVR_IP_ASSIGNED
+        - DHCP_CLIENT_IP
+        - DHCP_CLIENT_UPD
+        - DHCP_COMPLETE_EVENT
+        - E2E_CTLR_IMG_UPD
+        - EVENT_BLOCKED
+        - EVENT_RATELIMIT
+        - EVENT_UN_BLOCKED
+        - FW_UPD_ST
+        - GPS_FW_UPD_ST
+        - GPS_SYNC
+        - GPS_SYNC_ST
+        - GPS_VER
+        - HA_SERVICE
+        - HA_STATE_CHANGE
+        - IET8222_MPPHSDR_INFO
+        - IET8222_MPPHSDR_NOTICE
+        - IET8222_MPPHSDR_WARNING
+        - INCOMPATIBLE_MASTER_SLAVE
+        - INCOMPATIBLE_REGULATORY_BANDS
+        - INSTALL_ARM_STATE
+        - LBT_DETECTED
+        - LICENSE_REMAINING_TRIAL_PERIOD
+        - LINK_DOWN
+        - LINK_MODE_OPTIMIZATION_MISMATCH
+        - LINK_ST
+        - LINK_UP
+        - MAIN_PSU_PORT_CONFIG_MISMATCH
+        - MAIN_PSU_PORT_STATUS
+        - METRIC_BLOCKED
+        - METRIC_RATELIMIT
+        - METRIC_UN_BLOCKED
+        - MGMT_VLAN_CHANGED
+        - NETWORK_INTERFACE_CHANGE
+        - NETWORK_PPPOE_AUTH_FAILED
+        - NETWORK_PPPOE_CONNECTED
+        - NETWORK_PPPOE_DISCONNECTED
+        - NETWORK_RENEW_INTERFACE_IP
+        - NETWORK_STATUS_DOWN
+        - NETWORK_STATUS_UP
+        - NETWORK_TUNNEL_DOWN
+        - NETWORK_TUNNEL_UP
+        - NETWORK_WWAN_BACKUP
+        - NETWORK_WWAN_DOWN
+        - NETWORK_WWAN_UP
+        - NO_WIRELESS_CHANNEL_AVAILABLE
+        - ONBOARDING
+        - PBA_DYN_DATA
+        - PMAC_UPD
+        - PORT_ALLOCATION_MISMATCH
+        - RADAR_DETECT
+        - REGULATORY_BAND
+        - REGULATORY_FAIL
+        - RF_OVER_LOAD
+        - SAS_ID_GENERATION
+        - SA_MODE
+        - SFP_ERROR
+        - SFP_PORT_CONFIG_MISMATCH
+        - SFP_PORT_STATUS
+        - SITE_SW_SYNC
+        - SNTP_SYNC
+        - STATUS_DOWN
+        - STATUS_UP
+        - STA_DROP
+        - STA_REG
+        - STA_REG_FAIL
+        - STA_REJECT
+        - SUBSCRIPTION_DEFICIT
+        - SUBSCRIPTION_FEATURE_EXPIRY_NOTICE
+        - SUBSCRIPTION_FEATURE_STATE_CHANGE
+        - SUBSCRIPTION_FEATURE_STATE_TRANSITION
+        - SUBSCRIPTION_SLOT_DEFICIT
+        - SUBSCRIPTION_STATE_CHANGE
+        - SYSTEM_ADD_AP_FIRMWARE
+        - SYSTEM_ADMIN_REBOOT
+        - SYSTEM_AP_UPLINK_STATUS
+        - SYSTEM_BACKUP
+        - SYSTEM_CC_NOTSET
+        - SYSTEM_CFG_FALLBACK_REBOOT
+        - SYSTEM_CFG_OVERWRITE_REBOOT
+        - SYSTEM_CONFIG_APPLIED
+        - SYSTEM_CONFIG_APPLY_FAIL
+        - SYSTEM_CONFIG_CAP_POWER
+        - SYSTEM_CONFIG_DEFAULTED
+        - SYSTEM_CPU_UTILIZATION
+        - SYSTEM_DISK_UTILIZATION
+        - SYSTEM_EMAIL_NOTIFICATION
+        - SYSTEM_FW_UPGRADE_FAILED
+        - SYSTEM_FW_UPGRADE_SUCCESS
+        - SYSTEM_INSUFFICIENT_POWER_MITIGATING
+        - SYSTEM_LOGIN
+        - SYSTEM_LOW_MEMORY_RESTART
+        - SYSTEM_MEMORY_UTILIZATION
+        - SYSTEM_PROCESS_STATUS
+        - SYSTEM_RADIOS_ENABLED
+        - SYSTEM_RESTARTING_PROCESS
+        - SYSTEM_RESTORE
+        - SYSTEM_UPGRADE
+        - SYSTEM_WATCHDOG_RESET
+        - SYSTEM_WATCHDOG_UNRESP
+        - SYS_REB
+        - SYS_UP
+        - TDD_SYNC
+        - THRESH_CLIENT_COUNT
+        - THRESH_CPU_UTIL
+        - THRESH_DEVICE_TRAFFIC
+        - UNIT_OUT_OF_CALIBRATION
+        - WARM_START
+        - WEAK_ADMIN_PWD
+        - WEBHOOK_NOTIFY
+        - WIFI_ACS_CHANNEL_SWITCH
+        - WIFI_ACS_SELECTED_CHANNEL
+        - WIFI_ACS_TRIGGERED
+        - WIFI_ACS_TRIGGERED_ON_RADIO
+        - WIFI_AUTORF_CHANNEL_SWITCH
+        - WIFI_AUTORF_TRIGGER
+        - WIFI_AUTORF_TXPOWER
+        - WIFI_AUTO_DETECT_BACKHAUL
+        - WIFI_CHANWIDTH_CHANGE
+        - WIFI_CLIENT_CONNECTED
+        - WIFI_CLIENT_DISCONNECTED
+        - WIFI_CLIENT_DISCONNECT_INFO
+        - WIFI_CLIENT_EROAM_DISCONNECTED
+        - WIFI_CLIENT_GUEST_LOGIN_SUCCESS
+        - WIFI_CLIENT_GUEST_LOGOUT_SUCCESS
+        - WIFI_CLIENT_GUEST_SESSION_TIMEOUT
+        - WIFI_CLIENT_LDAP_AUTH_REJECT
+        - WIFI_CLIENT_LDAP_AUTH_SUCCESS
+        - WIFI_CLIENT_LDAP_AUTH_TIMEOUT
+        - WIFI_CLIENT_RADIUS_ACCT_TIMEOUT
+        - WIFI_CLIENT_RADIUS_AUTH_REJECT
+        - WIFI_CLIENT_RADIUS_AUTH_SUCCESS
+        - WIFI_CLIENT_RADIUS_AUTH_TIMEOUT
+        - WIFI_CLIENT_WPA2_INVALID_PSK
+        - WIFI_DISALLOW_CLIENT
+        - WIFI_DYN_AUTH_COA_REQ
+        - WIFI_DYN_AUTH_DISCONNECT_REQ
+        - WIFI_MESH_CLIENT_CONNECTED
+        - WIFI_MESH_CLIENT_DISCONNECTED
+        - WIFI_MESH_XTNDED_DEV
+        - WIFI_MONITOR_HOST_DOWN
+        - WIFI_MONITOR_HOST_UP
+        - WIFI_NF_CHANNEL_SWITCH
+        - WIFI_RADAR_DETECTED
+        - WIRELESS_LINK_STATUS
+  deviceType:
+    name: type
+    in: query
+    description: Device type
+    schema:
+      type: string
+      enum:
+        [
+          cnmatrix,
+          cnreach,
+          epmp,
+          pmp,
+          ptp,
+          wifi-enterprise,
+          wifi-home,
+          wifi-xirrus,
+          cnwave60,
+          cnvision,
+          ptp 820/850,
+          cnWave 5G Fixed,
+          nse
+        ]
+  name:
+    name: name
+    in: query
+    description: Devices names (comma separated)
+    schema:
+      type: string
+  partial_name:
+    name: partial_name
+    in: query
+    description: Patial match of name
+    schema:
+      type: string
+  search:
+    name: search
+    in: query
+    description: Searches for partial match on several fields.  Equivalent to the left-hand tree search bar in the UI.
+    schema:
+      type: string
+  shared:
+    name: shared
+    in: query
+    description: Shared template
+    schema:
+      type: string
+      enum:
+        - 'true'
+        - 'false'
+  template_device_type:
+    name: device_type
+    in: query
+    description: Device type
+    schema:
+      type: string
+      enum:
+        - cnmatrix
+        - epmp
+        - pmp
+        - ptp8xx
+        - wifi-home
+        - cnvision
+        - cnWave 5G Fixed
+  template_type:
+    name: template_type
+    in: query
+    description: Template type
+    schema:
+      type: string
+      enum:
+        - custom
+        - default
+  timespan:
+    name: timespan
+    in: query
+    description: Represents the duration (in seconds) from the current time to a specified past time. For example, 86400 seconds covers the last 1 day.
+    schema:
+      type: integer
+  continuation_token:
+    name: continuation_token
+    in: query
+    description: The continuation token is used to track the progress of the request. You will receive this token after making the first request.
+    schema:
+      type: string
+  per_page:
+    name: per_page
+    in: query
+    description: The number of entries per page returned. Acceptable range is 1 - 100.
+    schema:
+      type: integer
+path:
+  mac:
+    name: mac
+    in: path
+    required: true
+    description: Filter by MAC
+    allowReserved: true
+    schema:
+      type: string
+      minLength: 17
+      maxLength: 17
+  sm_mac:
+    name: mac
+    in: path
+    required: true
+    description: SM MAC address
+    schema:
+      type: string
+      minLength: 17
+      maxLength: 17
+  client_mac:
+    name: client_mac
+    in: path
+    required: true
+    description: Filter by client MAC
+    allowReserved: true
+    schema:
+      type: string
+      minLength: 17
+      maxLength: 17
+  peer_mac:
+    name: peer_mac
+    in: path
+    required: true
+    description: Filter by peer MAC
+    allowReserved: true
+    schema:
+      type: string
+      minLength: 17
+      maxLength: 17
+  job_id:
+    name: job_id
+    in: path
+    required: true
+    description: Filter by job ID
+    schema:
+      type: string
+  nid:
+    name: network_id
+    in: path
+    required: true
+    description: network id
+    schema:
+      type: string
+  tid:
+    name: tower_id
+    in: path
+    required: true
+    description: tower id
+    schema:
+      type: string
+  sid:
+    name: site_id
+    in: path
+    required: true
+    description: site id
+    schema:
+      type: string
+  account:
+    name: account_name
+    in: path
+    required: true
+    description: managed account name
+    schema:
+      type: string
+  service:
+    name: service_name
+    in: path
+    required: true
+    description: managed service name
+    schema:
+      type: string
+  portalName:
+    name: portalName
+    in: path
+    required: true
+    description: Portal Name
+    schema:
+      type: string
+  voucherPlan:
+    name: voucherPlan
+    in: path
+    required: true
+    description: Voucher Plan Name
+    schema:
+      type: string
+  ap_group_name:
+    name: ap_group_name
+    in: path
+    required: true
+    description: ap group name
+    schema:
+      type: string
+  nse_group_name:
+    name: nse_group_name
+    in: path
+    required: true
+    description: nse group name
+    schema:
+      type: string
+  device_mac:
+    name: device_mac
+    in: path
+    required: true
+    description: MAC of the device to which the switch group is attached.
+    schema:
+      type: string    
+  switch_group_name:
+    name: switch_group_name
+    in: path
+    required: true
+    description: switch group name
+    schema:
+      type: string    
+  wlan_name:
+    name: wlan_name
+    in: path
+    required: true
+    description: wlan name
+    schema:
+      type: string
+  acp_name:
+    name: acp_name
+    in: path
+    required: true
+    description: access control policy name
+    schema:
+      type: string    
+  managed_account:
+    name: managed_account
+    in: path
+    required: true
+    description: managed account name
+    schema:
+      type: string
+  end_host_mac:
+    name: end_host_mac
+    in: path
+    required: true
+    description: Filter by End Host MAC
+    allowReserved: true
+    schema:
+      type: string
+      minLength: 17
+      maxLength: 17
+  link_name:
+    name: link_name
+    in: path
+    required: true
+    description: Filter by Link name
+    schema:
+      type: string
+  link_operation:
+    name: link_operation
+    in: path
+    required: true
+    description: Link Operation
+    schema:
+      type: string
+      enum:
+        - ignition
+        - status
+  optimization_type:
+    name: optimization_type
+    in: path
+    required: true
+    description: Type of optimization
+    schema:
+      type: string
+      enum:
+        - controlSuperframeAllocation
+        - dpaZoneAllocation
+        - clearNodeAutoConfig
+  template_name:
+    name: template_name
+    in: path
+    required: true
+    description: Configuration template name
+    schema:
+      type: string
+  email:
+    name: email
+    in: path
+    required: true
+    description: Guest Email ID
+    schema:
+      type: string

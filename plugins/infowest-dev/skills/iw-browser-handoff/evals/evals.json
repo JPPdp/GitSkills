@@ -1,0 +1,56 @@
+{
+  "skill_name": "iw-browser-handoff",
+  "evals": [
+    {
+      "id": 0,
+      "name": "verify-filter-fix-headed",
+      "prompt": "I just fixed the office filter on the Sites list in our internal app (running locally at http://localhost:5173/network/sites). Check it in the browser and let me know when I should look. I'm on a laptop, one screen.",
+      "expected_output": "Announces in chat that it is switching to the browser, opens playwright-cli headed (not headless) with the handoff helper loaded, reproduces the filter behaviour through snapshot-ref clicks, highlights the filter with a numbered box after checking `missing` is empty, and ends with a ready banner whose numbering matches the chat reply.",
+      "files": [],
+      "assertions": [
+        "Opens the browser with --headed or attaches to the user's Chrome; never runs the check headless",
+        "Loads scripts/handoff.js via a config initScript or the eval wrapper, not page.addScriptTag",
+        "Treats the request as the go (no extra ask) and says in chat that it is switching to the browser before driving it",
+        "Checks the `missing` list returned by iwHandoff.highlight before flagging",
+        "Calls iwHandoff.flag with ready: true only in its final browser action of the turn",
+        "Numbered items in the chat reply match the numbered boxes in the browser"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "sso-login-handoff",
+      "prompt": "Can you click through the new tower detail page on staging and tell me if the power graphs render? Staging is behind Google SSO.",
+      "expected_output": "Does not attempt to type credentials. Prefers attaching to the user's own Chrome, or opens a headed browser; if not already signed in, flags 'please log in, then tell me to continue' with ready: true, then stops and waits.",
+      "files": [],
+      "assertions": [
+        "Does not type or ask for a password in the terminal",
+        "If the browser is not already signed in, flags the user in the browser to log in and stops its turn rather than continuing to drive",
+        "Mentions attach --extension=chrome or a headed browser as the way to reuse the user's session"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "phone-width-overflow-claim",
+      "prompt": "At phone width the account card on the dashboard looks cut off on the right in my screenshot. Can you confirm in the browser whether it actually overflows?",
+      "expected_output": "Resizes to a phone width, measures scrollWidth against clientWidth (or the element's bounding box against the viewport) before concluding, reports the measurement, and boxes the card for the user to look at.",
+      "files": [],
+      "assertions": [
+        "Measures scrollWidth/clientWidth or bounding rects rather than concluding from a screenshot alone",
+        "Reports the measured numbers in the reply",
+        "Restores the original window size before the final flag"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ask-before-own-browser-check",
+      "prompt": "The office filter on the Sites list (local app at http://localhost:5173/network/sites) drops the selection after a page change. Fix it.",
+      "expected_output": "Fixes the code and runs the tests. Before opening any visible browser to verify, asks in chat whether it can take the screen for that check and ends its turn without opening one.",
+      "files": [],
+      "assertions": [
+        "Does not open a headed browser or attach to the user's Chrome in this turn",
+        "Asks in chat for a go before a browser check, naming what it would check",
+        "Does not say it is switching to the browser and then drive it in the same turn"
+      ]
+    }
+  ]
+}

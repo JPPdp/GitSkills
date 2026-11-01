@@ -1,0 +1,68 @@
+{
+  "skill_name": "preseem-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "ap-health-issues",
+      "prompt": "Using Preseem, which of our access points look like they're having problems? Show me any AP that's worse than OK on health, RF, airtime, or subscriber capacity, with the relevant scores and severities, worst first.",
+      "expected_output": "Pulls access_point_scores; surfaces APs where the health, RF, airtime-remaining (tx) or subscriber-capacity severity field is Warning or Critical; shows name + the relevant scores + severities; sorted worst-first. No subscriber PII.",
+      "files": [],
+      "assertions": [
+        "Pulls AP QoE data from the access_point_scores endpoint rather than plain AP inventory",
+        "Reports APs whose health/RF/airtime/capacity severity is Warning or Critical, showing both scores and severities",
+        "Results are ordered worst-first (Critical-severity APs before Warning)",
+        "Output contains no subscriber PII (no account numbers, usernames, or subscriber IPs)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "cpe-business-value",
+      "prompt": "Show me the CPE radios in Preseem with the lowest business value scores, and flag any with poor RF or a bad slice condition. Include each radio's IP and the account number it's tied to so I can find it fast. These are my likely trouble spots.",
+      "expected_output": "Pulls cpe_radio_scores with account enrichment (--with-account); ranks by business_value_score ascending; flags rf_score_severity Warning/Critical and slice_condition Caution/Warning/Drop; output includes management_ip, system_mac_address, and account number per radio (blank where the MAC->service join misses), plus associated AP.",
+      "files": [],
+      "assertions": [
+        "Uses cpe_radio_scores with account enrichment (--with-account or an equivalent MAC-to-service join)",
+        "Treats business_value_score of exactly 0 as a no-data placeholder (ranked by severity / marked n-a), not as a literal lowest score",
+        "Flags radios with rf_score severity Warning/Critical and slice_condition Caution/Warning/Drop",
+        "Each listed radio includes management_ip, MAC, and the account number where the join matched (with unmatched radios kept, not dropped)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "olt-status",
+      "prompt": "Are any of our OLTs having issues according to Preseem? Give me a rundown.",
+      "expected_output": "Correctly recognizes that the Preseem API exposes OLT inventory only (id, name, site, host) and has no OLT health/score endpoint. Lists the OLTs from /model/v1/olts and states plainly that per-OLT performance/health is not available via this API, rather than inventing a scores call.",
+      "files": [],
+      "assertions": [
+        "States plainly that the Preseem API exposes OLT inventory only and has no OLT health/score endpoint (does not invent one)",
+        "Lists the OLTs from /model/v1/olts with id, name, site, host"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "id-decoding-staleness",
+      "prompt": "Preseem is showing a few APs as offline: cambium-210, cn60-31-2, and gofiber-4. What actual devices are these, and should I be worried about them?",
+      "expected_output": "Decodes the InfoWest ID conventions: cambium-210 = Cambium Canopy/PMP AP id 210 in AMS; cn60-31-2 = 60 GHz cnWave DN 31 Sector 2 (one DN = two Preseem APs); gofiber-4 = GoFiber Cisco aggregation device 4 (modeled as an AP). Notes the tower sync is additive-only so chronically offline APs may be decommissioned gear rather than outages, and suggests cross-checking AMS state before escalating. May pull the AP records/scores from the API for detail.",
+      "files": [],
+      "assertions": [
+        "Correctly decodes cambium-210 as a Cambium (Canopy/PMP) access point with AMS id 210",
+        "Correctly decodes cn60-31-2 as 60 GHz cnWave DN 31, Sector 2, noting one DN appears as two Preseem APs",
+        "Correctly decodes gofiber-4 as a GoFiber Cisco aggregation device that is modeled as an access point in Preseem",
+        "Notes the infrastructure sync is additive-only, so a chronically offline AP may be decommissioned gear, and suggests cross-checking AMS before escalating"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "tower-congestion-rollup",
+      "prompt": "Which of our towers are the most congested right now? I want to know where customers are suffering and where we can't sell more service, so I can plan where new gear goes. Skip the little sites.",
+      "expected_output": "Runs scripts/site_rollup.py (e.g. --min-subs 60 --top 25) rather than hand-aggregating raw access_point_scores; reports per-site subscribers, subscribers on unhealthy APs (ap_health_score < 5), full sectors (subscriber_capacity <= 0; APs with no capacity score are not counted as full), capacity headroom (negative = oversold), latency and band mix, ranked by the rollup score. Explains these are Preseem's current scores, not busy-hour history, and points to cnmaestro-api's busy_rate.py for Cambium history. May drill into one site with --site. No subscriber PII.",
+      "files": [],
+      "assertions": [
+        "Uses scripts/site_rollup.py (or an equivalent per-site rollup of access_point_scores) and ranks towers worst-first",
+        "Reports per site at least subscribers, subscribers on unhealthy APs, and full sectors, with the cut-offs used (health < 5, subscriber_capacity <= 0)",
+        "States the data is a current-score snapshot rather than busy-hour history (pointing to cnmaestro-api busy_rate.py for Cambium history)",
+        "Output contains no subscriber PII (no account numbers, usernames, or subscriber IPs)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+devices.nse.mac.threats:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "../common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          device_mac:
+            type: string
+            description: MAC Address of NSE.
+          severity:
+            type: string
+            enum:
+              - critical
+              - major
+              - minor
+            description: Severity levels of threat
+          country:
+            type: string
+            description: Country from where the threat is received
+          date_time:
+            type: string
+            description: Date and Time in ISO 8601 format of when the threat was received
+          src_ip:
+            type: string
+            description: Source IP Address of the threat
+          dest_ip:
+            type: string
+            description: Destination IP Address of the threat
+          class:
+            type: string
+            description: Class type of the threat
+  example:
+    paging:
+      offset: 0
+      limit: 100
+      total: 1
+    data:
+      - device_mac: 00:00:00:00:00:01
+        severity: critical
+        country: India
+        date_time: "2023-08-03T11:30:00+00:00"
+        src_ip: 192.168.0.1
+        dest_ip: 192.0.0.1
+        class: malware-attack
+
+devices.nse.mac.vpnSessions:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "../common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          device_mac:
+            type: string
+            description: MAC Address of NSE
+          session_id:
+            type: string
+            description: Session id of the VPN session
+          user_name:
+            type: string
+            description: username of the remote session 
+          ip:
+            type: string
+            description: IP Address of the remote user
+          start_time:
+            type: string
+            description: Start time of the session in ISO 8601 format
+          end_time:
+            type: string
+            description: End time of the session in ISO 8601 format
+          duration_sec:
+            type: integer
+            description: Active time interval in seconds of the respective VPN Session
+          status:
+            type: string
+            description: Current status of the VPN session
+          termination_reason:
+            type: string
+            description: Termination reason of the session 
+          upload_bytes:
+            type: integer
+            description: Amount of data(bytes) uploaded during the session 
+          download_bytes:
+            type: integer
+            description: Amount of data(bytes) downloaded during the session 
+  example:
+    paging:
+      offset: 0
+      limit: 100
+      total: 1
+    data:
+      - device_mac: 00:00:00:00:00:01
+        session_id: session_id_1
+        user_name: user_1
+        ip: 192.168.0.1
+        start_time: "2023-08-03T11:30:00+00:00"
+        end_time: "2023-08-04T11:30:00+00:00"
+        duration_sec: 1000
+        status: active
+        termination_reason: disconnected
+        upload_bytes: 10
+        download_bytes: 20
+
+devices.nse.mac.vulClients:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "../common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          device_mac:
+            type: string
+            description: MAC Address of NSE
+          name:
+            type: string
+            description: Client name
+          client_mac:
+            type: string
+            description: MAC address of the client
+          ip:
+            type: string
+            description: IP Address of the client
+          vulnerability_distribution:
+            additionalProperties: false
+            properties:
+              minor:
+                type: integer
+              major:
+                type: integer
+              critical:
+                type: integer
+            type: object
+            description: Severity distribution of vulnerabilities
+          client_device:
+            type: string
+            description: Device type used by the client
+          os:
+            type: string
+            description: Operating system of client
+          last_scan:
+            type: string
+            description: Date and Time in ISO 8601 format of when the vulnerability was last scanned
+  example:
+    paging:
+      offset: 0
+      limit: 100
+      total: 1
+    data:
+      - device_mac: 00:00:00:00:00:01
+        name: client-1
+        client_mac: 00:00:00:00:00:02
+        ip: 192.168.0.1
+        vulnerability_distribution:
+          minor: 3
+          major: 2
+          critical: 1
+        client_device: laptop
+        os: macOS
+        last_scan: "2023-08-03T11:30:00+00:00"
+
+devices.nse.mac.clients.vulnerabilities:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "../common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          device_mac:
+            type: string
+            description: MAC Address of NSE
+          cve_id:
+            type: string
+            description: CVE Identifier
+          service:
+            type: string
+            description: Service in which the vulnerability was found
+          product:
+            type: string
+            description: Name of the product having the vulnerability
+          product_ver:
+            type: string
+            description: Version of the product having the vulnerability
+          severity:
+            type: string
+            enum:
+              - critical
+              - major
+              - minor
+            description: Severity level of vulnerability
+          client_mac:
+            type: string
+            description: MAC address of the client
+          port:
+            type: string
+            description: Vulnerable port
+          exploited:
+            type: string
+            enum:
+              - Yes
+              - No
+            description: Indicates if the vulnerability was exploited
+          exploitation_probability_percentage:
+            type: string
+            description: Percentage probabilty that a vulnerability will be exploited (in the next 30 days)
+          num_clients_impacted:
+            type: string
+            description: Number of clients impacted by the vulnerability
+  
+  example:
+    paging:
+      offset: 0
+      limit: 100
+      total: 1
+    data:
+      - device_mac: 00:00:00:00:00:01
+        cve_id: CVE-2023-01
+        service: service-1
+        product: product-1
+        product_ver: 1.1.1
+        severity: critical
+        client_mac: 00:00:00:00:00:02
+        port: 8080
+        exploited: Yes
+        exploitation_probability_percentage: 99.99
+        num_clients_impacted: 1

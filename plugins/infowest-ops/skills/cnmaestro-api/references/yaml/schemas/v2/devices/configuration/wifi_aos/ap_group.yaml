@@ -1,0 +1,144 @@
+aos.ap_groups:
+  get:
+    tags:
+      - AP Groups
+    summary: Returns list of AP Groups (Xirrus-Series)
+    description: Retrieve data of AP Groups (Xirrus-Series).
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/limit"
+      - $ref: "../../../common/parameters.yaml#/query/offset"
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/query/partial_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - AP Groups
+    summary: Create an AP Group (Xirrus-Series)
+    description: Create AP Group (Xirrus-Series)
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/aos_wifi/ap_group.yaml#/Api.V2.POST.Device.wifi-aos.AP_Group/body"
+          example:
+            name: Schema Example
+            auto_sync: true
+            description: Example AP Group (Xirrus-Series)
+            full_configuration: ''
+            shared: false
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+aos.ap_groups.id:
+  get:
+    tags:
+      - AP Groups
+    summary: Returns single AP Group (Xirrus-Series) information
+    description: Retrieve data of AP Group (Xirrus-Series).
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/path/ap_group_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - AP Groups
+    summary: Update an AP Group (Xirrus-Series)
+    description: Update AP Group (Xirrus-Series)
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/ap_group_name"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/aos_wifi/ap_group.yaml#/Api.V2.PUT.Device.wifi-aos.AP_Group/body"
+          example:
+            name: Schema Example
+            auto_sync: true
+            description: Example AP Group (Xirrus-Series)
+            full_configuration: ''
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  delete:
+    tags:
+      - AP Groups
+    summary: Delete an AP Group (Xirrus-Series)
+    description: Delete an AP Group (Xirrus-Series)
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/ap_group_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+aos.msp.ap_groups.id:
+  delete:
+    tags:
+      - AP Groups
+    summary: Delete an AP Group (Xirrus-Series)
+    description: Delete an AP Group (Xirrus-Series)
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/ap_group_name"
+      - $ref: "../../../common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

@@ -1,0 +1,513 @@
+definitions:
+  network:
+    type: object
+    additionalProperties: false
+    properties:
+      interface_eth3_desc:
+        type: string
+        maxLength: 64
+      interface_eth3_mode:
+        type: string
+        enum:
+          - trunk
+          - access
+        default: trunk
+      interface_eth3_access_vlan:
+        type: integer
+        description: Access vlan for this port
+        minimum: 1
+        maximum: 4094
+      interface_eth3_allowed_vlan:
+        anyOf:
+          - type: string
+            enum:
+              - ''
+          - type: string
+            pattern: >-
+              ^(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?: *-
+              *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?(?:
+              *, *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?:
+              *-
+              *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?)*$
+        description: >-
+          vlans allowed to egress on this port. Eg. 1-10, 15, 20. Valid range is
+          1-4094.
+      interface_eth3_native_vlan:
+        type: integer
+        minimum: 1
+        maximum: 4094
+        default: 1
+      interface_eth3_tag_native:
+        type: string
+        enum:
+          - enable
+          - disable
+        default: disable
+      interface_eth3_lldp_pba:
+        type: boolean
+        default: false
+      interface_eth3_lldp_pba_msg_auth:
+        type: boolean
+        default: false
+      interface_eth3_phy_advertise:
+        type: string
+        enum:
+          - '10'
+          - '100'
+          - '1000'
+          - auto
+        default: auto
+      interface_eth3_phy_duplex:
+        type: string
+        enum:
+          - full
+          - half
+        default: full
+      interface_eth3_phy_speed:
+        type: string
+        enum:
+          - '10'
+          - '100'
+          - '1000'
+          - auto
+        default: auto
+      interface_eth3_shutdown:
+        type: boolean
+        default: false
+      interface_eth4_desc:
+        type: string
+        maxLength: 64
+      interface_eth4_mode:
+        type: string
+        enum:
+          - trunk
+          - access
+        default: trunk
+      interface_eth4_access_vlan:
+        type: integer
+        description: Access vlan for this port
+        minimum: 1
+        maximum: 4094
+      interface_eth4_allowed_vlan:
+        anyOf:
+          - type: string
+            enum:
+              - ''
+          - type: string
+            pattern: >-
+              ^(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?: *-
+              *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?(?:
+              *, *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?:
+              *-
+              *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?)*$
+        description: >-
+          vlans allowed to egress on this port. Eg. 1-10, 15, 20. Valid range is
+          1-4094.
+      interface_eth4_native_vlan:
+        type: integer
+        minimum: 1
+        maximum: 4094
+        default: 1
+      interface_eth4_tag_native:
+        type: string
+        enum:
+          - enable
+          - disable
+        default: disable
+      interface_eth4_lldp_pba:
+        type: boolean
+        default: false
+      interface_eth4_lldp_pba_msg_auth:
+        type: boolean
+        default: false
+      interface_eth4_phy_advertise:
+        type: string
+        enum:
+          - '10'
+          - '100'
+          - '1000'
+          - auto
+        default: auto
+      interface_eth4_phy_duplex:
+        type: string
+        enum:
+          - full
+          - half
+        default: full
+      interface_eth4_phy_speed:
+        type: string
+        enum:
+          - '10'
+          - '100'
+          - '1000'
+          - auto
+        default: auto
+      interface_eth4_shutdown:
+        type: boolean
+        default: false
+      interface_eth5_desc:
+        type: string
+        maxLength: 64
+      interface_eth5_mode:
+        type: string
+        enum:
+          - trunk
+          - access
+        default: trunk
+      interface_eth5_access_vlan:
+        type: integer
+        description: Access vlan for this port
+        minimum: 1
+        maximum: 4094
+      interface_eth5_allowed_vlan:
+        anyOf:
+          - type: string
+            enum:
+              - ''
+          - type: string
+            pattern: >-
+              ^(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?: *-
+              *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?(?:
+              *, *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?:
+              *-
+              *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?)*$
+        description: >-
+          vlans allowed to egress on this port. Eg. 1-10, 15, 20. Valid range is
+          1-4094.
+      interface_eth5_native_vlan:
+        type: integer
+        minimum: 1
+        maximum: 4094
+        default: 1
+      interface_eth5_tag_native:
+        type: string
+        enum:
+          - enable
+          - disable
+        default: disable
+      interface_eth5_lldp_pba:
+        type: boolean
+        default: false
+      interface_eth5_lldp_pba_msg_auth:
+        type: boolean
+        default: false
+      interface_eth5_phy_advertise:
+        type: string
+        enum:
+          - '10'
+          - '100'
+          - '1000'
+          - auto
+        default: auto
+      interface_eth5_phy_duplex:
+        type: string
+        enum:
+          - full
+          - half
+        default: full
+      interface_eth5_phy_speed:
+        type: string
+        enum:
+          - '10'
+          - '100'
+          - '1000'
+          - auto
+        default: auto
+      interface_eth5_shutdown:
+        type: boolean
+        default: false
+      interface_eth6_desc:
+        type: string
+        maxLength: 64
+      interface_eth6_mode:
+        type: string
+        enum:
+          - trunk
+          - access
+        default: trunk
+      interface_eth6_access_vlan:
+        type: integer
+        description: Access vlan for this port
+        minimum: 1
+        maximum: 4094
+      interface_eth6_allowed_vlan:
+        anyOf:
+          - type: string
+            enum:
+              - ''
+          - type: string
+            pattern: >-
+              ^(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?: *-
+              *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?(?:
+              *, *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4])(?:
+              *-
+              *(?:[1-9]|[1-9]\d|[1-9]\d\d|[1-3]\d{0,3}|40[0-8]\d|409[0-4]))?)*$
+        description: >-
+          vlans allowed to egress on this port. Eg. 1-10, 15, 20. Valid range is
+          1-4094.
+      interface_eth6_native_vlan:
+        type: integer
+        minimum: 1
+        maximum: 4094
+        default: 1
+      interface_eth6_tag_native:
+        type: string
+        enum:
+          - enable
+          - disable
+        default: disable
+      interface_eth6_lldp_pba:
+        type: boolean
+        default: false
+      interface_eth6_lldp_pba_msg_auth:
+        type: boolean
+        default: false
+      interface_eth6_phy_advertise:
+        type: string
+        enum:
+          - '10'
+          - '100'
+          - '1000'
+          - auto
+        default: auto
+      interface_eth6_phy_duplex:
+        type: string
+        enum:
+          - full
+          - half
+        default: full
+      interface_eth6_phy_speed:
+        type: string
+        enum:
+          - '10'
+          - '100'
+          - '1000'
+          - auto
+        default: auto
+      interface_eth6_shutdown:
+        type: boolean
+        default: false
+      lan_interfaces:
+        type: array
+        default:
+          - vlan_id: 1
+            ip_mode: static
+            ip_addr: 192.168.200.1
+            subnet_mask: 255.255.255.0
+            management_access: enable
+            rate_limit: disable
+            dhcp: dhcp_pool
+            dhcp_pool_enable: true
+            dhcp_relay_enable: false
+            dhcp_pool_lease_time: null
+            dhcp_pool_domain_name: cambium
+            dhcp_pool_end_address: 192.168.200.150
+            dhcp_pool_start_address: 192.168.200.50
+            dhcp_pool_primary_dns_server: 192.168.200.1
+        minItems: 1
+        maxItems: 128
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - vlan_id
+          properties:
+            vlan_id:
+              type: integer
+              minimum: 1
+              maximum: 4094
+            desc:
+              type: string
+              maxLength: 64
+            ip_addr:
+              type: string
+              format: CNS_IPv4
+            ip_mode:
+              type: string
+              enum:
+                - dynamic
+                - static
+              default: static
+            management_access:
+              type: string
+              enum:
+                - disable
+                - enable
+              default: enable
+            subnet_mask:
+              type: string
+              format: CNS_SUBNET_MASK
+            dhcp:
+              type: string
+              default: none
+              enum:
+                - none
+                - dhcp_pool
+                - dhcp_relay
+            dhcp_relay:
+              additionalProperties: false
+              type: object
+              properties:
+                enable:
+                  type: boolean
+                  default: false
+                relay_server_ip:
+                  anyOf:
+                    - type: 'null'
+                    - type: string
+                      pattern: >-
+                        ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+            dhcp_pool_config:
+              additionalProperties: false
+              type: object
+              required:
+                - dhcp_pool_start_address
+                - dhcp_pool_end_address
+              properties:
+                dhcp_pool_enable:
+                  type: boolean
+                  default: true
+                dhcp_pool_start_address:
+                  anyOf:
+                    - type: 'null'
+                    - type: string
+                      pattern: >-
+                        ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+                dhcp_pool_end_address:
+                  anyOf:
+                    - type: 'null'
+                    - type: string
+                      pattern: >-
+                        ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+                dhcp_pool_primary_dns_server:
+                  anyOf:
+                    - type: 'null'
+                    - type: string
+                      pattern: >-
+                        ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+                dhcp_pool_secondary_dns_server:
+                  anyOf:
+                    - type: 'null'
+                    - type: string
+                      pattern: >-
+                        ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+                dhcp_pool_domain_name:
+                  anyOf:
+                    - type: 'null'
+                    - type: string
+                dhcp_pool_lease_time_day:
+                  anyOf:
+                    - type: 'null'
+                    - type: integer
+                      default: 0
+                      minimum: 0
+                      maximum: 365
+                dhcp_pool_lease_time_hour:
+                  anyOf:
+                    - type: 'null'
+                    - type: integer
+                      default: 2
+                      minimum: 0
+                      maximum: 23
+                dhcp_pool_lease_time_minute:
+                  anyOf:
+                    - type: 'null'
+                    - type: integer
+                      default: 0
+                      minimum: 0
+                      maximum: 59
+                dhcp_pool_bind_list:
+                  type: array
+                  default: []
+                  maxItems: 200
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - ip
+                      - mac
+                    properties:
+                      ip:
+                        type: string
+                        pattern: >-
+                          ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+                      mac:
+                        type: string
+                        format: CNS_MAC
+                      desc:
+                        type: string
+                        maxLength: 64
+                dhcp_options:
+                  type: array
+                  default: []
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - code
+                      - type
+                      - value
+                    properties:
+                      code:
+                        type: number
+                        minimum: 1
+                        maximum: 254
+                      type:
+                        type: string
+                        enum:
+                          - text
+                          - IP
+                          - hex
+                        description: >-
+                          text: ASCII text string, IP: IPv4 address, hex:
+                          hexadecimal(series of octets specified in hexadecimal,
+                          separated by colons)
+                      value:
+                        type: string
+                        maxLength: 64
+            rate_limit_rules:
+              type: object
+              additionalProperties: false
+              properties:
+                rate_limit:
+                  type: string
+                  enum:
+                    - enable
+                    - disable
+                  description: enable or disable rate limit for this network
+                  default: disable
+                limit:
+                  type: string
+                  minimum: 1
+                  maximum: 1000
+                  pattern: ^\d{1,}$
+                  description: rate limit traffic per station in this network in Mbps
+      ip_route:
+        type: array
+        default: []
+        items:
+          type: object
+          additionalProperties: false
+          required:
+            - dest_network
+            - dest_netmask
+            - gateway
+            - gateway_interface
+          properties:
+            dest_network:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+            dest_netmask:
+              type: string
+              pattern: ^\d{1,}$
+              minimum: 8
+              maximum: 32
+            gateway:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+            gateway_interface:
+              type: string
+            gateway_metric:
+              type: integer

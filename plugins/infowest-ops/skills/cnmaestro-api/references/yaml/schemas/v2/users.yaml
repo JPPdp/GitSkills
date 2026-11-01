@@ -1,0 +1,24 @@
+user.session:
+  get:
+    tags:
+      - Sessions
+    summary: Returns list of user sessions.
+    description: Retrieve the session information for current user sessions normal account login.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/limit'
+      - $ref: 'common/parameters.yaml#/query/offset'
+      - $ref: 'common/parameters.yaml#/query/fields'
+      - $ref: 'common/parameters.yaml#/query/msp'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

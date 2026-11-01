@@ -1,0 +1,302 @@
+easypass.portal:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "./common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        properties:
+          name:
+            type: string
+            example: "SelfReg"
+          managed_account:
+            type: string
+            example: ""
+          allowed_domains:
+            type: array
+            example: ["www.example.com"]
+          description:
+            type: string
+            example: ""
+          portal_type:
+            type: string
+            enum:
+              - selfRegistration
+              - googleLogin
+              - voucher
+              - voucherAndPaid
+            example: "selfRegistration"
+
+easypass.guest:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "./common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        properties:
+          name:
+            type: string
+            example: "John"
+          email:
+            type: string
+            format: email
+            example: "john.doe5@example.com"
+          state:
+            type: string
+            enum:
+              - enabled
+              - disabled
+            example: "enabled"
+          note:
+            type: string
+            example: 'Guest notes'
+          client_count:
+            type: integer
+            example: 0
+          creation_time:
+            type: string
+            format: date-time
+            example: "2024-09-24T02:13:47-12:00"
+          expiry:
+            type: string
+            format: date-time
+            example: "2024-09-24T02:13:47-12:00"
+
+easypass.portal.id.voucher_plans:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "./common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        properties:
+          name:
+            type: string
+            example: "PlanX"
+          expire_duration:
+            type: string
+            example: "DAY_1"
+          custom_expire_minutes:
+            type: integer
+            example: 0
+          device_limit:
+            type: integer
+            example: 1
+          session_duration:
+            type: string
+            example: "MINUTE_15"
+          custom_session_minutes:
+            type: integer
+            example: 0
+          locking_duration:
+            type: string
+            example: "MINUTE_15"
+          custom_locking_minutes:
+            type: integer
+            example: 0
+          rate_limit_downlink:
+            type: integer
+            example: 0
+          rate_limit_type:
+            type: string
+            example: "Unlimited"
+          rate_limit_uplink:
+            type: integer
+            example: 0
+          quota_limit_total:
+            type: integer
+            example: 0
+          quota_limit_type:
+            type: string
+            example: "Unlimited"
+          quota_limit_unit:
+            type: string
+            example: "MB"
+          lock_mac:
+            type: boolean
+            example: false
+
+easypass.portal.id.vouchers:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "./common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        properties:
+          voucher_code:
+            type: string
+            example: "ZK318RQS"
+          creation_time:
+            type: string
+            format: date-time
+            example: "2024-09-23T05:38:16.711079Z"
+          expiry:
+            type: string
+            format: date-time
+            example: "2024-09-23T17:38:16-12:00"
+          status:
+            type: string
+            example: "expired"
+          plan_name:
+            type: string
+            example: "PlanX"
+
+easypass.portal.id.users:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "./common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        properties:
+          email:
+            type: string
+            example: "user@example.com"
+          group:
+            type: string
+            example: ""
+          display_name:
+            type: string
+            example: ""
+          access_type:
+            type: string
+            example: ""
+          device_count:
+            type: integer
+            example: 0
+
+easypass.portal.id.paid_transactions:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "./common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        properties:
+          voucher_code:
+            type: string
+            example: "code"
+          transaction_id:
+            type: string
+            example: "asdfgw4e54"
+          portal_name:
+            type: string
+            example: "portalName"
+          plan:
+            type: string
+            example: "plan"
+          creation_time:
+            type: string
+            format: date-time
+            example: "2024-09-24T14:00:00Z"
+          expiry:
+            type: string
+            format: date-time
+            example: "2024-09-25T02:00:00Z"
+          client_mac:
+            type: string
+            example: "00:1A:2B:3C:4D:5E" # Dummy MAC address
+          ap_mac:
+            type: string
+            example: "00:1F:2E:3D:4C:5B" # Dummy MAC address
+
+easypass.portal.id.sessions.clients:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "./common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        properties:
+          access_type:
+            type: string
+            example: "accessType"
+          device_mac:
+            type: string
+            example: "00:1F:2E:3D:4C:5B" # Dummy MAC address
+          client_mac:
+            type: string
+            example: "00:1A:2B:3C:4D:5E" # Dummy MAC address
+          portal_name:
+            type: string
+            example: "PortalName"
+          voucher_code:
+            type: string
+            example: "XXXXX"
+          wlan:
+            type: string
+            example: "wlan"
+          expiry:
+            type: string
+            format: date-time
+            example: "2024-09-25T02:00:00Z"
+          validity:
+            type: string
+            format: date-time
+            example: "2024-09-25T02:00:00Z"
+
+easypass.portal.id.sessions.login_events:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "./common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        properties:
+          access_type:
+            type: string
+            example: ""
+          device_mac:
+            type: string
+            example: "00:1F:2E:3D:4C:5B" # Dummy MAC address
+          client_mac:
+            type: string
+            example: "00:1A:2B:3C:4D:5E" # Dummy MAC address
+          portal_name:
+            type: string
+            example: "PortalName"
+          voucher_code:
+            type: string
+            example: "XXXXX"
+          wlan:
+            type: string
+            example: ""
+          creation_time:
+            type: string
+            format: date-time
+            example: "2024-09-23T05:38:16Z"
+          email:
+            type: string
+            example: "user@example.com"
+          mobile_number:
+            type: string
+            example: "+1234567890"
+          user_info:
+            type: object
+            

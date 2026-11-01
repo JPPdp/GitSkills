@@ -1,0 +1,45 @@
+{
+  "skill_name": "iw-google-users",
+  "evals": [
+    {
+      "id": 0,
+      "name": "bulk-update-existing-from-bamboohr",
+      "prompt": "I exported our existing infowest.team users from the Google admin console to users.csv. Can you fill in their job titles, departments, managers and employee IDs from BambooHR so I can bulk update them?",
+      "expected_output": "Pulls the BambooHR employee dataset, runs gws_users.py enrich with --update, hands back an update CSV that keeps the **** password mask, only fills empty fields, resolves managers to existing .team accounts, and lists any warnings (unmatched rows, managers without accounts) for the operator.",
+      "files": [],
+      "assertions": [
+        "BambooHR data comes from the employee dataset, not the directory or roster",
+        "Every row of the output CSV has **** in Password [Required], none blank",
+        "Fields that already had a value in users.csv are unchanged in the output",
+        "Every Manager Email in the output is an account present in the export (or blank)",
+        "The response tells the user to upload it with Bulk update users"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "blank-password-upload-error",
+      "prompt": "Google's bulk update dialog says 40 rows have errors: Empty \"Password [Required]\" in rows 2, 3, 4, 5, 6 and 35 more. Should I hit continue?",
+      "expected_output": "Says to Cancel (every row failed, so Continue updates nobody), explains that bulk update keeps the current password only when the column holds the export's **** mask, and fixes the CSV accordingly.",
+      "files": [],
+      "assertions": [
+        "Advises Cancel or Upload new file rather than Continue",
+        "Explains that **** in the Password column keeps existing passwords",
+        "Does not suggest setting real passwords for existing users"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "new-hires-sso-names",
+      "prompt": "We have a few new hires in BambooHR who still need infowest.team accounts. Make me the Google import file for whoever is missing, and tell me who needs to go into Authentik.",
+      "expected_output": "Runs gws_users.py missing against the Google export, builds create rows whose .team local part equals each person's infowest.com local part, enriches them, and gives the Authentik list keyed by the infowest.com identity.",
+      "files": [],
+      "assertions": [
+        "Each new row's Email Address local part equals the local part of that employee's BambooHR work email",
+        "New rows have a non-blank random password and Change Password at Next Sign-In set to True",
+        "Employees without an infowest.com work email are reported, not given accounts",
+        "The Authentik list uses infowest.com addresses",
+        "Asks or states how contractors are handled rather than silently including or excluding them"
+      ]
+    }
+  ]
+}

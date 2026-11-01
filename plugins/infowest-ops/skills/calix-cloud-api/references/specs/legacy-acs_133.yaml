@@ -1,0 +1,2517 @@
+openapi: 3.0.1
+info:
+  title: ACS APIs
+  description: |
+    <p><b>Contains legacy Calix APIs to be used for migration purposes.
+    For new integrations use the Subscriber Service API and Calix Cloud System Health API.</p>
+    <p><strong>This API Product is designed to facilitate interactive user experiences between customer
+            applications and Calix Cloud</br>
+            <br>To ensure optimal performance, usage for mass reporting or data extraction purposes is prohibited.</br>
+            <br>Any unauthorized use, including but not limited to excessive data requests for non-interactive processes, will result in restricted access to Calix Cloud APIs.</br></strong></p>
+    <p>Note: All Calix APIs are subject to rate-limit enforcement.</p></b>
+    <p><code><strong>Product Required: ACS APIs</strong></code></p>
+  version: 1.0.0
+servers:
+  - url: https://api.calix.ai/v1/calix/acs
+    description: production server
+tags:
+  - name: System (Device) Data Management
+  - name: Subscriber Management
+  - name: Device Provisioning Record Management
+  - name: TR-69 Device Operations
+  - name: Device Group Management
+  - name: Dial Plan Management
+paths:
+  /device:
+    get:
+      tags:
+        - System (Device) Data Management
+      summary: Retrieve all devices or retrieve device by serialNumber, macAddress, registrationId, ipAddress
+      description: |-
+        Retrieve a list of all devices, returning a JSON array of device JSON objects, each describing a device. There is no filtering nor limit/offset capability with this request.
+
+        Retrieve a single device by its serial number as reported in the TR-69 INFORM. Returns a JSON object describing the device.
+
+        Retrieve a single device by its hardware MAC address as reported in the TR-69 INFORM. Returns a JSON object describing the device.
+
+        Retrieve a single Calix device by its Registration ID, if used. Returns a JSON object describing the device.
+
+        Retrieve a single Calix device by its WAN IP address. Returns a JSON object describing the device.
+        If STUN is active, this search uses the device's WAN IP, not the STUN binding IP.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: serialNumber
+          in: query
+          schema:
+            type: string
+          description: The device serial number as reported in the TR-69 INFORM. For most Calix devices, this is the FSAN Serial Number starting with CXNK, not the Manufacturing Serial Number.
+          example: CXNK001D9030
+        - name: macAddress
+          in: query
+          schema:
+            type: string
+          description: The hardware MAC address as reported in the TR-69 INFORM, in the format 00:11:22:33:44:55
+          example: 84:d3:43:5e:a8:29
+        - name: registrationId
+          in: query
+          schema:
+            type: string
+          description: The Calix ONT Registration ID (aka RONTA) as programmed locally on the device
+          example: test
+        - name: ipAddress
+          in: query
+          schema:
+            type: string
+          description: The WAN IP address as reported by TR-69 INFORM
+          example: 192.168.92.2
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/DeviceArray'
+                  - $ref: '#/components/schemas/Device'
+              examples:
+                DeviceArray:
+                  $ref: '#/components/examples/DeviceArray'
+                Device:
+                  $ref: '#/components/examples/Device'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /device/{deviceid}:
+    get:
+      tags:
+        - System (Device) Data Management
+      summary: Retrieve Device By ID
+      description: Retrieve a single device using its internal _id. Returns a JSON object describing the device.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: deviceid
+          in: path
+          schema:
+            type: string
+          description: deviceid
+          example: 12837558-000631-CXNK001D9030
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+              examples:
+                Device:
+                  $ref: '#/components/examples/Device'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    delete:
+      tags:
+        - System (Device) Data Management
+      summary: Delete Device
+      description: Delete a single device using its internal _id. Returns only a status code for success/failure; no body.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: deviceid
+          in: path
+          schema:
+            type: string
+          description: deviceid
+          example: 12837558-000631-CXNK001D9030
+          required: true
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /subscriber:
+    post:
+      tags:
+        - Subscriber Management
+      summary: Create Subscriber
+      description: |-
+        Create a new subscriber, using a valid subscriber JSON object which does not contain "createTime" or "_id".
+
+        Returns the _id value of the subscriber record if successful.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriberReq'
+            examples:
+              SubscriberReq:
+                $ref: '#/components/examples/SubscriberReq'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+                example: d8f8b76c-ddfd-4e21-8ea1-f1750435c95a
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    get:
+      tags:
+        - Subscriber Management
+      summary: Retrieve a list of subscribers or retrieve subscriber by customId, name, phone, email
+      description: |-
+        Retrieve a list of 100 subscribers at a time, returning a JSON array of subscriber JSON objects, each describing a subscriber. There is no filtering nor limit/offset capability with this request.
+
+        Retrieve a single subscriber by specifying the customId value. This value is displayed as "Subscriber ID" in Calix Support Cloud, and must match exactly. Returns a JSON object representing the Subscriber.
+
+        Retrieve a list of subscribers matching the top-level "name" value, which must match exactly, and may return multiple matches. Returns a JSON array of Subscriber JSON objects.
+
+        Retrieve a list of subscribers by phone number. May match multiple subscribers, as phone number is not required to be unique. Returns a JSON array of matching Subscriber JSON objects.
+
+        Retrieve a list of subscribers by email. Returns a JSON array of matching Subscriber JSON objects.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: customId
+          in: query
+          schema:
+            type: string
+          description: customId
+          example: 67890
+        - name: name
+          in: query
+          schema:
+            type: string
+          description: name
+          example: Test user
+        - name: phone
+          in: query
+          schema:
+            type: string
+          description: phone
+          example: 919-123-4567
+        - name: email
+          in: query
+          schema:
+            type: string
+          description: email
+          example: some@user.org
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/SubscriberArray'
+                  - $ref: '#/components/schemas/Subscriber'
+              examples:
+                SubscriberArray:
+                  $ref: '#/components/examples/SubscriberArray'
+                Subscriber:
+                  $ref: '#/components/examples/Subscriber'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /subscriber/{_id}:
+    get:
+      tags:
+        - Subscriber Management
+      summary: Retrieve Subscriber by Internal ID
+      description: |-
+        Retrieve a single subscriber by specifying the internal _id. This value is created by Calix Support Cloud when the subscriber is created.
+        Returns a JSON object representing the Subscriber.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: _id
+          in: path
+          schema:
+            type: string
+          description: _id
+          example: 7317b27e-528f-4c40-83bc-6d8a46edd0a3
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscriber'
+              examples:
+                Subscriber:
+                  $ref: '#/components/examples/Subscriber'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    put:
+      tags:
+        - Subscriber Management
+      summary: Update Subscriber or replace associated system
+      description: |-
+        To update subscriber details, first retrieve the subscriber record, and then PUT the record back with your changes, and all other elements intact.
+
+        To use this to replace a system and maintain configuration, retrieve the record with the old system ID (in "devices"), and PUT the record back with the new system ID substituted. Do not delete and then add; if you do this in one transaction, Cloud understands that this is a system swap-out.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: _id
+          in: path
+          schema:
+            type: string
+          description: _id
+          example: 7317b27e-528f-4c40-83bc-6d8a46edd0a3
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriberReq'
+            examples:
+              SubscriberReq:
+                $ref: '#/components/examples/SubscriberReq'
+        required: true
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    delete:
+      tags:
+        - Subscriber Management
+      summary: Delete Subscriber
+      description: |-
+        Delete a single subscriber by specifying the internal _id. This value is created by Calix Support Cloud when the subscriber is created.
+
+        No return body.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: _id
+          in: path
+          schema:
+            type: string
+          description: _id
+          example: 7317b27e-528f-4c40-83bc-6d8a46edd0a3
+          required: true
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /provisioning-record:
+    post:
+      tags:
+        - Device Provisioning Record Management
+      summary: Create Provisioning Record
+      description: |-
+        Create a new Provisioning Record, using a valid Provisioning Record JSON objects, which does not contain "_id" or "createTime".
+
+        Returns the _id of the created record if successful.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProvisioningRecordReq'
+            examples:
+              ProvisioningRecordReq:
+                $ref: '#/components/examples/ProvisioningRecordReq'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+                example: d8f8b76c-ddfd-4e21-8ea1-f1750435c95a
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    get:
+      tags:
+        - Device Provisioning Record Management
+      summary: Retrieve all provisioning records or retrieve provisioning record by deviceId, subscriberId
+      description: |-
+        Retrieve all Provisioning Records, returning a JSON array of Provisioning Record JSON objects, each describing a full configuration.
+        There is no filtering nor limit/offset capability with this request.
+
+        Retrieve a Provisioning Record by the Device ID, which is one of:
+
+        - FSAN Serial Number
+        - Serial number as reported in the TR-69 INFORM message
+        - Calix Registration ID
+        - MAC address, as reported in the TR-69 INFORM message, in the format 00:11:22:33:44:55
+
+        Returns a JSON array of Provisioning Record JSON objects, each describing a full configuration.
+
+        Retrieve all Provisioning Records associated to a Subscriber, using the Subscriber _id value. You may need to query the Subscriber record by name/account/phone in order to obtain the _id value, then run the Provisioning Record query.
+        Returns a JSON array of Provisioning Record JSON objects, each describing a full configuration.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: deviceId
+          in: query
+          schema:
+            type: string
+          description: Device ID (FSAN/serial/RegID/MAC)
+          example: CXNK00001234
+        - name: subscriberId
+          in: query
+          schema:
+            type: string
+          description: Internal ID value of the associated Subscriber record
+          example: 45600aa6-ee09-4c0d-98e3-9569bc908673
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvisioningRecordArray'
+              examples:
+                ProvisioningRecordArray:
+                  $ref: '#/components/examples/ProvisioningRecordArray'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /provisioning-record/{provisioning-record-id}:
+    get:
+      tags:
+        - Device Provisioning Record Management
+      summary: Retrieve Provisioning Record by Internal ID
+      description: Retrieve a single Provisioning Record, using the internal ID of the record. Returns a single Provisioning Record JSON object describing a full configuration.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: provisioning-record-id
+          in: path
+          schema:
+            type: string
+          description: provisioning-record-id
+          example: 7317b27e-528f-4c40-83bc-6d8a46edd0a3
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvisioningRecord'
+              examples:
+                ProvisioningRecord:
+                  $ref: '#/components/examples/ProvisioningRecord'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    put:
+      tags:
+        - Device Provisioning Record Management
+      summary: Modify Provisioning Record
+      description: |-
+        Modify an existing provisioning record.
+        * You must specify the internal _id of the record to modify.
+        * When submitting changes, you must include the ENTIRE provisioning record, not just the changed section!
+
+        For example, when changing a Wi-Fi SSID on a device with voice service, you must first retrieve the entire Provisioning Record, modify the JSON with the new SSID value, and then submit the entire record to this API call.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: provisioning-record-id
+          in: path
+          schema:
+            type: string
+          description: provisioning-record-id
+          example: 7317b27e-528f-4c40-83bc-6d8a46edd0a3
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProvisioningRecordReq'
+            examples:
+              ProvisioningRecordReq:
+                $ref: '#/components/examples/ProvisioningRecordReq'
+        required: true
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    delete:
+      tags:
+        - Device Provisioning Record Management
+      summary: Delete Provisioning Record
+      description: |-
+        Delete a single Provisioning Record, using the internal _id value.
+
+        Returns no body.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: provisioning-record-id
+          in: path
+          schema:
+            type: string
+          description: provisioning-record-id
+          example: cdfc1c38-5836-4264-94d2-af0be7cf51bd
+          required: true
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /device-op:
+    post:
+      tags:
+        - TR-69 Device Operations
+      summary: Perform various TR-069 operations, including GetParameterValues, SetParameterValues, AddObject, DeleteObject, Reboot and FactoryReset.
+      description: |-
+        **Important Note** If an operation can be performed using the Provisioning Record, Calix recommends doing so, for a few reasons:
+
+        - The Provisoining Record is meant to abstract the details of the device data model, which may change.
+        - Changes to raw data model objects will not persist across a factory reset of the device. Values contained in the Provisioning Record will.
+
+        In addition to the operation and cpeIdentifier elements, the GetParameterValues contains an element "parameterNames" which is a JSON array of data model objects to retrieve. The call returns a JSON array, expressing the sections of the device's data model as requested.
+
+        In addition to the operation and cpeIdentifier elements, the SetParameterValues operation contains an element "parameterValues" which is a JSON array of data model objects to set. The element type is determined based on standard TR-98 data model types; vendor extensions will default to type string.
+
+        Add a TR-069 object to a given device. Specify the objectName with a trailing dot. The return paylod will indicate the instance number of the newly-created object.
+
+        Delete a TR-069 object from a given device. Specify the full object path including a trailing dot.
+
+        Requests a reboot for the specified device. This call will not return a result until the Connection Request has timed out, or the device has rebooted and sent a RebootResponse message. This could take minutes to complete.
+
+        Requests a factory reset for the specified device. This call will not return a result until the Connection Request has timed out, or the device has rebooted and sent a response message. This could take minutes to complete, and if the device does not know how to contact Support Cloud after the reset, it will time out.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceOpReq'
+            examples:
+              DeviceOpGetParameterValuesReq:
+                $ref: '#/components/examples/DeviceOpGetParameterValuesReq'
+              DeviceOpSetParameterValuesReq:
+                $ref: '#/components/examples/DeviceOpSetParameterValuesReq'
+              DeviceOpAddObjectReq:
+                $ref: '#/components/examples/DeviceOpAddObjectReq'
+              DeviceOpDeleteObjectReq:
+                $ref: '#/components/examples/DeviceOpDeleteObjectReq'
+              DeviceOpRebootReq:
+                $ref: '#/components/examples/DeviceOpRebootReq'
+              DeviceOpFactoryResetReq:
+                $ref: '#/components/examples/DeviceOpFactoryResetReq'
+        required: true
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                DeviceOpGetParameterValuesRsp:
+                  $ref: '#/components/examples/DeviceOpGetParameterValuesRsp'
+                DeviceOpSetParameterValuesRsp:
+                  $ref: '#/components/examples/DeviceOpSetParameterValuesRsp'
+                DeviceOpAddObjectRsp:
+                  $ref: '#/components/examples/DeviceOpAddObjectRsp'
+                DeviceOpDeleteObjectRsp:
+                  $ref: '#/components/examples/DeviceOpDeleteObjectRsp'
+                DeviceOpRebootRsp:
+                  $ref: '#/components/examples/DeviceOpRebootRsp'
+                DeviceOpFactoryResetRsp:
+                  $ref: '#/components/examples/DeviceOpFactoryResetRsp'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /group:
+    get:
+      tags:
+        - Device Group Management
+      summary: Retrieve All Device Groups
+      description: |-
+        Retrieves a list of all Device Groups.
+
+        Returns a JSON array of JSON objects, each describing a Device Group.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupArray'
+              examples:
+                GroupArray:
+                  $ref: '#/components/examples/GroupArray'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /group/{group-id}:
+    get:
+      tags:
+        - Device Group Management
+      summary: Retrieve Device Group by ID
+      description: |-
+        Retrieves a single Device Group by its internal ID.
+
+        Returns a JSON object describing the Device Group.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: group-id
+          in: path
+          schema:
+            type: string
+          description: group-id
+          example: 9110ebfb-97d7-4f0f-8738-8a5b014a0a8a
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Group'
+              examples:
+                Group:
+                  $ref: '#/components/examples/Group'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /static-group-member:
+    get:
+      tags:
+        - Device Group Management
+      summary: Retrieve all static group memberships or retrieve static group memberships by device
+      description: |-
+        Retrieve all Static Group Membership data. Returns a JSON Array of Device Group Membership JSON Object records.
+
+        Retrieve Static Group Memberships, searching by device information. A device can belong to more than one static group, so multiple records may be returned even for a single device.
+        Returns a JSON Array of Device Group Membership JSON Object records matching the query.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: bDiscovered
+          in: query
+          schema:
+            type: boolean
+          description: If present, this flag returns only Discovered devices (those which have successfully checked in to the ACS).
+        - name: bUndiscovered
+          in: query
+          schema:
+            type: boolean
+          description: If present, this flag returns only devices which have not checked in to the ACS.
+        - name: groupId
+          in: query
+          schema:
+            type: string
+          description: The _id value of the Static Group to retrieve the device from.
+          example: e66c8389-e62e-453e-ae84-9029783937b3
+        - name: memberInfo
+          in: query
+          schema:
+            type: string
+          description: One of FSAN ID, Serial number, Registration ID, or MAC address. Use any of these strings to search for membership information for a matching device.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaticGroupMemberArray'
+              examples:
+                StaticGroupMemberArray:
+                  $ref: '#/components/examples/StaticGroupMemberArray'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    post:
+      tags:
+        - Device Group Management
+      summary: Add a Device or Provisioning Record to a Static Group
+      description: |-
+        Adds a specified device or provisioning record to a Static Group, by creating a JSON object describing the membership.
+
+        Returns the _id of the Device Group Membership record if successful.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaticGroupMemberReq'
+            examples:
+              StaticGroupMemberReq:
+                $ref: '#/components/examples/StaticGroupMemberReq'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+                example: d74d3aa2-bbb5-4af7-8365-3262ddddf0f5
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    delete:
+      tags:
+        - Device Group Management
+      summary: Remove a device from a static group or all static groups
+      description: |-
+        Remove a device from a static group by specifying the group _id value and an identifier for the device (FSAN, serial number, Registration ID, or MAC address)
+        Returns a count of deleted records if successful, or an empty JSON array if no devices match.
+
+        Remove a device from all static groups by specifying an identifier for the device (FSAN, serial number, Registration ID, MAC address, device record internal ID, or Provisioning Record internal _id)
+        Returns a count of deleted records if successful, or an empty JSON array if no devices match.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: groupId
+          in: query
+          schema:
+            type: string
+          description: The _id value of the Static Group to remove the device from.
+          example: e66c8389-e62e-453e-ae84-9029783937b3
+        - name: memberInfo
+          in: query
+          schema:
+            type: string
+          description: One of FSAN ID, Serial number, Registration ID, or MAC address. Use any of these strings to select the device to remove.
+          example: CXNK001D9031
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  numberOfRecords:
+                    type: integer
+                    example: 1
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /static-group-member/{group-membership-id}:
+    get:
+      tags:
+        - Device Group Management
+      summary: Retrieve Single Static Group Membership Record
+      description: |-
+        Retrieve a single Static Group Membership by internal ID.
+
+        Returns a Device Group Membership JSON Object record.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: group-membership-id
+          in: path
+          schema:
+            type: string
+          description: group-membership-id
+          example: d74d3aa2-bbb5-4af7-8365-3262ddddf0f5
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaticGroupMember'
+              examples:
+                StaticGroupMember:
+                  $ref: '#/components/examples/StaticGroupMember'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+    delete:
+      tags:
+        - Device Group Management
+      summary: Remove a device from a Static Group by membership ID
+      description: |-
+        Remove a device from a static group by specifying the Membership Record _id value.
+
+        Returns no body.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: group-membership-id
+          in: path
+          schema:
+            type: string
+          description: group-membership-id
+          example: d74d3aa2-bbb5-4af7-8365-3262ddddf0f5
+          required: true
+      responses:
+        '200':
+          description: OK
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+  /dial-plan:
+    get:
+      tags:
+        - Dial Plan Management
+      summary: >-
+        When no query parameter or only skip and limit parameter passed, or
+        description parameter passed, it will return response as dial-plan
+        array. Default Dial Plan will always return, so when even retrieve only
+        one another dial plan except default one, response will return 2
+        results. With other query parameter, it will return response as
+        dial-plan object.
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: skip
+          in: query
+          description: skip
+          example: 0
+          schema:
+            type: number
+            format: int32
+        - name: limit
+          in: query
+          description: limit
+          example: 2
+          schema:
+            type: number
+            format: int32
+        - name: name
+          in: query
+          description: name of dial-plan
+          example: lisa_test
+          schema:
+            type: string
+        - name: _id
+          in: query
+          description: _id of dial-plan
+          example: 7697c39f-950a-47c7-ba77-9e9d9f618d57
+          schema:
+            type: string
+        - name: description
+          in: query
+          description: description of dial-plan
+          example: carl_test
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/DialPlanArray'
+                  - $ref: '#/components/schemas/DialPlan'
+              examples:
+                DialPlanArray:
+                  $ref: '#/components/examples/DialPlanArray'
+                DialPlan:
+                  $ref: '#/components/examples/DialPlan'
+        '401':
+          description: Unauthorized Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/429Response'
+
+components:
+  schemas:
+    Device:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: The internal ID string for this system (auto generated by the ACS server).
+        manufacturer:
+          type: string
+          description: The Manufacturer of the system, for example "Calix".
+        manufacturerOUI:
+          type: string
+          description: Organizational unique identifier of the device manufacturer, such as "000631" for Calix.
+        productClass:
+          type: string
+          description: Identifier of the class of product for which the serial number applies. That is, for a given manufacturer, this parameter is used to identify the product or class of product over which the serial number is unique.
+        modelName:
+          type: string
+        hardwareVersion:
+          type: string
+          description: A string identifying the particular system model and version.
+        softwareVersion:
+          type: string
+          description: A string identifying the software version currently installed in the system.
+        serialNumber:
+          type: string
+          description: System Serial Number, for example "CXNK00186F49"
+        registrationId:
+          type: string
+        macAddress:
+          type: string
+        periodicInformInterval:
+          type: integer
+        dataModelName:
+          type: string
+        timezoneOffset:
+          type: string
+        ipAddress:
+          type: string
+        changeCounter:
+          type: integer
+        defaultGateway:
+          type: string
+        subnetMask:
+          type: string
+        wapGatewaySn:
+          type: string
+        provRecordStatus:
+          type: string
+        opMode:
+          type: string
+        wanAccessType:
+          type: string
+        stunEnabled:
+          type: boolean
+        udpConnectionRequestAddr:
+          type: string
+        lastInformTime:
+          type: string
+        createTime:
+          type: string
+          description: Date/Time (in ISO8601 format) when this device record was created in Calix Cloud (either via this API or via auto discovery). This attribute is generated by the ACS server thus read-only to the API clients.
+        hardwareSerialNumber:
+          type: string
+    DeviceArray:
+      type: array
+      items:
+        $ref: '#/components/schemas/Device'
+    SubscriberReq:
+      type: object
+      properties:
+        customId:
+          type: string
+        name:
+          type: string
+        locations:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubscriberLocation'
+    Subscriber:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: The internal ID string for this CPE device (auto generated by the ACS server; read-only).
+        customId:
+          type: string
+          description: A customer ID value that can uniquely identify this subscriber location, for example, a circuit ID, or the account number plus street address. This value is displayed in Calix Support Cloud as "Subscriber ID". If a creation or update request contains a "customId" value that is already being used by an existing subscriber record, the request will be rejected with HTTP status code "409 Conflict".
+        name:
+          type: string
+          description: The display name to be used for this subscriber location. This value can be repeated for multiple Subscriber records.
+        locations:
+          type: array
+          description: A subscriber may have 0 or 1 location. As of May 2018, support for multiple locations is discontinued. The location is represented as a JSON object, with elements shown below.
+          items:
+            $ref: '#/components/schemas/SubscriberLocation'
+    SubscriberLocation:
+      type: object
+      properties:
+        address:
+          type: object
+          description: |-
+            Physical address of this location, consisting of elements:
+            - streetLine1
+            - streetLine2
+            - city
+            - state
+            - zip
+            - country
+          properties:
+            streetLine1:
+              type: string
+            state:
+              type: string
+            country:
+              type: string
+            city:
+              type: string
+            zip:
+              type: string
+        contacts:
+          type: array
+          description: |-
+            Calix Support Cloud will only use a single contact object, using elements:
+            - firstName
+            - lastName
+            - phone
+            - email
+          items:
+            type: object
+            properties:
+              phone:
+                type: string
+              email:
+                type: string
+                format: email
+        devices:
+          type: array
+          description: |-
+            An array of strings, with each string in the array referring to a device installed (or to be installed) in this subscriber location. Allowed device identifiers are:
+            - The _id string of the device already defined in the system.
+            - The FSAN Serial Number, or other serial number as reported in the TR-69 INFORM message
+            - The Registration ID for Calix equipment
+            - A hardware MAC address (as reported in the TR-69 INFORM). This address must contain six groups of two hexadecimal characters, separated by colons in canonical order, such as 00:06:31:00:11:22
+          items:
+            type: string
+    SubscriberArray:
+      type: array
+      items:
+        $ref: '#/components/schemas/Subscriber'
+    ProvisioningRecordReq:
+      type: object
+      properties:
+        opMode:
+          type: string
+          description: |
+            The operational mode of the device, which must be one of:
+            |Mode	|Description|
+            |----|----|
+            |RG	|Residential Gateway|
+            |WAP-IGMP	|Wireless Access Point <br> Applies only to 844E devices in extender mode|
+            |Modem	|A DSL modem. Service provisioning is not allowed in this mode.|
+            |Managed ONT	|Applies only to Calix Active Ethernet ONT 844GE. This is an advanced mode, and as such provisioning these devices must be done through the Calix Support Cloud GUI.|
+          example: RG
+        deviceId:
+          type: string
+          description: |
+            As with the subscriber record, this ID can be one of:
+            - The _id string of the device already defined in the system.
+            - The FSAN Serial Number, or other serial number as reported in the TR-69 INFORM message
+            - The Registration ID for Calix equipment
+            - A hardware MAC address (as reported in the TR-69 INFORM). This address must contain six groups of two hexadecimal characters, separated by colons in canonical order, such as 00:06:31:00:11:22
+          example: CXNK00001234
+        subscriberId:
+          type: string
+          description: The _id value of the subscriber record associated with this device
+          example: 45600aa6-ee09-4c0d-98e3-9569bc908673
+        data:
+          type: object
+          description: |
+            The data object contains configuration related to the WAN High-Speed Internet (HSI) service. Supported JSON elements are:
+              |Element	|Type	|Description|
+              |----|----|----|
+              |Enable	|Boolean	|State of the HSI service (true = enabled, false = disabled)|
+          properties:
+            Pbit:
+              type: integer
+              format: int64
+              example: 0
+            VlanId:
+              type: integer
+              format: int64
+              example: 888
+            Enable:
+              type: boolean
+            pppoe:
+              type: object
+              properties:
+                Password:
+                  type: string
+                  example: my-ppp-password
+                Username:
+                  type: string
+                  example: some@user.org
+        voice:
+          type: object
+          description: |
+            A JSON object defining voice service settings, which includes both top-level common attributes as well as per-line settings. Settings common to both lines include:
+              |Element	|Type	|Description|
+              |----|----|----|
+              |ServiceType	|String	|Voice protocol, one of:<br> - SIP<br> - H.248<br> - MGCP<br> - X_000631_TDMGW (Calix TDM Gateway)|
+              |FaxT38	|JSON Object	|A JSON object with boolean element "Enable" describing the use of T.38 Fax Relay (true = enabled, false = disabled)|
+              |DialPlan	|String	|The internal _id of a dial plan, or the string "system-default". Dial plans must be configured via the GUI, and only apply to SIP services.|
+          properties:
+            DialPlan:
+              type: string
+              example: system-default
+            ServiceType:
+              type: string
+              example: SIP
+            FaxT38:
+              type: object
+              properties:
+                Enable:
+                  type: boolean
+            X_CALIX_SXACC_RG_WAN:
+              type: object
+              properties:
+                ServiceConnectionType:
+                  type: string
+                  example: DHCP
+            Line:
+              type: object
+              properties:
+                '1':
+                  type: object
+                  properties:
+                    SIP:
+                      type: object
+                      description: |
+                        SIP settings for the line, with the following syntax:
+                          |Element	|Type	|Description|
+                          |----|----|----|
+                          |AuthUserName	|String	|SIP Username|
+                          |AuthPassword	|String	|SIP Password|
+                          |URI	|String	|SIP URI|
+                      properties:
+                        AuthPassword:
+                          type: string
+                          example: my-sip-password
+                        AuthUserName:
+                          type: string
+                          example: '9191234567'
+                        URI:
+                          type: string
+                          example: '9191234567'
+                    CallingFeatures:
+                      type: object
+                      description: |
+                        Optional endpoint-based calling features. These are generally all enabled except for Direct Connect, and features are controlled from the softswitch. Syntax:
+                          |Element	|Type	|Description|
+                          |----|----|----|
+                          |CallerIDEnable	|Boolean	|Enable/Disable Caller ID|
+                          |CallWaitingEnable	|Boolean	|SIPEnable/Disable Call Waiting|
+                          |X_000631_ThreewayCallingEnable	|Boolean	|Enable/Disable Three-Way Calling|
+                          |MWIEnable	|Boolean	|Enable/disable Message Waiting Indicator|
+                          |X_000631_DirectConnectEnable	|Boolean	|Enables/Disables direct connect such as hot/warm line feature.|
+                          |X_000631_DirectConnectNumber	|String	|Stores the Hot/Warm line number to be used if the direct connect feature is enabled.<br>If "X_000631_DirectConnectEnable" is set to true, this field must contain a valid phone number.|
+                          |X_000631_DirectConnectTimer	|Integer	|Direct connect timer in seconds, 0 indicates hotline, none-zero indicates warm line.<br>Valid Value Range: 0-35|
+                      properties:
+                        X_000631_DirectConnectEnable:
+                          type: boolean
+                        CallWaitingEnable:
+                          type: boolean
+                        X_000631_DirectConnectTimer:
+                          type: integer
+                          format: int64
+                          example: 0
+                        MWIEnable:
+                          type: boolean
+                        CallerIDEnable:
+                          type: boolean
+                        X_000631_ThreewayCallingEnable:
+                          type: boolean
+                        X_000631_DirectConnectNumber:
+                          type: string
+                          example: ''
+                    Enable:
+                      type: string
+                      description: Administrative state of the voice line, "Enabled" or "Disabled".
+                      example: Enabled
+                    VoiceProcessing:
+                      type: object
+                      description: |
+                        Voice processing and loss plan setting:
+                          |Element	|Type	|Description|
+                          |----|----|----|
+                          |ReceiveGain	|Integer	|Gain in 0.1 dB to apply to the received voice signal after decoding.<br>Must be in the range between -120 (-12dB) and 60 (6dB).|
+                          |TransmitGain	|Integer	|Gain in 01.dB to apply to the transmitted voice signal prior to encoding.<br>Must be in the range between -120 (-12dB) and 60 (6dB).|
+                        Reference loss plans:
+                          |Loss Plan	|RX Gain	|TX Gain|
+                          |----|----|----|
+                          |GR-909	|-40 (-4dB)	|-20 (-2dB)|
+                          |ANSI	|-90 (-9dB)	|-30 (-3dB)|
+                          |ETSI-PSTN	|-110 (-11dB)	|-40 (-4dB)|
+                      properties:
+                        ReceiveGain:
+                          type: integer
+                          format: int64
+                          example: -90
+                        TransmitGain:
+                          type: integer
+                          format: int64
+                          example: -30
+                '2':
+                  type: object
+                  properties:
+                    Enable:
+                      type: string
+                      example: Disabled
+        video:
+          type: object
+          description: Contains a single Boolean element "Enable" to specify enabled/disabled state of video service.
+          properties:
+            VlanId:
+              type: integer
+              format: int64
+              example: 999
+            Pbit:
+              type: integer
+              format: int64
+              example: 4
+            Enable:
+              type: boolean
+        modelName:
+          type: string
+          description: The device's model name, for example "844G-1" or "GS2026E"
+          example: '844E-1'
+        wifi:
+          type: object
+          description: A JSON object defining Wi-Fi configuration. Each child represents a single SSID configuration. See the Wi-Fi Configuration Per-SSID section below for details.
+          properties:
+            '1':
+              type: object
+              properties:
+                KeyPassphrase:
+                  type: string
+                  description: The Wi-Fi password, an ASCII value from which the keys are generated
+                  example: s3crets!!
+                IEEE11iEncryptionModes:
+                  type: string
+                  example: AESEncryption
+                Enable:
+                  type: boolean
+                  description: Enable or disable service on the SSID
+                SSIDAdvertisementEnabled:
+                  type: boolean
+                  description: Determines whether the SSID should be broadcast (true) or hidden (false)
+                BeaconType:
+                  type: string
+                  description: |
+                    The beacon type used on this SSID. Possible values:
+                    - None - No SSID present
+                    - Basic - WEP or no security
+                    - WPA - For WPA(v1)
+                    - 11i - For WPA2
+                    - WPAand11i - For WPA/WPA2
+                    - BasicandWPAand11i - For WEP/WPA/WPA2
+                    - WPA3 - For WPA3
+                    - 11iandWPA3 - For WPA2/WPA3
+                  example: WPAand11i
+                WPAEncryptionModes:
+                  type: string
+                  description: |
+                    Encryption mode to be used with WPA, must be one of:
+                    - AESEncryption
+                    - TKIPEncryption
+                    - TKIPandAESEncryption
+
+                    Note that on Calix GigaFamily devices' 5GHz radio, only AESEncryption is supported.
+                  example: AESEncryption
+                SSID:
+                  type: string
+                  description: The SSID value or Wi-Fi network name
+                  example: Test User Home
+                RadioEnabled:
+                  type: boolean
+                  description: |
+                    Indicates whether or not the access point radio is enabled.
+
+                    Please note that this attribute may not be applicable on all SSID instances. For example, this attribute is only applicable on SSID instance 1 and 9 for Calix GigaCenter/GigaHub devices, controlling the state of the 2.4GHz and 5GHz radios, respectively.
+            '9':
+              type: object
+              properties:
+                KeyPassphrase:
+                  type: string
+                  example: s3crets!!
+                IEEE11iEncryptionModes:
+                  type: string
+                  example: AESEncryption
+                Enable:
+                  type: boolean
+                SSIDAdvertisementEnabled:
+                  type: boolean
+                BeaconType:
+                  type: string
+                  example: WPAand11i
+                WPAEncryptionModes:
+                  type: string
+                  example: AESEncryption
+                SSID:
+                  type: string
+                  example: Test User Home
+                RadioEnabled:
+                  type: boolean
+    ProvisioningRecord:
+      allOf:
+        - type: object
+          properties:
+            _id:
+              type: string
+              description: The internal ID of the associated CPE device, generated by the server (read-only).
+        - $ref: '#/components/schemas/ProvisioningRecordReq'
+    ProvisioningRecordArray:
+      type: array
+      items:
+        $ref: '#/components/schemas/ProvisioningRecord'
+    DeviceOpReq:
+      type: object
+      properties:
+        operation:
+          type: string
+          description: |
+            One of:
+            - GetParameterValues
+            - SetParameterValues
+            - AddObject
+            - DeleteObject
+            - Reboot
+            - FactoryReset
+        cpeIdentifier:
+          type: object
+          description: |
+            A JSON object identifying the CPE device to perform the operation against. The object should contain one element to match against, with a value to match. Valid elements to match are:
+            - serialNumber
+            - macAddress
+            - registrationId
+
+            For example:
+            { "cpeIdentifier": { "serialNumber" : "CXNK00205240" } }
+            { "cpeIdentifier": { "macAddress" : "00:11:22:33:44:55" } }
+          properties:
+            serialNumber:
+              type: string
+        parameterNames:
+          type: array
+          items:
+            type: string
+    Group:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: Internal identifer for the Device Group, generated by the server upon creation.
+        name:
+          type: string
+          description: The user-visible name of the device group, which must be unique.
+        description:
+          type: string
+          description: Descriptive text related to the device group
+        type:
+          type: string
+          description: Device group type, either "dynamic" or "static". Devices may only be manually added to static groups; dynamic groups contain rules describing the devices to match automatically.
+          enum:
+            - static
+            - dynamic
+        allowInheritance:
+          type: boolean
+    GroupArray:
+      type: array
+      items:
+        $ref: '#/components/schemas/Group'
+    StaticGroupMember:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: Internal identifer for the Membership Record, generated by the server upon creation.
+        groupId:
+          type: string
+          description: The internal _id value of the group to which this device belongs
+        type:
+          type: string
+          description: |
+            A string describing which device element to bind the membership to. Possible values:
+            - FSAN - use the FSAN serial number
+            - Serial Number - use the device serial number reported via TR-69 INFORM
+            - Registration ID - use a Calix Registration ID
+            - MAC Address - use the hardware MAC of the device as reported via TR-69 INFORM
+            - Provisioning Record - use the _id of the Provisioning Record
+        memberInfo:
+          type: string
+          description: This string contains the actual value used to select the group member. The format of this value corresponds to the Type field. For example, if Type = FSAN, the memberInfo string should contain an FSAN serial number.
+        orgId:
+          type: string
+        deviceRecordId:
+          type: string
+          description: If the device specified by the "memberInfo" field has already been discovered by the system, this field contains the internal _id string of the device record.
+        createTime:
+          type: string
+          description: Creation date/time of the Group Membership record
+    StaticGroupMemberArray:
+      type: array
+      items:
+        $ref: '#/components/schemas/StaticGroupMember'
+    StaticGroupMemberReq:
+      type: object
+      properties:
+        groupId:
+          type: string
+        type:
+          type: string
+        memberInfo:
+          type: string
+    DialPlan:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: The internal ID string for this dial plan (auto generated by the ACS server).
+        name:
+          type: string
+          description: |-
+            The name of the dial plan.
+            Must be unique (i.e. multiple dial plans cannot share the same name)
+        orgId:
+          type: string
+        rules:
+          type: array
+          description: |-
+            An Array of Strings with each string represent 1 rule.
+            Valid rule patterns:
+            - ^| rule separator
+            - ^[a-b] range match
+            - ^{n} range match length
+            - ^* extended range match
+            - ^T digit timeout
+            - ^S match asterisk
+            - ^c confirmation tone
+            - ^r recall tone
+            - ^d dial tone
+            - ^' outside dial tone
+            - ^n no local disconnect
+          items:
+            type: string
+        longTimer:
+          type: integer
+          description: |-
+            Optional Digit long timer, in seconds.
+            The value of shortTimer attribute must be between 4 and 20.
+        shortTimer:
+          type: integer
+          description: |-
+            Optional Digit short timer, in seconds.
+            The value of shortTimer attribute must be between 1 and 16.
+        description:
+          type: string
+          description: A description string for the dial plan.
+    DialPlanArray:
+      type: array
+      items:
+        $ref: '#/components/schemas/DialPlan'
+    429Response:
+      type: object
+      properties:
+        errorCode:
+          type: number
+          example: 429
+        errorMessage:
+          type: string
+          example: "Too Many Requests"
+    Unauthorized:
+      type: object
+      properties:
+        errorCode:
+          type: integer
+          example: 401
+        errorMessage:
+          type: string
+          enum:
+            - Unauthorized
+      description: Unauthorized Request due to missing/invalid apiKey
+  examples:
+    Device:
+      value: {
+        "_id": "12837558-000631-CXNK001D9030",
+        "manufacturer": "Calix",
+        "manufacturerOUI": "000631",
+        "productClass": "ENT",
+        "modelName": "844E-1",
+        "hardwareVersion": "3000219601",
+        "softwareVersion": "12.2.8.1.11",
+        "serialNumber": "CXNK001D9030",
+        "registrationId": "",
+        "macAddress": "00:06:31:ed:f7:b0",
+        "periodicInformInterval": 86400,
+        "dataModelName": "tr098",
+        "timezoneOffset": "-08:00",
+        "ipAddress": "192.168.92.2",
+        "changeCounter": 24,
+        "defaultGateway": "192.168.92.1",
+        "subnetMask": "255.255.255.0",
+        "wapGatewaySn": "FTX133981PW",
+        "provRecordStatus": "Succeeded",
+        "opMode": "RG",
+        "wanAccessType": "CopperEthernet",
+        "stunEnabled": true,
+        "udpConnectionRequestAddr": "99.111.154.74:30005",
+        "lastInformTime": "2019-04-17T05:40:38.904Z",
+        "createTime": "2019-03-20T13:36:00.657Z",
+        "hardwareSerialNumber": "261503000429"
+      }
+    DeviceArray:
+      value: [
+        {
+          "_id": "12837558-000631-CXNK001D9030",
+          "manufacturer": "Calix",
+          "manufacturerOUI": "000631",
+          "productClass": "ENT",
+          "modelName": "844E-1",
+          "hardwareVersion": "3000219601",
+          "softwareVersion": "12.2.8.1.11",
+          "serialNumber": "CXNK001D9030",
+          "registrationId": "",
+          "macAddress": "00:06:31:ed:f7:b0",
+          "periodicInformInterval": 86400,
+          "dataModelName": "tr098",
+          "timezoneOffset": "-08:00",
+          "ipAddress": "192.168.92.2",
+          "changeCounter": 24,
+          "defaultGateway": "192.168.92.1",
+          "subnetMask": "255.255.255.0",
+          "wapGatewaySn": "FTX133981PW",
+          "provRecordStatus": "Succeeded",
+          "opMode": "RG",
+          "wanAccessType": "CopperEthernet",
+          "stunEnabled": true,
+          "udpConnectionRequestAddr": "99.111.154.74:30005",
+          "lastInformTime": "2019-04-17T05:40:38.904Z",
+          "createTime": "2019-03-20T13:36:00.657Z",
+          "hardwareSerialNumber": "261503000429"
+        },
+        {
+          "_id": "12837558-000631-CXNK001D9031",
+          "manufacturerOUI": "000631",
+          "serialNumber": "CXNK001D9031",
+          "createTime": "2019-04-09T16:04:36.630Z"
+        },
+        {
+          "_id": "12837558-CCBE59-CXNK005763A3",
+          "manufacturer": "Calix",
+          "manufacturerOUI": "CCBE59",
+          "productClass": "GigaSpire",
+          "modelName": "GS2020E",
+          "hardwareVersion": "3000282601",
+          "softwareVersion": "19.1.0.1.4",
+          "serialNumber": "CXNK005763A3",
+          "registrationId": "",
+          "macAddress": "cc:be:59:fc:07:70",
+          "periodicInformInterval": 86400,
+          "dataModelName": "tr098",
+          "timezoneOffset": "-04:00",
+          "ipAddress": "192.168.10.191",
+          "changeCounter": 1,
+          "opRole": "Controller",
+          "defaultGateway": "192.168.10.1",
+          "subnetMask": "255.255.255.0",
+          "opMode": "RG",
+          "wanAccessType": "CopperEthernet",
+          "stunEnabled": true,
+          "lastInformTime": "2019-05-20T18:13:01.371Z",
+          "createTime": "2019-05-10T18:53:59.776Z",
+          "hardwareSerialNumber": "391806000136"
+        },
+        {
+          "_id": "12837558-44657F-CXNK005A77A9",
+          "manufacturer": "Calix",
+          "manufacturerOUI": "44657F",
+          "productClass": "GigaSpire",
+          "modelName": "GS2026E",
+          "hardwareVersion": "3000281011",
+          "softwareVersion": "19.1.0.1.4",
+          "serialNumber": "CXNK005A77A9",
+          "registrationId": "",
+          "macAddress": "44:65:7f:14:8f:60",
+          "periodicInformInterval": 86400,
+          "dataModelName": "tr098",
+          "timezoneOffset": "-04:00",
+          "ipAddress": "192.168.1.71",
+          "changeCounter": 15,
+          "opRole": "Controller",
+          "defaultGateway": "192.168.1.254",
+          "subnetMask": "255.255.255.0",
+          "opMode": "RG",
+          "wanAccessType": "CopperEthernet",
+          "stunEnabled": true,
+          "udpConnectionRequestAddr": "99.111.154.74:60018",
+          "lastInformTime": "2019-05-21T13:18:01.219Z",
+          "createTime": "2019-04-08T20:55:53.295Z",
+          "hardwareSerialNumber": "391809000281"
+        }
+      ]
+    SubscriberReq:
+      value: {
+        "customId": "67890",
+        "name": "Test user",
+        "locations": [
+          {
+            "address": {
+              "streetLine1": "123 Oak St",
+              "city": "Anytown",
+              "state": "ZZ",
+              "zip": "00000",
+              "country": "USA"
+            },
+            "contacts": [
+              {
+                "phone": "919-123-4567",
+                "email": "some@user.org"
+              }
+            ],
+            "devices": [
+                "CXNK00001234"
+            ]
+          }
+        ]
+      }
+    Subscriber:
+      value: {
+        "_id": "7317b27e-528f-4c40-83bc-6d8a46edd0a3",
+        "customId": "67890",
+        "name": "Test user",
+        "locations": [
+          {
+            "address": {
+              "streetLine1": "123 Oak St",
+              "city": "Anytown",
+              "state": "ZZ",
+              "zip": "00000",
+              "country": "USA"
+            },
+            "contacts": [
+              {
+                "phone": "919-123-4567",
+                "email": "some@user.org"
+              }
+            ],
+            "devices": [
+                "CXNK00001234"
+            ]
+          }
+        ]
+      }
+    SubscriberArray:
+      value: [
+        {
+          "_id": "7317b27e-528f-4c40-83bc-6d8a46edd0a3",
+          "customId": "67890",
+          "name": "Test user",
+          "locations": [
+            {
+              "address": {
+                "streetLine1": "123 Oak St",
+                "city": "Anytown",
+                "state": "ZZ",
+                "zip": "00000",
+                "country": "USA"
+              },
+              "contacts": [
+                {
+                  "phone": "919-123-4567",
+                  "email": "some@user.org"
+                }
+              ],
+              "devices": [
+                  "CXNK00001234"
+              ]
+            }
+          ]
+        }
+      ]
+    ProvisioningRecordReq:
+      value:  {
+        "opMode": "RG",
+        "deviceId": "CXNK00001234",
+        "subscriberId": "45600aa6-ee09-4c0d-98e3-9569bc908673",
+        "data": {
+          "Enable": true,
+          "pppoe": {
+            "Username": "some@user.org",
+            "Password": "my-ppp-password"
+          },
+          "VlanId": 888,
+          "Pbit": 0
+        },
+        "video": {
+          "Enable": true,
+          "VlanId": 999,
+          "Pbit": 4
+        },
+        "voice": {
+          "ServiceType": "SIP",
+          "FaxT38": {
+            "Enable": false
+          },
+          "DialPlan": "system-default",
+          "X_CALIX_SXACC_RG_WAN": {
+            "ServiceConnectionType": "DHCP"
+          },
+          "Line": {
+            "1": {
+              "Enable": "Enabled",
+              "SIP": {
+                "AuthUserName": "9191234567",
+                "AuthPassword": "my-sip-password",
+                "URI": "9191234567"
+              },
+              "CallingFeatures": {
+                "CallerIDEnable": true,
+                "CallWaitingEnable": true,
+                "X_000631_ThreewayCallingEnable": true,
+                "MWIEnable": true,
+                "X_000631_DirectConnectEnable": false,
+                "X_000631_DirectConnectNumber": "",
+                "X_000631_DirectConnectTimer": 0
+              },
+              "VoiceProcessing": {
+                "ReceiveGain": -90,
+                "TransmitGain": -30
+              }
+            },
+            "2": {
+              "Enable": "Disabled"
+            }
+          }
+        },
+        "wifi": {
+          "1": {
+            "Enable": true,
+            "SSID": "Test User Home",
+            "SSIDAdvertisementEnabled": true,
+            "BeaconType": "WPAand11i",
+            "IEEE11iEncryptionModes": "AESEncryption",
+            "WPAEncryptionModes": "AESEncryption",
+            "KeyPassphrase": "s3crets!!",
+            "RadioEnabled": true
+          },
+          "9": {
+            "Enable": true,
+            "SSID": "Test User Home",
+            "SSIDAdvertisementEnabled": true,
+            "BeaconType": "WPAand11i",
+            "IEEE11iEncryptionModes": "AESEncryption",
+            "WPAEncryptionModes": "AESEncryption",
+            "KeyPassphrase": "s3crets!!",
+            "RadioEnabled": true
+          }
+        },
+        "modelName": "844E-1"
+      }
+    ProvisioningRecordArray:
+      value: [
+        {
+          "_id": "cdfc1c38-5836-4264-94d2-af0be7cf51bd",
+          "opMode": "RG",
+          "deviceId": "CXNK00001234",
+          "subscriberId": "45600aa6-ee09-4c0d-98e3-9569bc908673",
+          "data": {
+            "Enable": true,
+            "pppoe": {
+              "Username": "some@user.org",
+              "Password": "my-ppp-password"
+            },
+            "VlanId": 888,
+            "Pbit": 0
+          },
+          "video": {
+            "Enable": true,
+            "VlanId": 999,
+            "Pbit": 4
+          },
+          "voice": {
+            "ServiceType": "SIP",
+            "FaxT38": {
+              "Enable": false
+            },
+            "DialPlan": "system-default",
+            "X_CALIX_SXACC_RG_WAN": {
+              "ServiceConnectionType": "DHCP"
+            },
+            "Line": {
+              "1": {
+                "Enable": "Enabled",
+                "SIP": {
+                  "AuthUserName": "9191234567",
+                  "AuthPassword": "my-sip-password",
+                  "URI": "9191234567"
+                },
+                "CallingFeatures": {
+                  "CallerIDEnable": true,
+                  "CallWaitingEnable": true,
+                  "X_000631_ThreewayCallingEnable": true,
+                  "MWIEnable": true,
+                  "X_000631_DirectConnectEnable": false,
+                  "X_000631_DirectConnectNumber": "",
+                  "X_000631_DirectConnectTimer": 0
+                },
+                "VoiceProcessing": {
+                  "ReceiveGain": -90,
+                  "TransmitGain": -30
+                }
+              },
+              "2": {
+                "Enable": "Disabled"
+              }
+            }
+          },
+          "wifi": {
+            "1": {
+              "Enable": true,
+              "SSID": "Test User Home",
+              "SSIDAdvertisementEnabled": true,
+              "BeaconType": "WPAand11i",
+              "IEEE11iEncryptionModes": "AESEncryption",
+              "WPAEncryptionModes": "AESEncryption",
+              "KeyPassphrase": "s3crets!!",
+              "RadioEnabled": true
+            },
+            "9": {
+              "Enable": true,
+              "SSID": "Test User Home",
+              "SSIDAdvertisementEnabled": true,
+              "BeaconType": "WPAand11i",
+              "IEEE11iEncryptionModes": "AESEncryption",
+              "WPAEncryptionModes": "AESEncryption",
+              "KeyPassphrase": "s3crets!!",
+              "RadioEnabled": true
+            }
+          },
+          "modelName": "844E-1",
+          "orgId": "12837558"
+        }
+      ]
+    ProvisioningRecord:
+      value: {
+        "_id": "cdfc1c38-5836-4264-94d2-af0be7cf51bd",
+        "opMode": "RG",
+        "deviceId": "CXNK00001234",
+        "subscriberId": "45600aa6-ee09-4c0d-98e3-9569bc908673",
+        "data": {
+          "Enable": true,
+          "pppoe": {
+            "Username": "some@user.org",
+            "Password": "my-ppp-password"
+          },
+          "VlanId": 888,
+          "Pbit": 0
+        },
+        "video": {
+          "Enable": true,
+          "VlanId": 999,
+          "Pbit": 4
+        },
+        "voice": {
+          "ServiceType": "SIP",
+          "FaxT38": {
+            "Enable": false
+          },
+          "DialPlan": "system-default",
+          "Line": {
+            "1": {
+              "Enable": "Enabled",
+              "SIP": {
+                "AuthUserName": "9191234567",
+                "AuthPassword": "my-sip-password",
+                "URI": "9191234567"
+              },
+              "CallingFeatures": {
+                "CallerIDEnable": true,
+                "CallWaitingEnable": true,
+                "X_000631_ThreewayCallingEnable": true,
+                "MWIEnable": true,
+                "X_000631_DirectConnectEnable": false,
+                "X_000631_DirectConnectNumber": "",
+                "X_000631_DirectConnectTimer": 0
+              },
+              "VoiceProcessing": {
+                "ReceiveGain": -90,
+                "TransmitGain": -30
+              }
+            },
+            "2": {
+              "Enable": "Disabled"
+            }
+          }
+        },
+        "wifi": {
+          "1": {
+            "Enable": true,
+            "SSID": "Test User Home",
+            "SSIDAdvertisementEnabled": true,
+            "BeaconType": "WPAand11i",
+            "IEEE11iEncryptionModes": "AESEncryption",
+            "WPAEncryptionModes": "AESEncryption",
+            "KeyPassphrase": "s3crets!!",
+            "RadioEnabled": true
+          },
+          "9": {
+            "Enable": true,
+            "SSID": "Test User Home",
+            "SSIDAdvertisementEnabled": true,
+            "BeaconType": "WPAand11i",
+            "IEEE11iEncryptionModes": "AESEncryption",
+            "WPAEncryptionModes": "AESEncryption",
+            "KeyPassphrase": "s3crets!!",
+            "RadioEnabled": true
+          }
+        },
+        "modelName": "844E-1",
+        "orgId": "12837558"
+      }
+    DeviceOpGetParameterValuesReq:
+      value: {
+        "operation": "GetParameterValues",
+        "cpeIdentifier": {
+          "serialNumber" : "CXNK005A77A9"
+        },
+        "parameterNames": [
+            "InternetGatewayDevice.DeviceInfo.UpTime"
+        ]
+      }
+    DeviceOpSetParameterValuesReq:
+      value: {
+        "operation": "SetParameterValues",
+        "cpeIdentifier": {
+          "serialNumber" : "CXNK005A77A9"
+        },
+        "parameterValues": {
+          "InternetGatewayDevice.LANDevice.1.WLANConfiguration.1.X_000631_OperatingChannelBandwidth": "40MHz"
+        }
+      }
+    DeviceOpAddObjectReq:
+      value: {
+        "operation": "AddObject",
+        "cpeIdentifier": {
+          "serialNumber" : "CXNK0020803A"
+        },
+        "objectName": "InternetGatewayDevice.WANDevice.3.WANConnectionDevice.1.WANIPConnection.9.PortMapping."
+      }
+    DeviceOpDeleteObjectReq:
+      value: {
+        "operation": "DeleteObject",
+        "cpeIdentifier": {
+          "serialNumber" : "CXNK0020803A"
+        },
+        "objectName": "InternetGatewayDevice.WANDevice.3.WANConnectionDevice.1.WANIPConnection.9.PortMapping.117."
+      }
+    DeviceOpRebootReq:
+      value: {
+        "operation": "Reboot",
+        "cpeIdentifier": {
+          "serialNumber" : "CXNK005A77A9"
+        }
+      }
+    DeviceOpFactoryResetReq:
+      value: {
+        "operation": "FactoryReset",
+        "cpeIdentifier": {
+          "serialNumber" : "CXNK005A77AA"
+        }
+      }
+    DeviceOpGetParameterValuesRsp:
+      value: {
+        "InternetGatewayDevice": {
+          "DeviceInfo": {
+            "UpTime": "1350121"
+          }
+        }
+      }
+    DeviceOpSetParameterValuesRsp:
+      value: null
+    DeviceOpAddObjectRsp:
+      value: {
+        "newObjectIndex": 118
+      }
+    DeviceOpDeleteObjectRsp:
+      value: null
+    DeviceOpRebootRsp:
+      value: null
+    DeviceOpFactoryResetRsp:
+      value: null
+    GroupArray:
+      value: [
+        {
+          "_id": "4a942d03-1b7c-4c7f-9771-b19f143907f5",
+          "name": "All 844E",
+          "description": "Dynamic group containing all Calix 844E devices",
+          "type": "dynamic"
+        },
+        {
+          "_id": "e66c8389-e62e-453e-ae84-9029783937b3",
+          "name": "844E PPPoE",
+          "description": "Group for all PPPoE-provisioned devices",
+          "type": "static",
+          "allowInheritance": true
+        },
+        {
+          "_id": "243d890b-9e41-473e-baa6-5196390ab062",
+          "name": "All GigaSpire Blast GS2020E",
+          "description": "",
+          "type": "dynamic"
+        },
+        {
+          "_id": "ded2dd56-0d74-4c54-969a-dad4e55b1e46",
+          "name": "All GigaSpire Max GS2026E",
+          "description": "",
+          "type": "dynamic"
+        },
+        {
+          "_id": "9110ebfb-97d7-4f0f-8738-8a5b014a0a8a",
+          "name": "Lab Test GigaSpires",
+          "description": "Static group for all initial testing of new GigaSpire software",
+          "type": "static",
+          "allowInheritance": true
+        }
+      ]
+    Group:
+      value: {
+        "_id": "9110ebfb-97d7-4f0f-8738-8a5b014a0a8a",
+        "name": "Lab Test GigaSpires",
+        "description": "",
+        "type": "static",
+        "allowInheritance": true
+      }
+    StaticGroupMemberArray:
+      value: [
+        {
+          "_id": "6a747bc9-d2e6-4d99-82cd-25a84057e93e",
+          "groupId": "e66c8389-e62e-453e-ae84-9029783937b3",
+          "type": "FSAN",
+          "memberInfo": "CXNK001D9030",
+          "orgId": "12837558",
+          "deviceRecordId": "12837558-000631-CXNK001D9030",
+          "createTime": "2019-04-15T15:23:57.047Z"
+        }
+      ]
+    StaticGroupMember:
+      value: {
+        "_id": "d74d3aa2-bbb5-4af7-8365-3262ddddf0f5",
+        "groupId": "e66c8389-e62e-453e-ae84-9029783937b3",
+        "type": "FSAN",
+        "memberInfo": "CXNK001D9031",
+        "orgId": "12837558",
+        "deviceRecordId": "12837558-000631-CXNK001D9031",
+        "createTime": "2019-05-22T15:39:07.329Z"
+      }
+    StaticGroupMemberReq:
+      value: {
+        "groupId": "e66c8389-e62e-453e-ae84-9029783937b3",
+        "type": "FSAN",
+        "memberInfo": "CXNK001D9031"
+      }
+    DialPlanArray:
+      value:
+        - _id: 833d94f5-7581-4d21-945d-929ca772cd8c
+          name: carl_emerald
+          orgId: '12896422'
+          rules:
+            - ^911n
+            - ^411
+            - ^[2-9][0-9]{9}
+            - ^1[2-9][0-9]{9}
+            - ^011[0-9]*T
+            - ^S[0-9]{2}
+          longTimer: 16
+          shortTimer: 4
+          description: carl_test
+        - _id: system-default
+          name: system-default
+          description: System Default Dial Plan
+          shortTimer: 4
+          longTimer: 16
+          rules:
+            - ^911n
+            - ^411
+            - ^[2-9][0-9]{6}
+            - ^1[2-9][0-9]{9}
+            - ^011[0-9]*T
+            - ^S[0-9]{2}
+    DialPlan:
+      value:
+        _id: 69acd263-3f67-4270-905b-07ba07f84154
+        name: lisa_test
+        orgId: '12896422'
+        rules:
+          - ^911n
+          - ^411
+          - ^[2-9][0-9]{9}
+          - ^1[2-9][0-9]{9}
+          - ^011[0-9]*T
+          - ^S[0-9]{2}
+        longTimer: 10
+        shortTimer: 4
+        description: ''

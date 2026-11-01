@@ -1,0 +1,485 @@
+networks:
+  get:
+    tags:
+      - Networks
+    summary: Returns list of networks.
+    description: Retrieve inventory data of networks.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/query/partial_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Networks
+    summary: Create network
+    description: Create network
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/topology.yaml#/Api.V2.POST.System.Networks/body"
+          example:
+            name: test_network
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+networks.nid:
+  get:
+    tags:
+      - Networks
+    summary: Returns single network information.
+    description: Retrieve inventory data of network.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/nid"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - Networks
+    summary: Update network
+    description: Update network
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/topology.yaml#/Api.V2.PUT.System.Networks/body"
+          example:
+            name: test_network_1
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  delete:
+    tags:
+      - Networks
+    summary: Delete network
+    description: Delete network
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+msp.networks.nid:
+  delete:
+    tags:
+      - Networks
+    summary: Delete network
+    description: Delete network of a specific managed account
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+sites:
+  get:
+    tags:
+      - Sites
+    summary: Returns list of sites.
+    description: Retrieve all sites from a network.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/query/partial_name"
+      - $ref: "common/parameters.yaml#/path/nid"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Sites
+    summary: Create sites
+    description: Create a site under a network
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/topology.yaml#/Api.V2.POST.System.Sites/body"
+          example:
+            name: test_site
+            latitude: 50
+            longitude: 50
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+sites.sid:
+  get:
+    tags:
+      - Sites
+    summary: Returns single site information.
+    description: Retrieve a specific site from a network.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/path/sid"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - Sites
+    summary: Update site
+    description: Update a site under a network
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/path/sid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/topology.yaml#/Api.V2.PUT.System.Sites/body"
+          example:
+            name: test_site_1
+            latitude: 50
+            longitude: 50
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  delete:
+    tags:
+      - Sites
+    summary: Delete site
+    description: Delete a site under a network
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/path/sid"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+msp.sites.sid:
+  delete:
+    tags:
+      - Sites
+    summary: Delete site
+    description: Delete a site under a network of a specific managed account
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/path/sid"
+      - $ref: "common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+towers:
+  get:
+    tags:
+      - Towers
+    summary: Returns list of towers.
+    description: Retrieve all towers from a network.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/limit"
+      - $ref: "common/parameters.yaml#/query/offset"
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/query/partial_name"
+      - $ref: "common/parameters.yaml#/path/nid"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Towers
+    summary: Create towers
+    description: Create a tower under a network
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/topology.yaml#/Api.V2.POST.System.Towers/body"
+          example:
+            name: test_tower
+            latitude: 50
+            longitude: 50
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+towers.tid:
+  get:
+    tags:
+      - Towers
+    summary: Returns single tower information.
+    description: Retrieve a specific tower from a network.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/path/tid"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - Towers
+    summary: Update tower
+    description: Update a tower under a network
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/path/tid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../build/v2/topology.yaml#/Api.V2.PUT.System.Towers/body"
+          example:
+            name: test_tower_1
+            latitude: 50
+            longitude: 50
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  delete:
+    tags:
+      - Towers
+    summary: Delete tower
+    description: Delete a tower under a network
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/path/tid"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+msp.towers.tid:
+  delete:
+    tags:
+      - Towers
+    summary: Delete tower
+    description: Delete a tower under a network of a specific managed account
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/path/tid"
+      - $ref: "common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+
+cnwave60.networks.details:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Returns controller information.
+    description: Returns 60 GHz cnWave network controller information.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: "common/parameters.yaml#/query/fields"
+      - $ref: "common/parameters.yaml#/query/msp"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+cnwave60.topology.scan:
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Runs topology scan on the given node
+    description: Returns nodes discoverd in topology scan
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/mac"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

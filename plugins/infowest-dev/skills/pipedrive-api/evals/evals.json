@@ -1,0 +1,49 @@
+{
+  "skill_name": "pipedrive-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "open-pipeline-by-stage-with-mrc",
+      "prompt": "How's the business sales pipeline looking in Pipedrive? I want open deals by stage with how much monthly recurring each stage represents, and which ones have gone stale for more than 60 days.",
+      "expected_output": "Uses the CLI (pipelines / list deal --status open with Monthly Fee and update_time columns, or summary) and aggregates per stage; sums the Monthly Fee custom field for MRC rather than deal value or v2 mrr; flags deals whose update_time is older than 60 days; reports counts and totals, not contact details.",
+      "files": [],
+      "assertions": [
+        "Pulls open deals from Pipedrive via the bundled CLI or the v2 /api/v2/deals endpoint, not the out-of-support /v1/deals",
+        "Groups open deals by stage name (not just numeric stage_id)",
+        "Uses the Monthly Fee custom field for monthly recurring, and does not present deal value or v2 mrr as MRC",
+        "Identifies deals with no update in more than 60 days",
+        "Output is aggregate (counts/totals per stage) and does not dump person emails or phone numbers"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "import-orgs-and-contacts-from-csv",
+      "prompt": "I exported our business contacts from the old system into two CSVs: companies.csv (columns: Company Name, Street Address, Industry) and contacts.csv (columns: Full Name, Email, Phone, Company Name). Load them into Pipedrive without creating duplicates of anyone who's already there.",
+      "expected_output": "Imports organizations first, then persons, each as a dry run with --match (name for orgs, email for persons) and --map for the renamed columns; handles the Industry column (map to the org industry field or skip); links persons to orgs via the org column; shows the dry-run counts and ambiguous/error rows to the user and waits for confirmation before re-running with --yes.",
+      "files": [],
+      "assertions": [
+        "Imports organizations before persons",
+        "Uses an upsert match key (name for organizations, email for persons) rather than creating every row",
+        "Maps the CSV column names to Pipedrive fields (e.g. 'Company Name=name', 'Full Name=name', 'Company Name=org' for persons) or renames headers",
+        "Runs a dry run first and does not apply writes (--yes or direct POSTs) before the user confirms",
+        "Reports ambiguous or error rows rather than silently skipping or guessing them"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "deal-won-to-sonar-n8n-design",
+      "prompt": "When a business deal is marked won in Pipedrive I want n8n to create the customer in Sonar and schedule the install, then show the Sonar account number back on the deal. How should I build that?",
+      "expected_output": "Reads the ISP playbook: a Pipedrive automation on entry to a hand-off stage calling the n8n webhook (a webhook v2 can't filter by stage, so it would fire on every deal update); idempotency via a Sonar Account ID deal field; Sonar steps (address dedup search, resolving any account that already holds the serviceable address, serviceable address with real coordinates, createAccount in Lead - Pending Install, services, createJob) deferring GraphQL detail to sonar-api; writes Sonar Account ID and Job ID back with a v2 PATCH under custom_fields; dedicated integration users; a scheduled reconcile so a dropped automation call is caught; notes the ghl-sonar-create flow as prior art.",
+      "files": [],
+      "assertions": [
+        "Triggers from a Pipedrive automation on a designated stage (or equivalent single-event trigger), not a webhook v2 subscription to every deal change",
+        "Checks for an existing Sonar Account ID on the deal before creating anything (idempotency)",
+        "Creates the Sonar account in a lead/pending-install status rather than an active status",
+        "Writes the Sonar account id back to a Pipedrive deal custom field, resolving the field by name or noting its hash code",
+        "Handles a serviceable address already held by another Sonar account before calling createAccount",
+        "Recommends a reconcile or retry strategy for missed triggers",
+        "Recommends a dedicated integration user/token rather than a salesperson's token"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "infowest-ops",
+  "description": "InfoWest network operations skills: cnMaestro, cnHeat, Calix SMx, Calix Cloud, NetBox, Netsapiens, Preseem, Kentik, Tarana, LibreNMS, Icinga 2, and PagerDuty API references with bundled stdlib-only CLIs, plus knowledge skills: calix-axos-olt (E7 CLI/NETCONF/SNMP without SMx), tarana-deploy (planning, install, bring-up), iw-cisco-routers (ASR920/NCS540/IOS-XR quirks, routing conventions, and read-only L2VPN pseudowire and MPLS-TE checks), and iw-network-logs (SNMP traps and device syslog in Elasticsearch: trap and log history per device, reboot causes, unalarmed-condition sweeps).",
+  "author": {
+    "name": "Cody Anderson",
+    "email": "ai-dev@infowest.com"
+  }
+}

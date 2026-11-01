@@ -1,0 +1,50 @@
+# Runs the checks CLAUDE.md requires before every push, so an MR that skipped
+# them (a contributor's session, or iw-skill-improve) shows a red pipeline
+# before review instead of shipping a broken listing to every installed user.
+# Needs no credentials: `claude plugin validate` works unauthenticated.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+validate:
+  # Full node image (not -slim) because it ships python3 for the repo's own checks.
+  image: node:22
+  interruptible: true
+  variables:
+    # Exact pin so a CLI release can't change validation under us; bump deliberately.
+    CLAUDE_CODE_VERSION: "2.1.296"
+  before_script:
+    # The runner checkout is owned by a different uid than the container user; without this, git ls-files fails with "dubious ownership".
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - npm install -g --silent "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+  script:
+    - claude plugin validate .
+    - python3 scripts/check_skills.py
+    - git ls-files -z '*.py' | xargs -0 python3 -m py_compile
+
+skill-tests:
+  # Runs every skill's bundled offline tests (test_*.py / test_*.js under plugins/*/skills/*/).
+  # On an MR it tests the merge with the target branch: !345 passed on its own branch but
+  # broke once merged with main. This instance is GitLab Free, so no merged-results pipelines.
+  image: node:22
+  interruptible: true
+  variables:
+    # Full history so the merge base with the target branch is present.
+    GIT_DEPTH: "0"
+  before_script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+  script:
+    - |
+      if [ -n "${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-}" ]; then
+        git fetch --quiet origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+        echo "Testing ${CI_COMMIT_SHORT_SHA} merged with ${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} at $(git rev-parse --short FETCH_HEAD)"
+        if ! git -c user.name=ci -c user.email=ci@invalid merge --no-edit --quiet FETCH_HEAD; then
+          echo "Merging ${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} into this MR failed (git's reason is above; usually a conflict): rebase onto or merge ${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} into the branch first."
+          exit 1
+        fi
+      fi
+    - python3 scripts/run_skill_tests.py

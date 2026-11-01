@@ -1,0 +1,347 @@
+openapi: 3.0.1
+info:
+  version: '1.0'
+  title: Calix Partner - Subscriber Self Service API
+  description: |
+    <p><b>REST APIs for Mobile Apps to integrate RG Speed Test and RG Reboot</b></p>
+    <p><strong>This API Product is designed to facilitate interactive user experiences between customer
+            applications and Calix Cloud</br>
+            <br>To ensure optimal performance, usage for mass reporting or data extraction purposes is prohibited.</br>
+            <br>Any unauthorized use, including but not limited to excessive data requests for non-interactive processes, will result in restricted access to Calix Cloud APIs.</br></strong></p>
+    <p><code><strong>Product Required: Calix Partner - Subscriber Self Service API</strong></code></p>
+servers:
+  - url: https://api.calix.ai/v1/calix/partner/self-service
+    description: production server
+tags:
+- name: Controlled device data
+- name: Speed Test
+
+paths:
+  /system/run-speed-test:
+    post:
+      tags:
+      - Speed Test
+      summary: Run speed test
+      parameters:
+      - in: header
+        name: X-Calix-ClientID
+        schema:
+          type: string
+          format: string
+        description: client-id
+        required: true
+        example: sample-client-id
+      - in: header
+        name: X-Calix-AccessToken
+        schema:
+          type: string
+          format: string
+        description: access-token
+        example: sample-access-token
+        required: true
+      requestBody:
+        content:
+          'application/json':
+            schema:
+              $ref: '#/components/schemas/SpeedTestRequest'
+        required: false
+      responses:
+        200:
+          description: |-
+            For dsLevel and usLevel, there are below values:
+
+            0 means there is no tier to compare against
+            1 means the speed test less than 75% of service tier   (RED color)
+            2 means the speed test between 75% and 85% of service tier (Yellow color)
+            3 means the speed test over 85% of service tier (Green color)
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/RunSpeedTestResult'
+        429:
+          description: |-
+            The API can be called at a rate 3000 calls per day. If exceeded following error
+            response will be returned
+          content:
+            'application/json':
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/429Response'
+                  - $ref: '#/components/schemas/TooManyRequestsError'
+  /system/speed-test-results:
+    get:
+      tags:
+      - Speed Test
+      summary: Query speed test results
+      parameters:
+      - in: header
+        name: X-Calix-ClientID
+        schema:
+          type: string
+          format: string
+        description: client-id
+        required: true
+        example: sample-client-id
+      - in: header
+        name: X-Calix-AccessToken
+        schema:
+          type: string
+          format: string
+        description: access-token
+        example: sample-access-token
+        required: true
+      - name: serialNumber
+        in: query
+        description: serialNumber and subscriberId cannot be null at the same time.
+        schema:
+          type: string
+      - name: subscriberId
+        in: query
+        description: serialNumber and subscriberId cannot be null at the same time.
+        schema:
+          type: string
+      - name: testServer
+        in: query
+        description: Filter speed test results by testServer. If not pass the parameter,
+          it will return all results.
+        schema:
+          type: string
+          enum:
+          - public-only
+          - private-only
+      - name: trigger
+        in: query
+        description: Filter speed test results by trigger. If not pass the parameter,
+          it will return all results.
+        schema:
+          type: string
+          enum:
+          - on-demand
+          - background
+          - command-iq
+      - name: limit
+        in: query
+        description: Page size, default 7
+        required: true
+        schema:
+          type: integer
+      responses:
+        200:
+          description: |-
+            For dsLevel and usLevel, there are below values:
+
+            0 means there is no tier to compare against
+            1 means the speed test less than 75% of service tier   (RED color)
+            2 means the speed test between 75% and 85% of service tier (Yellow color)
+            3 means the speed test over 85% of service tier (Green color)
+          content:
+            'application/json':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SpeedTestResult'
+        429:
+          description: |-
+            The API can be called at a rate 3000 calls per day. If exceeded following error
+            response will be returned
+          content:
+            'application/json':
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/429Response'
+                  - $ref: '#/components/schemas/TooManyRequestsError'
+  /device/reboot:
+    post:
+      tags:
+        - Controlled device data
+      summary: Execute device reboot by subscriberId or RG serialNumber
+      parameters:
+        - in: header
+          name: X-Calix-ClientID
+          schema:
+            type: string
+            format: string
+          description: client-id
+          required: true
+          example: sample-client-id
+        - in: header
+          name: X-Calix-AccessToken
+          schema:
+            type: string
+            format: string
+          description: access-token
+          example: sample-access-token
+          required: true
+        - name: serialNumber
+          in: query
+          description: serialNumber and subscriberId cannot be null at the same time.
+          schema:
+            type: string
+        - name: subscriberId
+          in: query
+          description: serialNumber and subscriberId cannot be null at the same time.
+          schema:
+            type: string
+      responses:
+        200:
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: 200 ok
+        404:
+          description: No device found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NoSystemFoundError'
+        429:
+          description: |-
+            The API can be called at a rate 3000 calls per day. If exceeded following error
+            response will be returned
+          content:
+            'application/json':
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/429Response'
+                  - $ref: '#/components/schemas/TooManyRequestsError'
+components:
+  schemas:
+    SpeedTestRequest:
+      type: object
+      properties:
+        subscriberId:
+          type: string
+          description: serialNumber and subscriberId cannot be null at the same time.
+          example: ab1f2dfd-10c1-4df3-963a-d2e251dc870f
+        serialNumber:
+          type: string
+          example: S160Y44042888
+        type:
+          type: string
+          enum:
+            - calix_udp
+            - calix_tr143
+            - calix_smart
+            - tr143
+          default: calix_udp
+    RunSpeedTestResult:
+      type: object
+      properties:
+        serialNumber:
+          type: string
+        id:
+          type: string
+        ds:
+          type: number
+          example: 900000.0
+        us:
+          type: number
+          example: 900000.0
+        serverHost:
+          type: string
+        phyLinkRate:
+          type: integer
+        hitCpuLimit:
+          type: integer
+        aveDownloadRate:
+          type: number
+          format: float
+        aveUploadRate:
+          type: number
+          format: float
+        trigger:
+          type: string
+        timestamp:
+          type: integer
+        ctime:
+          type: string
+          format: date-time
+        dsTier:
+          type: number
+          example: 100.0
+        dsLevel:
+          type: number
+          example: 3.0
+        dsTierNext:
+          type: number
+          example: 100.0
+        usTier:
+          type: integer
+          example: 100
+        usLevel:
+          type: integer
+          example: 3
+        usTierNext:
+          type: number
+          example: 100.0
+    SpeedTestResult:
+      type: object
+      properties:
+        id:
+          type: string
+        ds:
+          type: number
+          example: 900000.0
+        dsLevel:
+          type: number
+          example: 3.0
+        dsTier:
+          type: number
+          example: 100.0
+        us:
+          type: number
+          example: 900000.0
+        usLevel:
+          type: integer
+          example: 3
+        usTier:
+          type: integer
+          example: 100
+        serverHost:
+          type: string
+          example: speedtest.ideatek.com
+        phyLinkRate:
+          type: integer
+        hitCpuLimit:
+          type: integer
+        aveDownloadRate:
+          type: number
+          format: float
+        aveUploadRate:
+          type: number
+          format: float
+        trigger:
+          type: string
+          example: on-demand
+        createTime:
+          type: integer
+    429Response:
+      type: object
+      properties:
+        errorCode:
+          type: number
+          example: 429
+        errorMessage:
+          type: string
+          example: "Too Many Requests"
+    TooManyRequestsError:
+      type: object
+      properties:
+        errorCode:
+          type: number
+          example: 429
+        errorMessage:
+          type: string
+          example: "The Org has exceeded the SpeedTest quota limit for the day"
+    NoSystemFoundError:
+      type: object
+      properties:
+        error:
+          type: string
+          enum:
+          - No system/device found with the given query filter!

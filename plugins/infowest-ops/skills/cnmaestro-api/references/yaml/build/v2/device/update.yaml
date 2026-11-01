@@ -1,0 +1,184 @@
+Api.V2.POST.Jobs.Device.Software_Update:
+  parameters:
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - software_version
+      - mac_list
+      - type
+    properties:
+      type:
+        description: Type of job
+        type: string
+        enum:
+          - software
+      software_version:
+        type: string
+        description: Software version to be applied
+        minLength: 1
+      mac_list:
+        type: array
+        minItems: 1
+        description: MAC list of devices to be updated
+        maxItems: 10000
+        uniqueItems: true
+        items:
+          type: string
+          format: CNS_MAC
+      schedule_time:
+        type: string
+        description: Date/Time to schedule the update
+        pattern: ^([0-9]{4}-[0-9]{1,2}-[0-9]{1,2}.*)$
+        errorMessage: Date/Time should be in ISO format ( YYYY-MM-DD'T'hh:mm:ss )
+      retry_skipped_update:
+        type: boolean
+        default: true
+        description: Update to be retried if skipped
+      stop_update_on_error:
+        type: boolean
+        default: false
+        description: Stop the update if any error occurs
+      parallel_device_limit:
+        type: integer
+        minimum: 1
+        maximum: 500
+        default: 10
+        description: Number of devices to be updated simultaneously
+      notes:
+        type: string
+        maxLength: 500
+        description: Note to be shown on update
+      parent_first:
+        type: boolean
+        default: false
+        description: This field is only applicable for epmp, cnvision and pmp devices
+      auto_reboot:
+        type: boolean
+        default: true
+        description: Reboot device after update
+Api.V2.POST.Cnwave60.Jobs.Device.Software_Update:
+  parameters:
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - software_version
+      - mac_list
+      - type
+    properties:
+      type:
+        description: Type of job
+        type: string
+        enum:
+          - software
+      software_version:
+        type: string
+        description: Software version to be applied
+        minLength: 1
+      mac_list:
+        type: array
+        minItems: 1
+        description: MAC list of devices to be updated
+        maxItems: 10000
+        uniqueItems: true
+        items:
+          type: string
+          format: CNS_MAC
+      schedule_time:
+        type: string
+        description: Date/Time to schedule the update
+        pattern: ^([0-9]{4}-[0-9]{1,2}-[0-9]{1,2}.*)$
+        errorMessage: Date/Time should be in ISO format ( YYYY-MM-DD'T'hh:mm:ss )
+      parallel_device_limit:
+        type: integer
+        minimum: -1
+        default: 0
+        description: >
+          Number of devices to be updated simultaneously -1: Upgrade all devices
+          at once;  0: Staged commit with no limit per stage;  > 0: Staged
+          commit with limiting number of devices per stage
+      notes:
+        type: string
+        maxLength: 500
+        description: Note to be shown on update
+      upgrade_timeout_in_sec:
+        type: number
+        default: 900
+        description: The per-batch timeout for the upgrade operation (in seconds)
+      skip_failures:
+        type: boolean
+        default: true
+        description: Update to be retried if skipped
+      skip_pop_failures:
+        type: boolean
+        default: true
+        description: Update to be retried if skipped
+      download_retry_limit:
+        type: number
+        default: 3
+        description: The maximum retry attempts for each device
+      download_timeout:
+        type: number
+        default: 600
+        description: The timeout for downloading the image (in seconds)
+      download_protocol:
+        type: string
+        enum:
+          - http
+          - torrent
+        description: Download protocol for downloading the image
+Api.V2.GET.Network.cnwave60.Software_images:
+  parameters:
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.Network.cnwave60.Software_images:
+  parameters:
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      versions:
+        description: List of software images
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string

@@ -1,0 +1,149 @@
+devices.nse.mac.threats:
+  get:
+    tags:
+      - Security
+    summary: Returns threats captured by an NSE device.
+    description: Retrieve threat data collected by an NSE device.
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/path/mac'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/start_time.required'
+      - $ref: '../common/parameters.yaml#/query/stop_time.required'
+      - $ref: '../common/parameters.yaml#/query/severity'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '../../../responses/v2/devices/security.yaml#devices.nse.mac.threats'
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.nse.mac.vpnSessions:
+  get:
+    tags:
+      - Security
+    summary: Returns the client VPN sessions of an NSE device.
+    description: Retrieve client VPN sessions of an NSE device with their details.
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/path/mac'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '../../../responses/v2/devices/security.yaml#devices.nse.mac.vpnSessions'
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.nse.mac.vulClients:
+  get:
+    tags:
+      - Security
+    summary: Returns all vulnerable clients of an NSE device.
+    description: Retrieve all vulnerable clients along with their details.
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/path/mac'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '../../../responses/v2/devices/security.yaml#devices.nse.mac.vulClients'
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.nse.mac.client.vulnerabilities:
+  get:
+    tags:
+      - Security
+    summary: Returns vulnerabilities of all clients associated with an NSE device.
+    description: Retrieve all vulnerabilities and its associated data found for each of the clients linked with an NSE device.
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/path/mac'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/severity'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '../../../responses/v2/devices/security.yaml#devices.nse.mac.clients.vulnerabilities'
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.nse.clients.mac.vulnerabilities:
+  get:
+    tags:
+      - Security
+    summary: Returns vulnerabilities of a single NSE client.
+    description: Retrieve vulnerabilities and its associated data for a single NSE client.
+    parameters:
+      - $ref: '../common/parameters.yaml#/query/fields'
+      - $ref: '../common/parameters.yaml#/path/client_mac'
+      - $ref: '../common/parameters.yaml#/query/msp'
+      - $ref: '../common/parameters.yaml#/query/severity'
+      - $ref: '../common/parameters.yaml#/query/limit'
+      - $ref: '../common/parameters.yaml#/query/offset'
+
+    responses:
+      '200':
+        description: OK
+        content:
+          application/json:
+            schema:
+              $ref: '../../../responses/v2/devices/security.yaml#devices.nse.mac.clients.vulnerabilities'
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

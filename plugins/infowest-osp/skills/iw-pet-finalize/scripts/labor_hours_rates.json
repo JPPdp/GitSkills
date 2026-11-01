@@ -1,0 +1,1281 @@
+{
+ "version": "2026 Q4 Labor estimator 2026-12-14, exported 2026-12-14",
+ "collection": "2026 Q4 Labor",
+ "estimator_file": "InfoWest_Vetro_Labor_Estimator.xlsx",
+ "estimator_modified": "2026-12-14",
+ "exported": "2026-12-14",
+ "legacy_suffix": " [legacy]",
+ "legacy_same_name_prices": {
+  "Underground String and Pull Fiber CPP (Backbone)": 0.22,
+  "Underground String and Pull Fiber CPP (Distribution)": 0.22
+ },
+ "legacy_per_foot": [
+  "Aerial Fiber Drop Run CPC",
+  "Drill Drop Duct CPC",
+  "Open Trench Drop Duct Conduit Installation CPC",
+  "Optitap Drop Run CPC",
+  "Pigtail Install CPP",
+  "Trench Drop Duct CPC",
+  "Underground Drop Run CPC"
+ ],
+ "id_keys": {
+  "114": "Underground String and Pull Fiber CPP (Backbone)",
+  "113": "Underground String and Pull Fiber CPP (Distribution)",
+  "115": "Fiber Blower (Long Run) CPP",
+  "116": "Fiber Blower (Long Run) CPP",
+  "35": "Underground String and Pull Fiber CPP (Backbone) [legacy]",
+  "34": "Underground String and Pull Fiber CPP (Distribution) [legacy]",
+  "12": "Underground String and Pull Fiber CPP (Backbone) [legacy]",
+  "11": "Underground String and Pull Fiber CPP (Distribution) [legacy]",
+  "171": "Open Trench Drop Duct Conduit Installation CPC",
+  "55": "Open Trench Drop Duct Conduit Installation CPC [legacy]",
+  "172": "Trench Drop Duct CPC",
+  "81": "Trench Drop Duct CPC [legacy]",
+  "173": "Drill Drop Duct CPC",
+  "82": "Drill Drop Duct CPC [legacy]"
+ },
+ "rows": {
+  "Strand (Open) CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.0025,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 1: Field consensus 2026-07-30 (field crew leads): ~400 ft/hr (~3,200 ft/day). Strand placement with NO obstructions. INCLUDES per-pole mounting hardware (dead-ends, brackets, tension); separate from the lashed fiber. Assumes ~125 ft pole spacing; closer spacing = higher per-ft cost. This line prices STRAND placement only; the aerial FIBER run by terrain is now the separate Aerial Fiber Open/Obstructed lines (2026-08-06). Both bill on an aerial span (strand + lashed fiber).",
+   "source": "estimator"
+  },
+  "Strand (Obstructed) CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.0067,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 2: Field consensus 2026-07-30 (field crew leads): ~150 ft/hr (~1,200 ft/day). Strand placement WITH complications (road crossings, back yards, fences, trees). INCLUDES per-pole hardware. Assumes ~125 ft pole spacing. DO NOT double-count with Traffic Control: this line covers placement difficulty, the TCP line covers flagging/roadway setup, not both for the same effort. Prices STRAND placement only; the aerial FIBER run by terrain is the separate Aerial Fiber Obstructed line (2026-08-06). Both bill on an obstructed aerial span.",
+   "source": "estimator"
+  },
+  "Aerial Backbone Fiber Open CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.006,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Estimator line 3: Field consensus 2026-08-06 (field crew lead ~1000 ft/6 hr, construction PM ~3 hr/5 poles): ~167 ft/hr aerial fiber run in OPEN terrain (field crew lead's 500 ft/hr dropped as outlier). Replaces the flat Aerial Backbone Fiber Labor line. SAME rate as Aerial Distribution Fiber Open (split only by Vetro layer). Prices the fiber RUN by terrain; strand placement is the separate Strand (Open) line (both bill on an aerial span).",
+   "source": "estimator"
+  },
+  "Aerial Backbone Fiber Obstructed CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.008,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 4: Field consensus 2026-08-06 (field crew lead + field crew lead both 1000 ft/8 hr): 125 ft/hr aerial fiber run in OBSTRUCTED terrain (road crossings, trees, back yards). SAME rate as Aerial Distribution Fiber Obstructed (split only by layer). Strand placement is the separate Strand (Obstructed) line.",
+   "source": "estimator"
+  },
+  "Aerial Distribution Fiber Open CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.006,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 5: SAME rate as Aerial Backbone Fiber Open (split only by Vetro layer). Field consensus 2026-08-06: ~167 ft/hr aerial fiber run, open terrain.",
+   "source": "estimator"
+  },
+  "Aerial Distribution Fiber Obstructed CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.008,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 6: SAME rate as Aerial Backbone Fiber Obstructed (split only by layer). Field consensus 2026-08-06: 125 ft/hr aerial fiber run, obstructed terrain.",
+   "source": "estimator"
+  },
+  "Underground String and Pull Fiber CPP (Distribution)": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 7: Field consensus 2026-07-30 (field crew leads), conservative: ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41). 20% contingency applies on top.",
+   "source": "estimator"
+  },
+  "Underground String and Pull Fiber CPP (Backbone)": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 8: Same basis as distribution pull; field consensus 2026-07-30 conservative ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41).",
+   "source": "estimator"
+  },
+  "Fiber Blower (Long Run) CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00125,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 9: Field consensus 2026-07-30 (field crew leads): 800 ft/hr. Blown, long runs (>800 ft, vaults spaced >200 ft avg). Short runs are HAND-PULLED, priced via the Underground String & Pull line (Short Run blower category dropped 2026-07-30).",
+   "source": "estimator"
+  },
+  "Open Trench Duct CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.001,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Estimator line 10: construction PM: laying duct into an ALREADY-OPEN trench (not digging) -- ~10,000 ft / 10 hr crew, done regularly. Distinct from Trenched Duct which includes the trench.",
+   "source": "estimator"
+  },
+  "Drilled Duct CPP": {
+   "crew": "Drill",
+   "unit": "ft",
+   "hrs": 0.10485,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 11: 2026-12-08: 0.1019 -> 0.10485 so the estimator matches the $14.40/ft already in Vetro (set 2026-10-05, legacy id 33). TEMP 2026-07-30 (engineering manager): set to ~$14/ft (0.1019 cr-hr/ft) pending full drill analysis (P2). Validated by SGU.MDU.PEC actual $13.57/ft (472.65 ft bore / $6,415.73), ~= legacy $14.40. The reworked speed-range 0.0200 ($2.75/ft) was ~19% of actual. Implied ~78 ft/day; PEC actual ~63 ft/day.",
+   "source": "estimator"
+  },
+  "Micro Trenching CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.013,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 12: Range-average across 500-800 ft/day micro-trench (~615 effective; less optimistic than the 650 speed-midpoint).",
+   "source": "estimator"
+  },
+  "Micro-Trenching Trench CPP": {
+   "crew": "Contractor (SCS)",
+   "unit": "ft",
+   "hrs": 0,
+   "size": 0,
+   "conf": "n/a",
+   "note": "Priced at SCS's contract rate ($14/ft, engineering manager 2026-11-04). Contractor work: no in-house crew hours.",
+   "source": "vetro-only"
+  },
+  "Short Trench Duct CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.04,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 14: Short runs ~200 ft/day.",
+   "source": "estimator"
+  },
+  "Short Drill Duct CPP": {
+   "crew": "Drill",
+   "unit": "ft",
+   "hrs": 0.032,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 15: Short bore ~250 ft/day.",
+   "source": "estimator"
+  },
+  "Short Trenched Duct with Landscaping CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.0457,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 16: Short trench + landscaping ~175 ft/day.",
+   "source": "estimator"
+  },
+  "Hand Trench Dirt CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.1,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 17: Field consensus 2026-07-30 (field crew leads), P5 method line: hand trench in dirt ~10 ft/hr. Method-specific; the generic Trenched Duct + Trenched Duct w/ Landscaping lines were RETIRED 2026-07-30 in favor of these method lines. Small-job mobilization adder still lives only on the Short Trench legacy lines (kept).",
+   "source": "estimator"
+  },
+  "Hand Trench Landscaping CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.15,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 18: Field consensus 2026-07-30 (field crew leads), P5 method line: hand trench w/ landscaping restoration ~6.7 ft/hr.",
+   "source": "estimator"
+  },
+  "Mini-Excavator Trench CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.016,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 19: Field consensus 2026-07-30 (field crew leads), P5 method line: mini-ex (E35/KX057), machine-paced ~62.5 ft/hr.",
+   "source": "estimator"
+  },
+  "Vibratory Plow Dirt CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.01667,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 20: Field consensus 2026-07-30 (field crew leads), P5 method line: vibratory plow (SPX25) in dirt ~60 ft/hr, drops <=12in. NOTE: field reality is a 2-man plow crew (Richfield); priced here at 3-man $136.68 per the consensus sheet -- a 2-man Construction crew rate would drop this ~30% (open: add a Construction 2-man crew).",
+   "source": "estimator"
+  },
+  "Vibratory Plow Landscaping CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.03333,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 21: Field consensus 2026-07-30 (field crew leads), P5 method line: vibratory plow w/ landscaping ~30 ft/hr. Same 2-man caveat as plow dirt.",
+   "source": "estimator"
+  },
+  "Vibratory Plow Sidewalk Bore CPC": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 2,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 22: Field consensus 2026-07-30 (field crew leads), P5 method line: short bore under a sidewalk ~4 ft / 2 h. Per-bore (each), not per-ft.",
+   "source": "estimator"
+  },
+  "EMT INSTALL CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.0267,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Estimator line 23: construction PM: ~300 ft/day.",
+   "source": "estimator"
+  },
+  "Architectural Molding Installation CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.04,
+   "size": 3,
+   "conf": "Low",
+   "note": "Estimator line 24: Surface raceway ~200 ft/day. Field estimate.",
+   "source": "estimator"
+  },
+  "Splice Closure 1-12f, Prep 2-4 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1.62,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 25: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 1-12f, Prep 4-8 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 2.12,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 26: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 13-48f, Prep 2-4 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 2.73,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 27: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 13-48f, Prep 4-8 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 3.23,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 28: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 49-96f, Prep 2-4 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 4.21,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 29: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 49-96f, Prep 4-8 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 4.71,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 30: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 49-96f, Prep over 8 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 5.71,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 31: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 97-144f, Prep 2-4 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 5.69,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 32: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 97-144f, Prep 4-8 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 6.19,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 33: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 97-144f, Prep over 8 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 7.19,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 34: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 145-288f, Prep 2-4 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 7.25,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 35: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 145-288f, Prep 4-8 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 7.75,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 36: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Splice Closure 145-288f, Prep over 8 cables CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 8.75,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 37: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "estimator"
+  },
+  "Service Tie-In 1-12f (re-entry) CPC": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1.12,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 38: Re-enter existing closure, splice 1-12 fibers. Mid-mile / service tie-in (Fire Station #5 / AFCU gap). No new prep. Vetro: may live on its own map layer.",
+   "source": "estimator"
+  },
+  "Service Tie-In 13-48f (re-entry) CPC": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 2.23,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 39: Re-entry, 13-48 fibers.",
+   "source": "estimator"
+  },
+  "Express Ring Cut 0-73f CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 3.96,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 40: Mid-span ring/mid cut + splice through, cable <=73f.",
+   "source": "estimator"
+  },
+  "Express Ring Cut 74-288f CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 8,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 41: Mid-span ring/mid cut + splice through, 74-288f.",
+   "source": "estimator"
+  },
+  "Cross Connect 4/8/12 port CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 42: 1 typical splice included in the 1 hr base. Replaces the old Clamshell / ShowMe / Term Box / splitter-assembly cross-connect lines (were 2.5-4.0 hr; overcharged).",
+   "source": "estimator"
+  },
+  "12 Port Cross Connect with Splicing CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1.37,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 43: All ports spliced: 1 hr base + SPLICE 1-12 adder.",
+   "source": "estimator"
+  },
+  "Patch Panel Installation CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 2,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 44: Rack panel install + dress. Replaces old Patch Panel Installation (2.70 -> 2.0 hr).",
+   "source": "estimator"
+  },
+  "Splitter Certified Pluggable (OPM) CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 0.25,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 45: OPM verification. Replaces old Splitter Labor line (splice pulled out to the adder).",
+   "source": "estimator"
+  },
+  "Splitter Verified Primary (OTDR) CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 0.5,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 46: OTDR verification of a primary splitter.",
+   "source": "estimator"
+  },
+  "Pigtail Install CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 0.5,
+   "size": 1,
+   "conf": "Model",
+   "note": "Estimator line 47: ~30 min each incl. test. Field estimate. Kept from the prior model (not in the 2026-08 splice study).",
+   "source": "estimator"
+  },
+  "MST Install CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 2,
+   "size": 1,
+   "conf": "Model",
+   "note": "Estimator line 48: MST mount + connect. Field estimate. Kept from the prior model.",
+   "source": "estimator"
+  },
+  "Anchor Install CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 1,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Estimator line 49: Field consensus 2026-07-30 (field crew leads): 1 hr each. Overrides construction PM's legacy ~32 min. STG uses a vacuum which eases the install.",
+   "source": "estimator"
+  },
+  "Riser Install CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 1,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Estimator line 50: Field consensus 2026-07-30 (field crew leads): 1 hr each. Overrides construction PM's legacy ~32 min.",
+   "source": "estimator"
+  },
+  "Pole Make-Ready RMP CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 0.18,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 51: NEW: RMP-pole make-ready field labor (survey/measure/coordination) ONLY - NO hardware (strand hardware is in Strand line; risers/anchors separate). Labor calibrated from B8-014 (0.5 person-hr/pole measuring 187 RMP poles) + BIZ81. Enter avg RMP permit/make-ready fee in the Materials $ cell (PENDING from permitting).",
+   "source": "estimator"
+  },
+  "Pole Make-Ready City CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 0.18,
+   "size": 3,
+   "conf": "Low (confirm)",
+   "note": "Estimator line 52: NEW: City-pole make-ready field labor ONLY - no hardware. Same labor basis as RMP (confirm - no City-pole actuals yet). Enter avg City permit fee in the Materials $ cell (PENDING from permitting).",
+   "source": "estimator"
+  },
+  "Traffic Control / Roadwork Support CPP": {
+   "crew": "Construction",
+   "unit": "day",
+   "hrs": 3,
+   "size": 3,
+   "conf": "Low (confirm)",
+   "note": "Estimator line 53: NEW: crew-hours per day of roadway work under traffic control (setup/teardown, flagging, reduced pace). Vendor TCP (Utah Barricade) is separate AP, not labor. Field estimate - confirm.",
+   "source": "estimator"
+  },
+  "Vault Install 17/30 CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 1.25,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 54: Field consensus 2026-07-30 (field crew leads): 75 min for 17/30\" vaults. Split from the old single Vault line.",
+   "source": "estimator"
+  },
+  "Vault Install 24/36 CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 1.667,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 55: Field consensus 2026-07-30 (field crew leads): 100 min for 24/36\" vaults. Split from the old single Vault line.",
+   "source": "estimator"
+  },
+  "Conduit Intercept in Dirt CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 5,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 56: Field consensus 2026-07-30 (field crew leads): 5 hr each, priced as full 3-man crew (bluestaker time folded in).",
+   "source": "estimator"
+  },
+  "Flower Pot Install CPP": {
+   "crew": "Construction 1-man",
+   "unit": "each",
+   "hrs": 0.333,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 57: Field consensus 2026-07-30 (field crew leads): 20 min. 1-man task (approved exception to the 3-man Construction crew rule). 2026-12-14 (engineering manager): back to this 20-min price ($17.84); the 12/09 legacy $43 is undone.",
+   "source": "estimator"
+  },
+  "Passive Cabinet Install CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 5.3,
+   "size": 3,
+   "conf": "Low",
+   "note": "Estimator line 58: Pad + set passive cabinet. Field estimate.",
+   "source": "estimator"
+  },
+  "Outdoor Box install CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 0.25,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Estimator line 59: construction PM: ~15 min each.",
+   "source": "estimator"
+  },
+  "Aerial Fiber Drop Run CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 1.5,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 60: Aerial drop clipped rather than lashed. 2026-12-14 (engineering manager): zeroing undone (11/17 estimator, 12/09 Vetro); priced per drop alongside Install Standard. Never with an On Curb / On Site package, which already covers the drop.",
+   "source": "estimator"
+  },
+  "Underground Drop Run CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 1.8,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 61: Pull string 0.8 + rod/pull 1.0. 2026-12-14 (engineering manager): zeroing undone (11/17 estimator, 12/09 Vetro); priced per drop alongside Install Standard (2.5 + 1.8 = 4.3 hr ~ 4.46 man-hr actual, 7/16). Never with an On Curb / On Site package, which already covers the drop.",
+   "source": "estimator"
+  },
+  "Optitap Drop Run CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 1,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 62: Pre-connectorized OptiTap. 2026-12-14 (engineering manager): zeroing undone; priced per drop alongside Install Standard. Never with an On Curb / On Site package.",
+   "source": "estimator"
+  },
+  "NID CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 1.3,
+   "size": 1,
+   "conf": "Low",
+   "note": "Estimator line 63: NID at premise. Field estimate.",
+   "source": "estimator"
+  },
+  "Open Trench Drop Duct Conduit Installation CPC": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.15,
+   "size": 3,
+   "conf": "High (installer lead)",
+   "note": "Estimator line 64: 2026-12-08 (engineering manager): converted from a flat $83.15/drop average to PER-FT, matching Hand Trench Landscaping CPP (~6.7 ft/hr, $20.50/ft) so drop duct prices like the rest of our conduit. Was: installer lead landscape + trench 3/4 ~2.0 + fix 0.5 hr per drop.",
+   "source": "estimator"
+  },
+  "Trench Drop Duct CPC": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.1,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 65: 2026-12-08 (engineering manager): converted from a flat $76.50/drop average to PER-FT, matching Hand Trench Dirt CPP (~10 ft/hr, $13.67/ft) so drop duct prices like the rest of our conduit.",
+   "source": "estimator"
+  },
+  "Drill Drop Duct CPC": {
+   "crew": "Drill",
+   "unit": "ft",
+   "hrs": 0.10485,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 66: 2026-12-08 (engineering manager): converted from a flat $370.82/drop average to PER-FT, matching Drilled Duct CPP ($14.40/ft) so drop duct prices like the rest of our conduit. No setup fixed cost yet (Short Drill Duct carries one; open).",
+   "source": "estimator"
+  },
+  "Black Rock Drop Duct Installation CPC": {
+   "crew": "Contractor (flat rate)",
+   "unit": "each",
+   "hrs": 0,
+   "size": 1,
+   "conf": "High (construction PM)",
+   "note": "Crew set to Contractor (flat rate) for the hours sheet. Estimator line 67: construction PM: CONTRACTOR flat rate $56/drop (Black Rock), set on legacy rate -- not crew labor. Cost carried in Materials $. We provide materials.",
+   "source": "estimator"
+  },
+  "Drop Duct Hand Trench CPC": {
+   "crew": "Installers 2-man",
+   "unit": "ft",
+   "hrs": 0.125,
+   "size": 2,
+   "conf": "Med",
+   "note": "Estimator line 68: Added 2026-07-30 (engineering manager): drop duct hand-trenched in dirt. Drops run by a 2-man Installer crew ($66.52/hr, 2 trucks), ~20% slower than the 3-man backbone hand-trench (10 ft/hr -> 8 ft/hr) = $8.32/ft. PER-FT for deviations; per-Each bundles cover cookie-cutter drops.",
+   "source": "estimator"
+  },
+  "Drop Duct Hand Trench w/ Landscaping CPC": {
+   "crew": "Installers 2-man",
+   "unit": "ft",
+   "hrs": 0.1875,
+   "size": 2,
+   "conf": "Med",
+   "note": "Estimator line 69: Added 2026-07-30 (engineering manager): drop duct hand-trenched WITH landscaping restoration. 2-man Installer crew ($66.52/hr), ~20% slower than backbone (6.7 ft/hr -> 5.3 ft/hr) = $12.47/ft. PER-FT for deviations.",
+   "source": "estimator"
+  },
+  "Drop Duct Vibratory Plow CPC": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.01667,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 70: Added 2026-07-30 (engineering manager): drop duct plowed in dirt, PER-FT at the Vibratory Plow Dirt rate ($2.28/ft). engineering manager: the plow is run by the CONSTRUCTION crew (exception), so NO 2-man/efficiency change here (unlike the hand-trench drop lines). For deviations.",
+   "source": "estimator"
+  },
+  "Drop Duct Vibratory Plow w/ Landscaping CPC": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.03333,
+   "size": 3,
+   "conf": "Med",
+   "note": "Estimator line 71: Added 2026-07-30 (engineering manager): drop duct plowed WITH landscaping, PER-FT at the Vibratory Plow Landscaping rate ($4.56/ft). Plow run by the CONSTRUCTION crew (exception) -- no 2-man change. For deviations.",
+   "source": "estimator"
+  },
+  "Install Standard CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 2.5,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 72: 2.5 hr per fiber install (actual; the drop run is its own line again since 2026-12-14). Interior term 3-6 hr elapsed. Still to be checked against busybusy installer time per install. PRICE = $150, the CTO's minimum (engineering manager 2026-12-14); hours stay the actual, so price / rate != hours on purpose.",
+   "source": "estimator"
+  },
+  "Install Above Standard CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 5,
+   "size": 1,
+   "conf": "Med",
+   "note": "Estimator line 73: Complex install, 5.0 hr actual. PRICE = $250, the CTO's minimum (engineering manager 2026-12-14); hours stay the actual.",
+   "source": "estimator"
+  },
+  "On Site Install CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 3.333333,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 74: BUNDLED (Existing Conduit): time-study labor -> hours + materials. LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Site Install (EMT) CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 4.111111,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 75: BUNDLED (EMT): install + EMT run labor -> hours + materials. LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Site Install (Architectural Molding) CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 4.888889,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 76: BUNDLED (Molding): install + molding run labor -> hours + materials. LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Curb Fixed Install CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 2,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 77: LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Curb Fixed Install (Trench) CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 2.7,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 78: Hours are install labor. LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Curb Fixed Install (Drill) CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 2.7,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 79: Hours are install labor. LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Curb Fixed Install (Aerial) CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 2,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 80: LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Curb Variable Install CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 2.7,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 81: LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Curb Variable Install (Trench) CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 3.2,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 82: LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Curb Variable Install (Drill) CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 3.2,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 83: LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "On Curb Variable Install (Aerial) CPC": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 2.3,
+   "size": 1,
+   "conf": "Study",
+   "note": "Estimator line 84: LEGACY PACKAGE PRICE (engineering manager 2026-12-09, kept 12-14): labor + materials bundled, covers the drop path, drop and NID (no drop, drop run, drop duct or NID line with it). Hours are from the install labor study, not price / rate.",
+   "source": "estimator"
+  },
+  "1 hour labor": {
+   "crew": "Construction",
+   "unit": "hour",
+   "hrs": 1,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Estimator line 85: construction PM: one hour of a 3-man Construction crew (not a single installer).",
+   "source": "estimator"
+  },
+  "Underground String and Pull Fiber CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Same as Underground String and Pull Fiber CPP (Backbone). Estimator line 8: Same basis as distribution pull; field consensus 2026-07-30 conservative ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41).",
+   "source": "alias"
+  },
+  "Underground String and Pull Fiber CPP (1)": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Same as Underground String and Pull Fiber CPP (Distribution). Estimator line 7: Field consensus 2026-07-30 (field crew leads), conservative: ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41). 20% contingency applies on top.",
+   "source": "alias"
+  },
+  "Fiber Blower CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00125,
+   "size": 3,
+   "conf": "Med",
+   "note": "Same as Fiber Blower (Long Run) CPP. Estimator line 9: Field consensus 2026-07-30 (field crew leads): 800 ft/hr. Blown, long runs (>800 ft, vaults spaced >200 ft avg). Short runs are HAND-PULLED, priced via the Underground String & Pull line (Short Run blower category dropped 2026-07-30).",
+   "source": "alias"
+  },
+  "Fiber Blower CPP (1)": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00125,
+   "size": 3,
+   "conf": "Med",
+   "note": "Same as Fiber Blower (Long Run) CPP. Estimator line 9: Field consensus 2026-07-30 (field crew leads): 800 ft/hr. Blown, long runs (>800 ft, vaults spaced >200 ft avg). Short runs are HAND-PULLED, priced via the Underground String & Pull line (Short Run blower category dropped 2026-07-30).",
+   "source": "alias"
+  },
+  "Pothole under Curb": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": null,
+   "size": 3,
+   "conf": "none",
+   "note": "New Vetro line (template 193), not in the estimator. Set hrs here or add it to the estimator.",
+   "source": "vetro-only"
+  },
+  "Coring under Sidewalk & Installing Flower Pot": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": null,
+   "size": 3,
+   "conf": "none",
+   "note": "New Vetro line (template 194), not in the estimator. Set hrs here or add it to the estimator.",
+   "source": "vetro-only"
+  },
+  "Coring under sidewalk 17x30\" Vault install": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": null,
+   "size": 3,
+   "conf": "none",
+   "note": "New Vetro line (template 195), not in the estimator. Set hrs here or add it to the estimator.",
+   "source": "vetro-only"
+  },
+  "Coring under sidewalk and installing 24x36\" Vault": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": null,
+   "size": 3,
+   "conf": "none",
+   "note": "New Vetro line (template 196), not in the estimator. Set hrs here or add it to the estimator.",
+   "source": "vetro-only"
+  },
+  "Strand Install CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.0025,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Strand (Open) CPP (open terrain assumed). Estimator line 1: Field consensus 2026-07-30 (field crew leads): ~400 ft/hr (~3,200 ft/day). Strand placement with NO obstructions. INCLUDES per-pole mounting hardware (dead-ends, brackets, tension); separate from the lashed fiber. Assumes ~125 ft pole spacing; closer spacing = higher per-ft cost. This line prices STRAND placement only; the aerial FIBER run by terrain is now the separate Aerial Fiber Open/Obstructed lines (2026-08-06). Both bill on an aerial span (strand + lashed fiber).",
+   "source": "legacy"
+  },
+  "Strand Install": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.0025,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Strand (Open) CPP (open terrain assumed). Estimator line 1: Field consensus 2026-07-30 (field crew leads): ~400 ft/hr (~3,200 ft/day). Strand placement with NO obstructions. INCLUDES per-pole mounting hardware (dead-ends, brackets, tension); separate from the lashed fiber. Assumes ~125 ft pole spacing; closer spacing = higher per-ft cost. This line prices STRAND placement only; the aerial FIBER run by terrain is now the separate Aerial Fiber Open/Obstructed lines (2026-08-06). Both bill on an aerial span (strand + lashed fiber).",
+   "source": "legacy"
+  },
+  "Aerial Backbone Fiber Labor CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.006,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Legacy template -> Aerial Backbone Fiber Open CPP (open terrain assumed). Estimator line 3: Field consensus 2026-08-06 (field crew lead ~1000 ft/6 hr, construction PM ~3 hr/5 poles): ~167 ft/hr aerial fiber run in OPEN terrain (field crew lead's 500 ft/hr dropped as outlier). Replaces the flat Aerial Backbone Fiber Labor line. SAME rate as Aerial Distribution Fiber Open (split only by Vetro layer). Prices the fiber RUN by terrain; strand placement is the separate Strand (Open) line (both bill on an aerial span).",
+   "source": "legacy"
+  },
+  "Aerial Backbone Fiber Labor": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.006,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Legacy template -> Aerial Backbone Fiber Open CPP (open terrain assumed). Estimator line 3: Field consensus 2026-08-06 (field crew lead ~1000 ft/6 hr, construction PM ~3 hr/5 poles): ~167 ft/hr aerial fiber run in OPEN terrain (field crew lead's 500 ft/hr dropped as outlier). Replaces the flat Aerial Backbone Fiber Labor line. SAME rate as Aerial Distribution Fiber Open (split only by Vetro layer). Prices the fiber RUN by terrain; strand placement is the separate Strand (Open) line (both bill on an aerial span).",
+   "source": "legacy"
+  },
+  "Aerial Distribution Fiber Labor CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.006,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Aerial Distribution Fiber Open CPP (open terrain assumed). Estimator line 5: SAME rate as Aerial Backbone Fiber Open (split only by Vetro layer). Field consensus 2026-08-06: ~167 ft/hr aerial fiber run, open terrain.",
+   "source": "legacy"
+  },
+  "Aerial Distribution Fiber Labor": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.006,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Aerial Distribution Fiber Open CPP (open terrain assumed). Estimator line 5: SAME rate as Aerial Backbone Fiber Open (split only by Vetro layer). Field consensus 2026-08-06: ~167 ft/hr aerial fiber run, open terrain.",
+   "source": "legacy"
+  },
+  "Underground String and Pull Fiber": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Underground String and Pull Fiber CPP (Backbone). Estimator line 8: Same basis as distribution pull; field consensus 2026-07-30 conservative ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41).",
+   "source": "legacy"
+  },
+  "Underground String and Pull Fiber (1)": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Underground String and Pull Fiber CPP (Distribution). Estimator line 7: Field consensus 2026-07-30 (field crew leads), conservative: ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41). 20% contingency applies on top.",
+   "source": "legacy"
+  },
+  "Underground String and Pull Fiber CPP (Backbone) [legacy]": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Underground String and Pull Fiber CPP (Backbone) (legacy $0.22/ft line). Estimator line 8: Same basis as distribution pull; field consensus 2026-07-30 conservative ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41).",
+   "source": "legacy"
+  },
+  "Underground String and Pull Fiber CPP (Distribution) [legacy]": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Underground String and Pull Fiber CPP (Distribution) (legacy $0.22/ft line). Estimator line 7: Field consensus 2026-07-30 (field crew leads), conservative: ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41). 20% contingency applies on top.",
+   "source": "legacy"
+  },
+  "Fiber Blower (Long Run)": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00125,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Fiber Blower (Long Run) CPP. Estimator line 9: Field consensus 2026-07-30 (field crew leads): 800 ft/hr. Blown, long runs (>800 ft, vaults spaced >200 ft avg). Short runs are HAND-PULLED, priced via the Underground String & Pull line (Short Run blower category dropped 2026-07-30).",
+   "source": "legacy"
+  },
+  "Fiber Blower (Short Run) CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Underground String and Pull Fiber CPP (Backbone) (short runs are hand-pulled in the rebuild). Estimator line 8: Same basis as distribution pull; field consensus 2026-07-30 conservative ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41).",
+   "source": "legacy"
+  },
+  "Fiber Blower (Short Run)": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.00337,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Underground String and Pull Fiber CPP (Backbone) (short runs are hand-pulled in the rebuild). Estimator line 8: Same basis as distribution pull; field consensus 2026-07-30 conservative ~297 ft/hr = $0.46/ft (was 0.0030 / $0.41).",
+   "source": "legacy"
+  },
+  "Trenched Duct CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.016,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Mini-Excavator Trench CPP (retired line; mini-ex trench assumed). Estimator line 19: Field consensus 2026-07-30 (field crew leads), P5 method line: mini-ex (E35/KX057), machine-paced ~62.5 ft/hr.",
+   "source": "legacy"
+  },
+  "Trenched Duct": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.016,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Mini-Excavator Trench CPP (retired line; mini-ex trench assumed). Estimator line 19: Field consensus 2026-07-30 (field crew leads), P5 method line: mini-ex (E35/KX057), machine-paced ~62.5 ft/hr.",
+   "source": "legacy"
+  },
+  "Trenched Duct with Landscaping CPP": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.0457,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Short Trenched Duct with Landscaping CPP. Estimator line 16: Short trench + landscaping ~175 ft/day.",
+   "source": "legacy"
+  },
+  "Open Trench Duct": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.001,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Legacy template -> Open Trench Duct CPP. Estimator line 10: construction PM: laying duct into an ALREADY-OPEN trench (not digging) -- ~10,000 ft / 10 hr crew, done regularly. Distinct from Trenched Duct which includes the trench.",
+   "source": "legacy"
+  },
+  "Flower Pot Install": {
+   "crew": "Construction 1-man",
+   "unit": "each",
+   "hrs": 0.333,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Flower Pot Install CPP. Estimator line 57: Field consensus 2026-07-30 (field crew leads): 20 min. 1-man task (approved exception to the 3-man Construction crew rule). 2026-12-14 (engineering manager): back to this 20-min price ($17.84); the 12/09 legacy $43 is undone.",
+   "source": "legacy"
+  },
+  "Anchor Install": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 1,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Legacy template -> Anchor Install CPP. Estimator line 49: Field consensus 2026-07-30 (field crew leads): 1 hr each. Overrides construction PM's legacy ~32 min. STG uses a vacuum which eases the install.",
+   "source": "legacy"
+  },
+  "Riser Install": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 1,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Legacy template -> Riser Install CPP. Estimator line 50: Field consensus 2026-07-30 (field crew leads): 1 hr each. Overrides construction PM's legacy ~32 min.",
+   "source": "legacy"
+  },
+  "Vault Install CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 1.25,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Vault Install 17/30 CPP (17x30 assumed; 24x36 is 1.667 crew-hrs). Estimator line 54: Field consensus 2026-07-30 (field crew leads): 75 min for 17/30\" vaults. Split from the old single Vault line.",
+   "source": "legacy"
+  },
+  "Vault Install": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 1.25,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Vault Install 17/30 CPP (17x30 assumed; 24x36 is 1.667 crew-hrs). Estimator line 54: Field consensus 2026-07-30 (field crew leads): 75 min for 17/30\" vaults. Split from the old single Vault line.",
+   "source": "legacy"
+  },
+  "Pedestal Install CPP": {
+   "crew": "Construction",
+   "unit": "each",
+   "hrs": 0.25,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Legacy template -> Outdoor Box install CPP (no pedestal line in the estimator). Estimator line 59: construction PM: ~15 min each.",
+   "source": "legacy"
+  },
+  "Clamshell Splice CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Cross Connect 4/8/12 port CPP. Estimator line 42: 1 typical splice included in the 1 hr base. Replaces the old Clamshell / ShowMe / Term Box / splitter-assembly cross-connect lines (were 2.5-4.0 hr; overcharged).",
+   "source": "legacy"
+  },
+  "Splice Clamshell": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Cross Connect 4/8/12 port CPP. Estimator line 42: 1 typical splice included in the 1 hr base. Replaces the old Clamshell / ShowMe / Term Box / splitter-assembly cross-connect lines (were 2.5-4.0 hr; overcharged).",
+   "source": "legacy"
+  },
+  "Clamshell and Splitter Splice": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Cross Connect 4/8/12 port CPP. Estimator line 42: 1 typical splice included in the 1 hr base. Replaces the old Clamshell / ShowMe / Term Box / splitter-assembly cross-connect lines (were 2.5-4.0 hr; overcharged).",
+   "source": "legacy"
+  },
+  "Splice closure assembly with splitter": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Cross Connect 4/8/12 port CPP. Estimator line 42: 1 typical splice included in the 1 hr base. Replaces the old Clamshell / ShowMe / Term Box / splitter-assembly cross-connect lines (were 2.5-4.0 hr; overcharged).",
+   "source": "legacy"
+  },
+  "Showme Splice CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Cross Connect 4/8/12 port CPP. Estimator line 42: 1 typical splice included in the 1 hr base. Replaces the old Clamshell / ShowMe / Term Box / splitter-assembly cross-connect lines (were 2.5-4.0 hr; overcharged).",
+   "source": "legacy"
+  },
+  "Outdoor Termination Box Build CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 1,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Cross Connect 4/8/12 port CPP. Estimator line 42: 1 typical splice included in the 1 hr base. Replaces the old Clamshell / ShowMe / Term Box / splitter-assembly cross-connect lines (were 2.5-4.0 hr; overcharged).",
+   "source": "legacy"
+  },
+  "Splice Enclosure CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 2.73,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Splice Closure 13-48f, Prep 2-4 cables CPP (13-48f band assumed; 1-12f is 1.62, 49-96f is 4.21 crew-hrs). Estimator line 27: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "legacy"
+  },
+  "Splice Enclosure": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 2.73,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Splice Closure 13-48f, Prep 2-4 cables CPP (13-48f band assumed). Estimator line 27: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "legacy"
+  },
+  "Splice Tyco": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 2.73,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Splice Closure 13-48f, Prep 2-4 cables CPP (13-48f band assumed). Estimator line 27: Single selection = install + splice + prep. splicing labor study (contractor comparison) 2026-08-04.",
+   "source": "legacy"
+  },
+  "Splitter Labor CPP": {
+   "crew": "Splicers",
+   "unit": "each",
+   "hrs": 0.25,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Splitter Certified Pluggable (OPM) CPP. Estimator line 45: OPM verification. Replaces old Splitter Labor line (splice pulled out to the adder).",
+   "source": "legacy"
+  },
+  "Pigtail Install": {
+   "crew": "Legacy (not hoursed)",
+   "unit": "ft",
+   "hrs": 0,
+   "size": 0,
+   "conf": "n/a",
+   "source": "legacy",
+   "note": "Legacy template. legacy per-foot line, not hoursed (Q4: 0.5 splicer-hr per pigtail)"
+  },
+  "Aerial Fiber Drop Install": {
+   "crew": "Legacy (not hoursed)",
+   "unit": "ft",
+   "hrs": 0,
+   "size": 0,
+   "conf": "n/a",
+   "source": "legacy",
+   "note": "Legacy template. legacy per-foot line; the drop run is counted in each service install"
+  },
+  "Underground Drop Fiber Install": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 1.8,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Underground Drop Run CPC. Estimator line 61: Pull string 0.8 + rod/pull 1.0. 2026-12-14 (engineering manager): zeroing undone (11/17 estimator, 12/09 Vetro); priced per drop alongside Install Standard (2.5 + 1.8 = 4.3 hr ~ 4.46 man-hr actual, 7/16). Never with an On Curb / On Site package, which already covers the drop.",
+   "source": "legacy"
+  },
+  "Apartment/Condo Fiber Drop": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 1,
+   "size": 1,
+   "conf": "Med",
+   "note": "Legacy template -> Optitap Drop Run CPC. Estimator line 62: Pre-connectorized OptiTap. 2026-12-14 (engineering manager): zeroing undone; priced per drop alongside Install Standard. Never with an On Curb / On Site package.",
+   "source": "legacy"
+  },
+  "Pigtail Install CPP [legacy]": {
+   "crew": "Legacy (not hoursed)",
+   "unit": "ft",
+   "hrs": 0,
+   "size": 0,
+   "conf": "n/a",
+   "source": "legacy",
+   "note": "Legacy template. legacy per-foot line, not hoursed (Q4: 0.5 splicer-hr per pigtail)"
+  },
+  "Underground Drop Run CPC [legacy]": {
+   "crew": "Legacy (not hoursed)",
+   "unit": "ft",
+   "hrs": 0,
+   "size": 0,
+   "conf": "n/a",
+   "source": "legacy",
+   "note": "Legacy template. legacy per-foot line; the drop run is counted in each service install"
+  },
+  "Aerial Fiber Drop Run CPC [legacy]": {
+   "crew": "Legacy (not hoursed)",
+   "unit": "ft",
+   "hrs": 0,
+   "size": 0,
+   "conf": "n/a",
+   "source": "legacy",
+   "note": "Legacy template. legacy per-foot line; the drop run is counted in each service install"
+  },
+  "Optitap Drop Run CPC [legacy]": {
+   "crew": "Legacy (not hoursed)",
+   "unit": "ft",
+   "hrs": 0,
+   "size": 0,
+   "conf": "n/a",
+   "source": "legacy",
+   "note": "Legacy template. legacy per-foot line; the drop run is counted in each service install"
+  },
+  "Drill Drop Duct CPC [legacy]": {
+   "crew": "Drill",
+   "unit": "ft",
+   "hrs": 0.10485,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Drilled Duct CPP (legacy per-foot drop bore; Q4 is per foot too since 2026-12-08 (Drilled Duct rate)). Estimator line 11: 2026-12-08: 0.1019 -> 0.10485 so the estimator matches the $14.40/ft already in Vetro (set 2026-10-05, legacy id 33). TEMP 2026-07-30 (engineering manager): set to ~$14/ft (0.1019 cr-hr/ft) pending full drill analysis (P2). Validated by SGU.MDU.PEC actual $13.57/ft (472.65 ft bore / $6,415.73), ~= legacy $14.40. The reworked speed-range 0.0200 ($2.75/ft) was ~19% of actual. Implied ~78 ft/day; PEC actual ~63 ft/day.",
+   "source": "legacy"
+  },
+  "Trench Drop Duct CPC [legacy]": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.016,
+   "size": 3,
+   "conf": "Med",
+   "note": "Legacy template -> Mini-Excavator Trench CPP (legacy per-foot drop trench; Q4 is per foot since 2026-12-08 at Hand Trench Dirt (legacy keeps Mini-Ex)). Estimator line 19: Field consensus 2026-07-30 (field crew leads), P5 method line: mini-ex (E35/KX057), machine-paced ~62.5 ft/hr.",
+   "source": "legacy"
+  },
+  "Open Trench Drop Duct Conduit Installation CPC [legacy]": {
+   "crew": "Construction",
+   "unit": "ft",
+   "hrs": 0.001,
+   "size": 3,
+   "conf": "High (construction PM)",
+   "note": "Legacy template -> Open Trench Duct CPP (legacy per-foot line; Q4 is per foot since 2026-12-08 at Hand Trench Landscaping). Estimator line 10: construction PM: laying duct into an ALREADY-OPEN trench (not digging) -- ~10,000 ft / 10 hr crew, done regularly. Distinct from Trenched Duct which includes the trench.",
+   "source": "legacy"
+  },
+  "Underground Drop Conduit Install": {
+   "crew": "Installers",
+   "unit": "each",
+   "hrs": 2.3,
+   "size": 1,
+   "conf": "Med",
+   "source": "legacy",
+   "note": "Legacy template -> Trench Drop Duct CPC. Kept per drop: the legacy Vetro template is still priced per each ($182), so the 2026-12-08 per-ft Q4 rate would undercount it. Estimator line 65 before 2026-12-08: trenched drop duct, 2.3 hr per drop."
+  }
+ }
+}

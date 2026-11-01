@@ -1,0 +1,332 @@
+definitions:
+  threatProtection:
+    type: object
+    additionalProperties: false
+    properties:
+      ips:
+        description: Enable intrusion prevention
+        type: boolean
+        default: false
+        enum:
+          - true
+          - false
+      ips_allow_list:
+        description: Configure allow list for intrusion prevention
+        type: array
+        minItems: 0
+        maxItems: 256
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            ip_range:
+              description: Specify IP address range
+              type: string
+              format: CNS_IPv4
+          required:
+            - ip_range
+      ips_auto_update:
+        description: Enable auto update for intrusion prevention rules
+        type: boolean
+        default: false
+        enum:
+          - true
+          - false
+      ips_mode:
+        description: Configure mode for intrusion prevention
+        type: string
+        default: detection
+        enum:
+          - detection
+          - prevention
+      ips_oinkcode:
+        description: Configure snort oinkmaster code for rule download
+        type: string
+        minLength: 0
+        maxLength: 128
+      ips_rule_set:
+        description: Configure rule set for intrusion prevention
+        type: string
+        default: balanced
+        enum:
+          - connectivity
+          - balanced
+          - security
+      ips_rule_type:
+        description: Configure rule type for intrusion prevention
+        type: string
+        default: snort-community
+        enum:
+          - et-open
+          - et-pro
+          - snort-community
+          - snort-vrt
+      ips_update_interval:
+        description: Configure auto update interval for intrusion prevention rules
+        type: string
+        enum:
+          - 12-hours
+          - 24-hours
+          - ''
+      et_open_rule_category:
+        description: List of categories to allow for ET-Open
+        type: array
+        minItems: 0
+        maxItems: 256
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            category:
+              description: Category name
+              type: string
+              enum:
+                - emerging-activex
+                - emerging-attack_response
+                - emerging-botcc.portgrouped
+                - emerging-botcc
+                - emerging-chat
+                - emerging-ciarmy
+                - emerging-compromised
+                - emerging-current_events
+                - emerging-deleted
+                - emerging-dns
+                - emerging-dos
+                - emerging-drop
+                - emerging-dshield
+                - emerging-exploit
+                - emerging-ftp
+                - emerging-games
+                - emerging-icmp_info
+                - emerging-icmp
+                - emerging-imap
+                - emerging-inappropriate
+                - emerging-info
+                - emerging-malware
+                - emerging-misc
+                - emerging-mobile_malware
+                - emerging-netbios
+                - emerging-p2p
+                - emerging-policy
+                - emerging-pop3
+                - emerging-rbn-malvertisers
+                - emerging-rbn
+                - emerging-rpc
+                - emerging-scada
+                - emerging-scan
+                - emerging-shellcode
+                - emerging-smtp
+                - emerging-snmp
+                - emerging-sql
+                - emerging-telnet
+                - emerging-tftp
+                - emerging-tor
+                - emerging-trojan
+                - emerging-user_agents
+                - emerging-voip
+                - emerging-web_client
+                - emerging-web_server
+                - emerging-web_specific_apps
+                - emerging-worm
+          required:
+            - category
+      et_pro_rule_category:
+        description: List of categories to allow for ET-Pro
+        type: array
+        minItems: 0
+        maxItems: 256
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            category:
+              description: Category name
+              type: string
+              enum:
+                - emerging-activex
+                - emerging-attack_response
+                - emerging-botcc.portgrouped
+                - emerging-botcc
+                - emerging-chat
+                - emerging-ciarmy
+                - emerging-compromised
+                - emerging-current_events
+                - emerging-deleted
+                - emerging-dns
+                - emerging-dos
+                - emerging-drop
+                - emerging-dshield
+                - emerging-exploit
+                - emerging-ftp
+                - emerging-games
+                - emerging-icmp_info
+                - emerging-icmp
+                - emerging-imap
+                - emerging-inappropriate
+                - emerging-info
+                - emerging-malware
+                - emerging-misc
+                - emerging-mobile_malware
+                - emerging-netbios
+                - emerging-p2p
+                - emerging-policy
+                - emerging-pop3
+                - emerging-rbn-malvertisers
+                - emerging-rbn
+                - emerging-rpc
+                - emerging-scada
+                - emerging-scan
+                - emerging-shellcode
+                - emerging-smtp
+                - emerging-snmp
+                - emerging-sql
+                - emerging-telnet
+                - emerging-tftp
+                - emerging-tor
+                - emerging-trojan
+                - emerging-user_agents
+                - emerging-voip
+                - emerging-web_client
+                - emerging-web_server
+                - emerging-web_specific_apps
+                - emerging-worm
+          required:
+            - category
+      snort_vrt_rule_category:
+        description: List of categories to allow for Snort-VRT
+        type: array
+        minItems: 0
+        maxItems: 256
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            category:
+              description: Category name
+              type: string
+              enum:
+                - app-detect
+                - attack-responses
+                - backdoor
+                - bad-traffic
+                - blocklist
+                - botnet-cnc
+                - browser-chrome
+                - browser-firefox
+                - browser-ie
+                - browser-other
+                - browser-plugins
+                - browser-webkit
+                - chat
+                - community
+                - content-replace
+                - ddos
+                - decoder
+                - deleted
+                - dns
+                - dos
+                - experimental
+                - exploit-kit
+                - exploit
+                - file-executable
+                - file-flash
+                - file-identify
+                - file-image
+                - file-java
+                - file-multimedia
+                - allowedDns
+                - file-office
+                - file-other
+                - file-pdf
+                - finger
+                - ftp
+                - icmp-info
+                - icmp
+                - imap
+                - indicator-compromise
+                - indicator-obfuscation
+                - indicator-scan
+                - indicator-shellcode
+                - info
+                - local
+                - malware-backdoor
+                - malware-cnc
+                - malware-other
+                - malware-tools
+                - misc
+                - multimedia
+                - mysql
+                - netbios
+                - nntp
+                - oracle
+                - os-linux
+                - os-mobile
+                - os-other
+                - os-solaris
+                - os-windows
+                - other-ids
+                - p2p
+                - phishing-spam
+                - policy-multimedia
+                - policy-other
+                - policy
+                - policy-social
+                - policy-spam
+                - pop2
+                - pop3
+                - preprocessor
+                - protocol-dns
+                - protocol-finger
+                - protocol-ftp
+                - protocol-icmp
+                - protocol-imap
+                - protocol-nntp
+                - protocol-other
+                - protocol-pop
+                - protocol-rpc
+                - protocol-scada
+                - protocol-services
+                - protocol-snmp
+                - protocol-telnet
+                - protocol-tftp
+                - protocol-voip
+                - pua-adware
+                - pua-other
+                - pua-p2p
+                - pua-toolbars
+                - rpc
+                - rservices
+                - scada
+                - scan
+                - sensitive-data
+                - server-apache
+                - server-iis
+                - server-mail
+                - server-mssql
+                - server-mysql
+                - server-oracle
+                - server-other
+                - server-samba
+                - server-webapp
+                - shellcode
+                - smtp
+                - snmp
+                - specific-threats
+                - spyware-put
+                - sql
+                - telnet
+                - tftp
+                - virus
+                - voip
+                - web-activex
+                - web-attacks
+                - web-cgi
+                - web-client
+                - web-coldfusion
+                - web-frontpage
+                - web-iis
+                - web-misc
+                - web-php
+                - x11
+          required:
+            - category

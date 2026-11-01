@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 450">
+  <title>InfoWest on-blue gradient background (reference only)</title>
+  <!-- Measured from the pre-2025 infowest-logo-on-blue.png (810x450): elliptical radial
+       gradient, brightest just below center, wider than tall. Not a brand-spec color;
+       the current on-blue variant uses flat Orient #005187. -->
+  <defs>
+    <radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="405" cy="265" r="450"
+        gradientTransform="translate(405 265) scale(1 1.62) translate(-405 -265)">
+      <stop offset="0" stop-color="#0090f1"/>
+      <stop offset="1" stop-color="#0042a0"/>
+    </radialGradient>
+  </defs>
+  <rect width="810" height="450" fill="url(#bg)"/>
+</svg>

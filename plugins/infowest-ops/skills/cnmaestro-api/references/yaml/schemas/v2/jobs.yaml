@@ -1,0 +1,193 @@
+jobs:
+  get:
+    tags:
+      - Jobs
+    summary: Returns list of jobs based on type.
+    description: Gets all jobs visible to the account based on type.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/limit'
+      - $ref: 'common/parameters.yaml#/query/offset'
+      - $ref: 'common/parameters.yaml#/query/msp'
+      - $ref: 'common/parameters.yaml#/query/job_type'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Jobs
+    summary: Create device software update job.
+    description: Start software update on device(s).
+    producers:
+      - application/json
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../build/v2/device/update.yaml#/Api.V2.POST.Jobs.Device.Software_Update/body'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+jobs.id:
+  get:
+    tags:
+      - Jobs
+    summary: Returns a specific job.
+    description: Gets a specific job based on the job ID.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/msp'
+      - $ref: 'common/parameters.yaml#/path/job_id'
+      - $ref: 'common/parameters.yaml#/query/job_type'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+jobs.id.details:
+  get:
+    tags:
+      - Jobs
+    summary: Returns all the devices details inside a particular job.
+    description: Gets the device list of the specified job, including particular attempt results.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/limit'
+      - $ref: 'common/parameters.yaml#/query/offset'
+      - $ref: 'common/parameters.yaml#/query/msp'
+      - $ref: 'common/parameters.yaml#/path/job_id'
+      - $ref: 'common/parameters.yaml#/query/job_type'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+cnwave60.network.jobs:
+  post:
+    tags:
+      - 60 GHz cnWave
+    summary: Create 60 GHz cnWave devices software update job.
+    description: Start software update on device(s).
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../build/v2/device/update.yaml#/Api.V2.POST.Cnwave60.Jobs.Device.Software_Update/body'
+          example:
+            type: "software"
+            software_version: "1.1"
+            mac_list:
+              - "00:00:00:00:00:00"
+            schedule_time: "2021-01-01T00:00:00"
+            parallel_device_limit: 0
+            notes: "test notes"
+            upgrade_timeout_in_sec: 0
+            skip_failures: true
+            skip_pop_failures: true
+            download_retry_limit: 0
+            download_timeout: 0
+            download_protocol: "http"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+cnwave60.network.software_images.sync:
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Initiates 60 GHz cnWave devices software images sync.
+    description: Initiates software image sync. To initiate the sync on all images, send empty object in body.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../build/v2/device/update.yaml#/Api.V2.PUT.Network.cnwave60.Software_images/body'
+          example:
+            versions:
+              - "1.1"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+cnwave60.network.software_images:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Returns software image sync status.
+    description: Returns software image sync status.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "common/parameters.yaml#/path/nid"
+      - $ref: 'common/parameters.yaml#/query/msp'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

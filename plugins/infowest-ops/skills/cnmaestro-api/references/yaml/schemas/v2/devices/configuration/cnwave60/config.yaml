@@ -1,0 +1,223 @@
+network.configuration:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Network configuration
+    description: Returns network configuration overrides
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Network configuration
+    description: Commits network configuration overrides
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/config.yaml#/Api.V2.PUT.Network.cnwave60.Config_network/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+network.configuration.optimization:
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Network configuration optimization
+    description: Trigger configuration optimization on network
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+      - $ref: "../../../common/parameters.yaml#/path/optimization_type"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/config.yaml#/Api.V2.PUT.Network.cnwave60.Config_network_optimization/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+device.configuration:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Device configuration
+    description: Returns device configuration overrides
+    producers:
+      - application/json
+    parameters:
+      - $ref: '../../../common/parameters.yaml#/path/mac'
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Device configuration
+    description: Commits device configuration overrides
+    parameters:
+      - $ref: '../../../common/parameters.yaml#/path/mac'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/config.yaml#/Api.V2.PUT.Device.cnwave60.Config_devices/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.overrides:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Devices configuration
+    description: Returns all devices configuration overrides under a network
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/query/name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Devices configuration
+    description: Commits multiple devices configuration overrides
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/config.yaml#/Api.V2.PUT.Device.cnwave60.Config_devices/body"
+          example:
+            node1_name:
+              radioParamsBase: 
+                fwParams:
+                  txPower: 6
+            node2_name:
+              popParams:
+                POP_IFACE: nic2
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+controller.configuration:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Controller configuration
+    description: Returns controller configuration overrides
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Controller configuration
+    description: Commits controller configuration overrides
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/nid"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnwave60/config.yaml#/Api.V2.PUT.Network.cnwave60.Config_controller/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

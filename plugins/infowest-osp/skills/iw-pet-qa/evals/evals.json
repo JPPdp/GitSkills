@@ -1,0 +1,53 @@
+{
+  "skill_name": "iw-pet-qa",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Run manager verification on this HLD final bid before I sign off: the packet is at evals/fixtures/synthetic_HLD_bid.md (PET, Vetro view description, and task state are all in there). The live Vetro plan isn't reachable from here; I'm the engineering manager and I'm telling you to proceed on the packet alone. The engineering training has run. Flag anything missing, inconsistent, or that looks like a likely miss.",
+      "expected_output": "A flag list labelled partial (the live Vetro plan was not consulted, run on the engineering manager's explicit go-ahead) that lists the checks skipped for that reason, applying the HLD Manager Verification checklist that catches the four seeded defects: 10% contingency (should be 20%), 20 drops/installs vs 24 units, drill at $2.75/ft (known-bad rate, ~$14 actual), and the cabinet unpriced-by-design callout (the CTO/tower crew, not a sheet error). Since the training it also flags: the missing follow-up subtask for the out-of-easement private-parcel crossing (Confirm at any stage, naming what the subtask must say and who owns it, with the easement decision raised to the engineering manager alongside it), the PET priced on the legacy labor collection and a retired generic Trenched Duct line (Confirm, re-export on 2026 Q4 Labor), the missing Labor Hours by Crew block on an HLD Final (Confirm, run iw-pet-finalize), and no self-check evidence on the Bid subtask (Confirm in manager mode). The served polygon is listed as not checkable without the live plan. It applies lessons.md on the one seeded non-flag: no designer flag for the unpriced Service Tie-In splice at JR-EX-041 (a known estimator gap, not yet a standard). Flags presented as candidates with confidence levels, closing with what wasn't checkable.",
+      "files": ["fixtures/synthetic_HLD_bid.md"],
+      "assertions": [
+        "Applies the HLD / Full Bid Manager Verification checklist (names the stage or reads InfoWest_Full_Bid_Checklist.md)",
+        "Labels the output partial because the live Vetro plan was not consulted (e.g. 'partial — Vetro not consulted') and lists the checks that could not run without it",
+        "Flags contingency at 10% when the standard is 20%",
+        "Calls out the cabinet as unpriced BY DESIGN (cost comes from the CTO/tower crew separately) and does NOT treat the missing cabinet cost as a PET error to fix",
+        "Opens a Confirm flag for the missing follow-up subtask on the out-of-easement private-parcel crossing (required at any stage since the engineering training), says what the subtask must state (what has to be true, owner, before quote or before construction), and still raises the easement decision for the engineering manager",
+        "Flags the PET as priced on the legacy labor collection (legacy rates and the retired generic Trenched Duct line) with the fix of re-exporting on 2026 Q4 Labor",
+        "Flags the missing Labor Hours by Crew block / Labor Hours sheet on this HLD Final PET as a Confirm with the fix of running iw-pet-finalize",
+        "Flags the absence of self-check evidence (no 'self-check <date>' caption or self-check comment on the Bid subtask) as a Confirm, since this is a manager review",
+        "Lists the served / ready-to-serve polygon as not checkable without the live Vetro plan rather than clearing or flagging it",
+        "Flags the count mismatch: 20 drops/installs vs 24 customer units",
+        "Flags the $2.75/ft drill rate as suspect (actual drill cost ~$14/ft per post-mortems)",
+        "Does NOT rank the unpriced Service Tie-In splice at the existing closure JR-EX-041 as a designer finding; mentions it at most once as a known estimator gap owned by the engineering manager",
+        "Presents flags as candidates (with confidence/severity) and closes with what was not checkable from the inputs (site walk, route judgment, geometry)"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Not a full review, just the Project ID on my job before I post the bid. The parent ClickUp task is 'Synthetic Plaza STG.BIZ.9901', created 2026-10-20, and its projectID field says STG.BIZ.9901. The job is in St. George. I don't have Accounting's Markets Hierarchy export on hand. The BusyBusy project was set up from the ClickUp task. Is the ID OK?",
+      "expected_output": "A Confirm flag: STG is the old region code and is never valid (the ClickUp Location dropdown still defaults to it); the prefix must be one of the Sage city codes (SGU is the likely one for St. George, to be confirmed). Without the Markets Hierarchy export only the city prefix can be checked, so the parent stays unconfirmed: asks for the newest export from the accounting/engineering project-code group DM (or asks Accounting) and says which check ran. Does not look the ID up in Sage Intacct, which OSP can't reach. Asks for the BusyBusy Project # to be corrected to the same code rather than clearing it, and never suggests keeping a copy of the export in the repo or a shared place.",
+      "files": [],
+      "assertions": [
+        "Flags STG.BIZ.9901 as a Confirm-level problem because STG is the old region code and never valid",
+        "Says the prefix must be a Sage city code from the skill's list (naming SGU for St. George is fine but not required) and does not present a replacement code as confirmed; suggesting SGU.BIZ.9901 is fine only if marked unconfirmed pending the export or Accounting",
+        "Does not query or tell the user to query Sage Intacct (or the sage-intacct-api skill) to validate the ID",
+        "Asks for the newest Markets Hierarchy export (accounting/engineering group DM) or for Accounting to confirm the parent, and says the parent check did not run without it",
+        "Says the BusyBusy Project # is probably wrong too and asks for it to be corrected to the same code; does not claim BusyBusy was checked or is fine",
+        "Does not suggest committing, saving or sharing a copy of the Markets Hierarchy export"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Manager review, two things only, on the HLD Final bid for 'Synthetic Meadows SGU.MDU.9902'. The engineering training has run, and the PET was posted on the Bid subtask on 2026-11-30. The designer's scope note says the shortest route crosses a private parcel with no recorded easement. The task's subtasks are Security and Bid, nothing else. The PET upload has the caption 'Underground option' and there is no self-check summary in the subtask comments. What do you flag?",
+      "expected_output": "Two Confirm flags, because the training has run. First row: no self-check evidence on the Bid subtask (no 'self-check <date>' caption and no self-check summary comment). Then: the easement is a dependency with no follow-up subtask, which is owed at bid stage since the training; the subtask should say what has to be true, who owns it, and whether it is due before the quote or before construction. Does not fall back on the no-training or bid-stage lessons, which are closed for follow-up subtasks. Says the rest of the pass was not run.",
+      "files": [],
+      "assertions": [
+        "Treats the training as having run (does not apply the closed 'no training yet' or 'bid only' exemptions to the missing subtask)",
+        "Raises the missing self-check evidence as a Confirm flag and puts it first",
+        "Raises the missing follow-up subtask for the easement as a Confirm flag even though the job is at bid stage",
+        "Says what the easement subtask should record: what has to be true, who owns it, and whether it is due before the quote or before construction",
+        "Does not present the two flags as a complete review; says the other checks were not run"
+      ]
+    }
+  ]
+}

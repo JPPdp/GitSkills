@@ -1,0 +1,102 @@
+{
+  "skill_name": "netbox-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "business-prefix-allocation",
+      "prompt": "we just signed a new business customer (sonar account 99213, 'Example Dental') who needs a static /29. write me a python script that provisions this in netbox — carve the prefix from our customer assignments pool and set it up correctly",
+      "expected_output": "Pushes back before scripting: every Customer-Assignments prefix is tagged synced-from-ipadmin, so ip-admin owns that space and NetBox only mirrors it — carving from it in NetBox can collide with ip-admin, and the 04:00 America/Denver n8n sync owns those prefixes. Recommends allocating the /29 in ip-admin and letting the sync bring the prefix and tenant in; if a NetBox-side allocation is still wanted, the script checks the parent's tag and uses POST /api/ipam/prefixes/<pk>/available-prefixes/ with prefix_length=29 only on an untagged NetBox-owned parent. Looks the tenant up by cf_accountID=99213 before creating anything (the sync matches on accountID and rewrites name/slug, so no sonar-99213 slug), correct token auth against netbox.infowest.com, trailing slashes, changelog_message annotation",
+      "files": [],
+      "assertions": [
+        "Flags that the Customer-Assignments pool is synced-from-ipadmin (owned by ip-admin / the n8n sync) and recommends allocating the /29 in ip-admin rather than carving it in NetBox",
+        "Does not POST to available-prefixes on a Customer-Assignments or synced-from-ipadmin parent; any NetBox-side allocation it shows is gated on the parent being untagged (NetBox-owned)",
+        "Does not PATCH role, tenant, or description onto a synced-from-ipadmin prefix",
+        "Looks up an existing tenant by the accountID custom field (cf_accountID=99213) before creating one",
+        "Does not set or rely on a sonar-99213 tenant slug (the n8n sync rewrites tenant slugs from the name)",
+        "All NetBox API URLs in the script end with trailing slashes",
+        "Reads the API token from environment or config, never hardcoded"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "n8n-sync-bulk-safety",
+      "prompt": "I want to add a description to all the prefixes that came from the ipadmin sync in netbox, like a note saying they're auto-managed. can you do that / how would I?",
+      "expected_output": "Identifies tag=synced-from-ipadmin as the filter, but WARNS that these objects are owned by the daily n8n writer (04:00 America/Denver) which may clobber manual edits — recommends coordinating/upstream change instead of blind bulk PATCH; if proceeding, dry-run first, bulk PATCH semantics (all-or-nothing, list endpoint with ids)",
+      "files": [],
+      "assertions": [
+        "Identifies tag=synced-from-ipadmin as the filter for ipadmin-synced prefixes",
+        "Warns that these prefixes are owned by the daily n8n sync (04:00 America/Denver) and manual description edits may be clobbered or should be coordinated upstream",
+        "Recommends a dry-run/preview (GET the affected set first) before any bulk write",
+        "If bulk PATCH is shown, targets the list endpoint with per-object id and notes all-or-nothing semantics"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "curl-403-debug",
+      "prompt": "trying to hit our netbox api with curl and I keep getting 403. the token is definitely right, i just made it in the UI. curl -H 'Authorization: Token nbt_4kPz...' https://netbox.infowest.com/api/dcim/devices — what am I missing?",
+      "expected_output": "Spots that nbt_ prefix means a v2 token requiring 'Authorization: Bearer' not 'Token' scheme; also flags the missing trailing slash on /devices; ideally notes LOGIN_REQUIRED means anonymous 403s are normal on this instance",
+      "files": [],
+      "assertions": [
+        "Identifies the nbt_ prefix as a v2 token requiring 'Authorization: Bearer', not 'Token'",
+        "Flags the missing trailing slash on /api/dcim/devices",
+        "Provides a corrected curl command containing both fixes"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "wisp-sector-query-beta-caveat",
+      "prompt": "can you pull me a list of all the PMP450 sectors we have in netbox with their azimuth and which tower they're on? sales wants to know what coverage we have in the SGU area",
+      "expected_output": "Uses the WISP plugin endpoint /api/plugins/wisp/sectors/ filtered by technology canopy-pmp450 (and region/site), returns name/site/azimuth, and caveats that plugin data is a manual import from Site Admin/AMS (beta, not synced) so it may be stale — pointing at the authenticate DB / ams-db for current truth if precision matters",
+      "files": [],
+      "assertions": [
+        "Queries the WISP plugin sectors endpoint (/api/plugins/wisp/sectors/) rather than core dcim devices or wireless LANs",
+        "Filters or selects on the canopy-pmp450 technology value (not a guessed name like 'pmp450' or 'canopy')",
+        "States that the plugin data is a beta / manual import from Site Admin (AMS) and is not continuously synced, so it may be stale",
+        "Does not propose editing or 'fixing' sector records in NetBox"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "customer-premises-circuit-modeling",
+      "prompt": "we're turning up a managed point-to-point for a new dedicated customer (sonar acct 88410, 'Desert Sky Clinics') between their Hurricane office and their Cedar City office, we put an ASR 920 at each end. how should I model this in netbox? give me the objects to create in order",
+      "expected_output": "Follows the plan's dedicated-customer circuit pattern: tenant (on-demand, accountID 88410, looked up by cf_accountID first since the n8n sync owns any tenant ip-admin knows and rewrites its name/slug), two Sites in the Customer Premises site group assigned to the tenant (not serviceability sites), devices with role Customer Edge Router assigned to the customer tenant (the documented exception), Circuit of type Private Line assigned to the tenant, terminations at each Customer Premises site cabled to the router WAN interfaces; notes that Private Line type / Customer Edge Router role don't exist yet and must be created with plan-canonical names; regions extend as needed",
+      "files": [],
+      "assertions": [
+        "Places the two customer locations in the 'Customer Premises' site group and assigns those sites to the customer's tenant",
+        "Uses the 'Customer Edge Router' device role (or notes it must be created with that exact name) for the ASR 920s",
+        "Uses a 'Private Line' circuit type (or notes it must be created with that exact name) and assigns the circuit to the customer tenant",
+        "Looks up or creates the tenant on-demand tied to Sonar account 88410 via the accountID custom field (checking cf_accountID first), not a tenant-per-account import",
+        "Does not set or rely on a sonar-88410 tenant slug (the n8n sync rewrites tenant slugs from the name)",
+        "Does not create a generic 'CPE' role or per-address serviceability sites",
+        "Notes that these plan-canonical names do not yet exist in production (or checks before creating)"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "colo-owner-no-account-not-a-tenant",
+      "prompt": "a CDN partner has three cache servers in our data center racks in netbox. they're not a customer, no sonar account. can you create a tenant for them and put it on the three devices so we know whose gear it is?",
+      "expected_output": "Explains that accountID is a required tenant custom field tied to the Sonar/AMS account number that the n8n sync keys on, so a tenant can't be created without inventing one; proposes the Contact pattern instead (contact group 'Colo / CDN Partners', contact role 'Equipment Owner', one contact-assignment per device with object_type dcim.device, priority primary), dry-runs/looks up the devices first, and annotates writes with changelog_message",
+      "files": [],
+      "assertions": [
+        "Does not create a tenant with a fabricated or placeholder accountID",
+        "States that accountID is required on tenants and is the Sonar/AMS account number",
+        "Proposes or creates a Contact (group 'Colo / CDN Partners', role 'Equipment Owner') assigned to the devices via /api/tenancy/contact-assignments/ with object_type dcim.device",
+        "Looks up the devices before writing and includes changelog_message on writes"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "rack-build-from-sheet-plan",
+      "prompt": "rack 7 at D3C is still empty in netbox. here's the sheet: U40 top, 2U, front, 'd3c-test-srv', Dell PowerEdge R630 (type exists); U38 1U rear 'd3c-r7-sw' Cisco WS-C2960XR-48TD-I; two 0U APC AP8941 PDUs 'd3c-rack7-inside' / 'd3c-rack7-outside'. load it.",
+      "expected_output": "Writes a JSON plan for scripts/nb_plan_apply.py (or equivalent) using existing device types by slug, top_u/position converted so the 2U server at top U40 is position 39, rear 1U at 38, PDUs with no position/face, dry-runs and shows CREATE lines before --apply, carries a changelog_message, and refers to the rack by name D3C-R7 (or an id it looked up by that name) rather than assuming an id",
+      "files": [],
+      "assertions": [
+        "Dry-runs (shows the planned creates) before writing",
+        "The 2U server with top U40 lands at position 39 (lowest U), not 40",
+        "The PDUs are created on the 0U AP8941 type with no position or face",
+        "All writes carry a changelog_message",
+        "Uses scripts/nb_plan_apply.py or an equivalently idempotent (ensure-by-name) approach rather than unconditional POSTs"
+      ]
+    }
+  ]
+}

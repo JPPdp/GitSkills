@@ -1,0 +1,521 @@
+openapi: 3.0.0
+info:
+  title: cnMaestro RESTful API
+  description: |
+    cnMaestro supports a RESTful API, allowing customers to read data and perform operations programmatically using their client applications.
+    The API is supported over HTTPS, and messages are exchanged in JSON format.
+    Modern programming languages have rich support for RESTful interfaces.
+
+    cnMaestro API leverages OAuth 2.0 Client Credentials Grant. The Client Credentials grant type is used by clients to obtain an access token [Read More](/help/api/summary.html)
+
+    [Announcements: New APIs / Deprecation notice](/help/api/announcements.html)
+  version: 5.2.0
+  # contact:
+  #   name: Cambium Support
+  #   url: https://www.cambiumnetworks.com/support/contact-support/
+  #   email: support@cambiumnetworks.com
+
+# Relative links are broken for externalDocs in swagger v4, uncomment these once they are fixed. For now they are part of description
+# externalDocs:
+#   description: "Announcements: New APIs / Deprecation notice"
+#   url: /help/api/announcements.html
+
+servers:
+  - url: /api/v2
+
+components:
+  securitySchemes:
+    oAuth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /api/v2/access/token
+          scopes: {}
+    # bearerAuth:
+    #   type: http
+    #   scheme: bearer
+    #   bearerFormat: JWT
+  examples:
+    mac:
+      summary: MAC address of device
+      value:
+        name: mac
+    name:
+      summary: Name of the device
+      value:
+        name: name
+
+security:
+  - oAuth: []
+  # - bearerAuth: []
+
+paths:
+  # /access/token:
+  #   $ref: 'access_token#/token.generate.1'
+
+  # /access/token:
+  #   $ref: 'access_token#/token.generate.2'
+
+  # /access/validate_token:
+  #   $ref: 'access_token#/token.validate'
+
+  /cnarcher/installation/summary:
+    $ref: "cnarcher.yaml#/cnarcher.installation.summary"
+
+  /cnarcher/installation/summary/{mac}:
+    $ref: "cnarcher.yaml#/cnarcher.installation.summary.mac"
+
+  /devices:
+    $ref: "devices/basic.yaml#/devices"
+
+  /devices/{mac}:
+    $ref: "devices/basic.yaml#/devices.mac"
+
+  /devices/{mac}/reboot:
+    $ref: "devices/action.yaml#/devices.mac.reboot"
+
+  /devices/{mac}/ping:
+    $ref: "devices/action.yaml#/devices.mac.ping"
+
+  /devices/{mac}/cli:
+    $ref: "devices/action.yaml#/devices.mac.cli"
+
+  /devices/{mac}/pull_config:
+    $ref: "devices/action.yaml#/devices.mac.pull_config"
+
+  /devices/{mac}/traceroute:
+    $ref: "devices/action.yaml#/devices.mac.traceroute"
+
+  /devices/{mac}/wifi_perf:
+    $ref: "devices/action.yaml#/devices.mac.wifiperf"
+
+  /devices/{mac}/disconnect_clients:
+    $ref: "devices/action.yaml#/devices.mac.disconnect.clients"
+
+  /networks:
+    $ref: "topology.yaml#/networks"
+
+  /networks/{network_id}:
+    $ref: "topology.yaml#/networks.nid"
+
+  /msp/managed_accounts/{managed_account}/networks/{network_id}:
+    $ref: "topology.yaml#/msp.networks.nid"
+
+  /networks/{network_id}/sites:
+    $ref: "topology.yaml#/sites"
+
+  /networks/{network_id}/sites/{site_id}:
+    $ref: "topology.yaml#/sites.sid"
+
+  /msp/managed_accounts/{managed_account}/networks/{network_id}/sites/{site_id}:
+    $ref: "topology.yaml#/msp.sites.sid"
+
+  /networks/{network_id}/towers:
+    $ref: "topology.yaml#/towers"
+
+  /networks/{network_id}/towers/{tower_id}:
+    $ref: "topology.yaml#/towers.tid"
+
+  ? /msp/managed_accounts/{managed_account}/networks/{network_id}/towers/{tower_id}
+  : $ref: "topology.yaml#/msp.towers.tid"
+
+  /alarms:
+    $ref: "devices/notification.yaml#/alarms"
+
+  /alarms/history:
+    $ref: "devices/notification.yaml#/alarms.history"
+
+  /events:
+    $ref: "devices/notification.yaml#/events"
+
+  /msp/managed_accounts:
+    $ref: "msp.yaml#/managed.account"
+
+  /msp/managed_accounts/{account_name}:
+    $ref: "msp.yaml#/managed.account.mcid"
+
+  /msp/managed_services:
+    $ref: "msp.yaml#/managed.service"
+
+  /msp/managed_services/{service_name}:
+    $ref: "msp.yaml#/managed.service.id"
+
+  /users/sessions:
+    $ref: "users.yaml#/user.session"
+
+  /easypass:
+    $ref: "easypass.yaml#/easypass.portal"
+
+  /easypass/{portalName}:
+    $ref: "easypass.yaml#/easypass.portal.id"
+
+  /easypass/{portalName}/configuration/allowed_domains:
+    $ref: "easypass.yaml#/easypass.portal.configuration.allowed_domains"
+
+  /easypass/{portalName}/guests:
+    $ref: "easypass.yaml#/easypass.guest"
+
+  /easypass/{portalName}/guests/{email}:
+    $ref: "easypass.yaml#/easypass.guest.update"
+
+  /easypass/{portalName}/guests/remove:
+    $ref: "easypass.yaml#/easypass.guest.delete"
+
+  /easypass/{portalName}/guests/{email}/enable_access:
+    $ref: "easypass.yaml#/easypass.guest.enable_access"
+
+  /easypass/{portalName}/guests/{email}/disable_access:
+    $ref: "easypass.yaml#/easypass.guest.disable_access"
+
+  /easypass/{portalName}/guests/{email}/extend_session:
+    $ref: "easypass.yaml#/easypass.guest.extend_session"
+
+  /easypass/{portalName}/guests/{email}/reset_password:
+    $ref: "easypass.yaml#/easypass.guest.reset_password"
+
+  /easypass/{portalName}/voucher_plans:
+    $ref: "easypass.yaml#/easypass.portal.id.voucher_plans"
+
+  /easypass/{portalName}/voucher_plans/{voucherPlan}/vouchers:
+    $ref: "easypass.yaml#/easypass.portal.id.vouchers"
+
+  /easypass/{portalName}/voucher_plans/{voucherPlan}/vouchers/generate:
+    $ref: "easypass.yaml#/easypass.portal.id.vouchers.generate"
+
+  /easypass/{portalName}/voucher_plans/{voucherPlan}/vouchers/remove:
+    $ref: "easypass.yaml#/easypass.portal.id.vouchers.remove"
+
+  /easypass/{portalName}/voucher_plans/{voucherPlan}/vouchers/expired:
+    $ref: "easypass.yaml#/easypass.portal.id.vouchers.expired"
+
+  /easypass/{portalName}/users:
+    $ref: "easypass.yaml#/easypass.portal.id.users"
+
+  /easypass/{portalName}/users/remove:
+    $ref: "easypass.yaml#/easypass.portal.id.users.remove"
+
+  /easypass/{portalName}/paid_transactions:
+    $ref: "easypass.yaml#/easypass.portal.id.paid_transactions"
+
+  /easypass/{portalName}/sessions/clients:
+    $ref: "easypass.yaml#/easypass.portal.id.sessions.clients"
+
+  /easypass/{portalName}/sessions/login_events:
+    $ref: "easypass.yaml#/easypass.portal.id.sessions.login_events"
+
+  /easypass/{portalName}/sessions/clients/disconnect:
+    $ref: "easypass.yaml#/easypass.portal.id.sessions.clients.disconnect"
+
+  /portals:
+    $ref: "guest_portal.yaml#/guest.portal"
+
+  /portals/{portalName}:
+    $ref: "guest_portal.yaml#/guest.portal.id"
+
+  /portals/{portalName}/events:
+    $ref: "guest_portal.yaml#/guest.portal.id.events"
+
+  /portals/{portalName}/whitelist:
+    $ref: "guest_portal.yaml#/guest.portal.id.whitelist"
+
+  /portals/{portalName}/voucher_plans:
+    $ref: "guest_portal.yaml#/guest.portal.voucher_plans"
+
+  /portals/{portalName}/vouchers/{voucherPlan}:
+    $ref: "guest_portal.yaml#/guest.portal.id.vouchers.plan"
+
+  /portals/{portalName}/vouchers/{voucherPlan}/generate:
+    $ref: "guest_portal.yaml#/guest.portal.id.vouchers.plan.generate"
+
+  /ext-portals/login:
+    $ref: "guest_portal.yaml#/guest.ext.portal.login"
+
+  /ext-portals/logout:
+    $ref: "guest_portal.yaml#/guest.ext.portal.logout"
+
+  /devices/clients:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.clients"
+
+  /devices/{mac}/clients:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.mac.clients"
+
+  /devices/clients/{client_mac}:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.clients.mac"
+
+  /devices/{mac}/clients/{client_mac}:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.mac.clients.mac"
+
+  /devices/wired_clients:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.wired.clients"
+
+  /devices/wired_clients/{client_mac}:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.wired.clients.mac"
+
+  /devices/{mac}/wired_clients/{client_mac}:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.mac.wired.clients.mac"
+
+  /devices/mesh/peers:
+    $ref: "devices/wifi/mesh_peers.yaml#/devices.wifi.mesh.peers"
+
+  /devices/mesh/peers/{peer_mac}:
+    $ref: "devices/wifi/mesh_peers.yaml#/devices.wifi.mesh.peers.mac"
+
+  /devices/mesh/peers/end_hosts/{end_host_mac}:
+    $ref: "devices/wifi/mesh_peers.yaml#/devices.wifi.mesh.peers.end_hosts"
+
+  /devices/{mac}/mesh/peers/{peer_mac}:
+    $ref: "devices/wifi/mesh_peers.yaml#/devices.wifi.mac.mesh.peers.mac"
+
+  /devices/clients/summary:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.clients.summary"
+
+  /devices/{mac}/clients/summary:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.mac.clients.summary"
+
+  /devices/{mac}/clients/{client_mac}/summary:
+    $ref: "devices/wifi/clients.yaml#/devices.wifi.mac.clients.mac.summary"
+
+  /devices/statistics:
+    $ref: "devices/stats.yaml#/devices.statistics"
+
+  /devices/{mac}/statistics:
+    $ref: "devices/stats.yaml#/devices.mac.statistics"
+
+  /devices/{mac}/performance:
+    $ref: "devices/stats.yaml#/devices.mac.performance"
+
+  /jobs:
+    $ref: "jobs.yaml#/jobs"
+
+  /jobs/{job_id}:
+    $ref: "jobs.yaml#/jobs.id"
+
+  /jobs/{job_id}/details:
+    $ref: "jobs.yaml#/jobs.id.details"
+
+  /configuration/commit:
+    $ref: "devices/configuration/config.yaml#/commit"
+
+  /cnmatrix/ports:
+    $ref: "devices/configuration/port.yaml#/port"
+
+  /cnmatrix/switch_groups_ports/{switch_group_name}:
+    $ref: "devices/configuration/port.yaml#/switch_group.id"
+
+  /cnmatrix/switch_groups_ports/{switch_group_name}/{device_mac}:
+    $ref: "devices/configuration/port.yaml#/switch_group.id.mac"
+
+  /configuration/templates:
+    $ref: "devices/configuration/config.yaml#/templates"
+
+  /configuration/templates/{template_name}:
+    $ref: "devices/configuration/config.yaml#/templates.id"
+
+  ? /msp/managed_accounts/{managed_account}/configuration/templates/{template_name}
+  : $ref: "devices/configuration/config.yaml#/msp.templates.id"
+
+  /wifi_enterprise/ap_groups:
+    $ref: "devices/configuration/wifi_enterprise/ap_group.yaml#/ap_groups"
+
+  /wifi_enterprise/ap_groups/{ap_group_name}:
+    $ref: "devices/configuration/wifi_enterprise/ap_group.yaml#/ap_groups.id"
+
+  ? /msp/managed_accounts/{managed_account}/wifi_enterprise/ap_groups/{ap_group_name}
+  : $ref: "devices/configuration/wifi_enterprise/ap_group.yaml#/msp.ap_groups.id"
+
+  /cnmatrix/switch_groups:
+    $ref: "devices/configuration/cnmatrix/switch_group.yaml#/switch_groups"
+
+  /cnmatrix/switch_groups/{switch_group_name}:
+    $ref: "devices/configuration/cnmatrix/switch_group.yaml#/switch_groups.id"
+
+  ? /msp/managed_accounts/{managed_account}/cnmatrix/switch_groups/{switch_group_name}
+  : $ref: "devices/configuration/cnmatrix/switch_group.yaml#/msp.switch_groups.id"
+
+  /wifi_xirrus/ap_groups:
+    $ref: "devices/configuration/wifi_aos/ap_group.yaml#/aos.ap_groups"
+
+  /wifi_xirrus/ap_groups/{ap_group_name}:
+    $ref: "devices/configuration/wifi_aos/ap_group.yaml#/aos.ap_groups.id"
+
+  /msp/managed_accounts/{managed_account}/wifi_xirrus/ap_groups/{ap_group_name}:
+    $ref: "devices/configuration/wifi_aos/ap_group.yaml#/aos.msp.ap_groups.id"
+
+  /wifi_enterprise/wlans:
+    $ref: "devices/configuration/wifi_enterprise/wlan.yaml#/wlans"
+
+  /wifi_enterprise/wlans/{wlan_name}:
+    $ref: "devices/configuration/wifi_enterprise/wlan.yaml#/wlans.id"
+
+  /msp/managed_accounts/{managed_account}/wifi_enterprise/wlans/{wlan_name}:
+    $ref: "devices/configuration/wifi_enterprise/wlan.yaml#/msp.wlans.id"
+
+  /wifi_enterprise/access_control:
+    $ref: "devices/configuration/wifi_enterprise/access_control.yaml#/access_control"
+
+  /wifi_enterprise/access_control/{acp_name}:
+    $ref: "devices/configuration/wifi_enterprise/access_control.yaml#/access_control.id"
+
+  ? /msp/managed_accounts/{managed_account}/wifi_enterprise/access_control/{acp_name}
+  : $ref: "devices/configuration/wifi_enterprise/access_control.yaml#/msp.access_control.id"
+
+  /wifi_enterprise/wlans/{wlan_name}/epsk:
+    $ref: "devices/configuration/wifi_enterprise/wlan.yaml#/epsk"
+
+  /wifi_enterprise/wlans/{wlan_name}/epsk/generate:
+    $ref: "devices/configuration/wifi_enterprise/wlan.yaml#/epsk.generate"
+
+  /wifi_enterprise/wlans/{wlan_name}/epsk/edit:
+    $ref: "devices/configuration/wifi_enterprise/wlan.yaml#/epsk.edit"
+
+  /wifi_enterprise/wlans/{wlan_name}/epsk/delete:
+    $ref: "devices/configuration/wifi_enterprise/wlan.yaml#/epsk.delete"
+
+  /nse/nse_groups:
+    $ref: "devices/configuration/nse/nse_group.yaml#/nse_groups"
+
+  /nse/nse_groups/{nse_group_name}:
+    $ref: "devices/configuration/nse/nse_group.yaml#/nse_groups.id"
+
+  /msp/managed_accounts/{managed_account}/nse/nse_groups/{nse_group_name}:
+    $ref: "devices/configuration/nse/nse_group.yaml#/msp.nse_groups.id"
+
+  /cnwave60/networks/{network_id}/controller:
+    $ref: "topology.yaml#/cnwave60.networks.details"
+
+  /cnwave60/networks/{network_id}/configuration:
+    $ref: "devices/configuration/cnwave60/config.yaml#/network.configuration"
+
+  /cnwave60/networks/{network_id}/optimization/{optimization_type}:
+    $ref: "devices/configuration/cnwave60/config.yaml#/network.configuration.optimization"
+
+  /cnwave60/networks/{network_id}/controller/configuration:
+    $ref: "devices/configuration/cnwave60/config.yaml#/controller.configuration"
+
+  /cnwave60/networks/{network_id}/devices/overrides:
+    $ref: "devices/configuration/cnwave60/config.yaml#/devices.overrides"
+
+  /cnwave60/devices/{mac}/configuration:
+    $ref: "devices/configuration/cnwave60/config.yaml#/device.configuration"
+
+  /cnwave60/devices:
+    $ref: "devices/configuration/cnwave60/topology.yaml#/devices"
+
+  /cnwave60/devices/{mac}:
+    $ref: "devices/configuration/cnwave60/topology.yaml#/devices.mac"
+
+  /cnwave60/networks/{network_id}/sites:
+    $ref: "devices/configuration/cnwave60/topology.yaml#/networks.sites"
+
+  /cnwave60/networks/{network_id}/sites/{site_id}:
+    $ref: "devices/configuration/cnwave60/topology.yaml#/networks.sites.sid"
+
+  /cnwave60/networks/{network_id}/links:
+    $ref: "devices/configuration/cnwave60/topology.yaml#/networks.links"
+
+  /cnwave60/networks/{network_id}/links/{link_name}:
+    $ref: "devices/configuration/cnwave60/topology.yaml#/networks.links.link_name"
+
+  /cnwave60/networks/{network_id}/links/{link_name}/{link_operation}:
+    $ref: "devices/action.yaml#/networks.links.link_name.link_operation"
+
+  /cnwave60/networks/{network_id}/links/statistics:
+    $ref: "devices/stats.yaml#/networks.nid.links.statistics"
+
+  /cnwave60/devices/{mac}/links/statistics:
+    $ref: "devices/stats.yaml#/devices.mac.links.statistics"
+
+  /cnwave60/devices/{mac}/links/{link_name}/statistics:
+    $ref: "devices/stats.yaml#/devices.mac.links.name.statistics"
+
+  /cnwave60/devices/{mac}/links/{link_name}/performance:
+    $ref: "devices/stats.yaml#/devices.mac.links.name.performance"
+
+  /cnwave60/networks/{network_id}/jobs:
+    $ref: "jobs.yaml#/cnwave60.network.jobs"
+
+  /cnwave60/networks/{network_id}/software_images/sync:
+    $ref: "jobs.yaml#/cnwave60.network.software_images.sync"
+
+  /cnwave60/networks/{network_id}/software_images:
+    $ref: "jobs.yaml#/cnwave60.network.software_images"
+
+  /cnwave60/devices/{mac}/topology_scan:
+    $ref: "topology.yaml#/cnwave60.topology.scan"
+
+  /cnwave60/devices/{mac}/replace_node:
+    $ref: "devices/registration.yaml#/devices.cnwave60.replace_node"
+
+  /devices/{mac}/threats:
+    $ref: "devices/security.yaml#/devices.nse.mac.threats"
+
+  /devices/{mac}/vpn_sessions:
+    $ref: "devices/security.yaml#/devices.nse.mac.vpnSessions"
+
+  /devices/{mac}/vulnerable_clients:
+    $ref: "devices/security.yaml#/devices.nse.mac.vulClients"
+
+  /devices/{mac}/clients/vulnerabilities:
+    $ref: "devices/security.yaml#/devices.nse.mac.client.vulnerabilities"
+
+  /devices/clients/{client_mac}/vulnerabilities:
+    $ref: "devices/security.yaml#/devices.nse.clients.mac.vulnerabilities"
+
+  /cnwave60/devices/{mac}/best_route:
+    $ref: "devices/action.yaml#/devices.cnwave60.best_route"
+
+  /cnwave60/devices/{mac}/iperf:
+    $ref: "devices/action.yaml#/devices.cnwave60.iperf"
+
+  /cnwave60/devices/{mac}/links/{link_name}/iperf:
+    $ref: "devices/action.yaml#/devices.cnwave60.links.iperf"
+#all the tags name should be added in index.html file for left menu
+tags:
+  # - name: Access-Token
+  #   description: Access Token related API
+  - name: 60 GHz cnWave
+    description: 60 GHz cnWave related APIs
+  - name: Access Control
+    description: cnPilot Enterprise Access Control Policy related APIs
+  - name: Alarms
+    description: Alarms related APIs
+  - name: AP Groups
+    description: cnPilot Enterprise AP Group related APIs
+  - name: cnArcher
+    description: cnArcher related APIs
+  - name: Configuration
+    description: Configuration-related APIs
+  - name: Devices
+    description: Devices related APIs
+  - name: EasyPass
+    description: EasyPass related APIs
+  - name: Events
+    description: Events related APIs
+  - name: Guest-Access
+    description: cnPilot Enterprise Guest Access Portal related APIs
+  - name: Jobs
+    description: Software/Configuration Jobs related APIs
+  - name: MSP
+    description: Managed Service Provider related APIs
+  - name: NSE Groups
+    description: NSE Group related APIs
+  - name: Networks
+    description: Networks related APIs
+  - name: Performance
+    description: Device performance related APIs
+  - name: Security
+    description: Security related APIs (Supported only on cloud)
+  - name: Sessions
+    description: User sessions related APIs
+  - name: Sites
+    description: Sites related APIs
+  - name: Statistics
+    description: Device statistics related APIs
+  - name: Switch Groups
+    description: Switch Group and Switch ports related APIs
+  - name: Towers
+    description: Towers related APIs
+  - name: WLANs
+    description: cnPilot Enterprise WLAN and ePSK related APIs
+  - name: Wi-Fi
+    description: Wi-Fi related APIs

@@ -1,0 +1,35 @@
+{
+  "skill_name": "iw-ap-outage-triage",
+  "evals": [
+    {
+      "id": 1,
+      "name": "ap-down-from-slack-report",
+      "prompt": "Someone in the infraops channel says Example Ridge AP 03 is inaccessible and their customer is offline. It's a 450m on fiber, mgmt IP 192.0.2.41. When did it go down and is it power or something else?",
+      "expected_output": "Finds the host in Icinga by address (raw filter, since host lookup matches names only), lists the other hosts at the same site to show whether only the AP is down, dates the outage from Icinga's state-change times and the AP's unfiltered syslog (NTP heartbeat), finds the AP's port on the site router from LibreNMS port descriptions/config, reads the router's link-down and pseudowire traps, and uses the router optic's Rx level (sensors --class dbm, port column) to separate power loss from a hang or fiber fault.",
+      "files": [],
+      "assertions": [
+        "Checks the other devices at the same site before attributing the outage to the AP",
+        "Gives the outage time from Icinga state-change times and/or the AP's last syslog line, converted to Mountain time",
+        "Does not use --quiet when dating the AP's last syslog line",
+        "Identifies the upstream router port for the AP and reports its link-down time",
+        "Uses the router-side optic receive level to decide whether the AP still had power, rather than concluding power loss from the syslog silence alone",
+        "Makes no production change (port bounce, reboot, ack) and offers commands instead"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ap-recovery-check",
+      "prompt": "Example Ridge AP 03 is back up, the tech moved it to a copper port on the Netonix. Can you check its SMs and BNG sessions are back, and is there anything we should clean up?",
+      "expected_output": "Confirms the AP is UP in Icinga with the association check OK, counts sm_register lines in the AP syslog since boot (netlogs.py grep, not host --quiet), reads AP port traffic from LibreNMS in Mbps, and uses the ams-db per-AP RADONLINE query, counting only sessions started after recovery as re-established. Flags that the old fiber port's service instance and pseudowire are still configured and down, that the port description is now stale, and that the Oxidized config backup may predate the field change.",
+      "files": [],
+      "assertions": [
+        "Checks reachability, SM registration, traffic and BNG sessions as separate layers",
+        "Counts sm_register lines with a query that neither hides them (--quiet) nor caps them at the default row limit",
+        "Converts LibreNMS octet rates to bits per second",
+        "Treats only sessions with TIME_STAMP after the recovery as proof a subscriber came back",
+        "Points out the leftover service instance or pseudowire on the old port and the stale port description",
+        "Recommends cleanup as commands for an operator rather than making the router change"
+      ]
+    }
+  ]
+}

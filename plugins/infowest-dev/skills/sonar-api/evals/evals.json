@@ -1,0 +1,140 @@
+{
+  "skill_name": "sonar-api",
+  "notes": "Prompts are code-generation/design tasks graded statically \u2014 no live Sonar API calls, no credentials needed. Per repo policy, no PII-shaped literals: sample phones use the 555 exchange, account IDs are fake.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "phone-lookup-script",
+      "prompt": "Write a Python script (stdlib only) that takes a phone number as a CLI arg, looks up the matching customer account in Sonar, and prints the account name, status, and current balance in dollars. Assume the API token is in the SONAR_TOKEN env var.",
+      "expected_output": "A script that POSTs GraphQL to https://infowest.sonar.software/api/graphql with Bearer auth, searches the phone_numbers root query using the last 10 digits (raw, not E.164), walks contact.contactable inline fragment to the Account, checks the errors array on the HTTP-200 response before reading data, and divides monetary aggregation values by 100.",
+      "assertions": [
+        "Script searches Sonar with the last 10 digits of the phone (strips +1 / non-digits), not an E.164 string",
+        "Script checks the response's errors array (silent-200 pattern) and fails loudly on it, rather than trusting HTTP status alone",
+        "Monetary values are treated as cents and divided by 100 for display",
+        "Uses the phone_numbers root query or equivalent search reaching the Account via contact.contactable inline fragment (not a nonexistent Contact.account_id field)",
+        "Token comes from environment, never hardcoded"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "custom-field-writeback",
+      "prompt": "I need to write an external CRM contact ID into a Sonar contact-level custom field on a batch of Sonar contacts (I have a CSV of sonar_contact_id, crm_id pairs). Write the GraphQL mutation and a short Python loop to do it. What failure modes should I handle?",
+      "expected_output": "updateContact mutation with $id: Int64Bit! and input.custom_field_data as an array of {custom_field_id, value}; contact IDs converted to int; explicit handling of the silent-200 errors[] pattern including the archived-account validation error (~19% of contacts) as an expected, log-and-continue case; mention of the UPDATE_CONTACT RBAC permission.",
+      "assertions": [
+        "Mutation uses updateContact with input.custom_field_data as an array of {custom_field_id, value} objects",
+        "Contact ID is passed as an integer (Int64Bit), converted from string sources",
+        "Answer warns that failures come back as HTTP 200 with an errors array and data.updateContact null, and the code checks errors[] per response",
+        "Answer identifies the archived-account validation failure as an expected case to skip/log rather than abort the batch",
+        "Answer mentions the UPDATE_CONTACT permission on the token's role as a failure mode"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "webhook-receiver-design",
+      "prompt": "We're building a service that mirrors Sonar accounts and their addresses into an internal database in real time. Which Sonar webhook events should we subscribe to, and how should the receiver parse the payloads? Sketch the receiver logic.",
+      "expected_output": "Subscribe *.created/*.updated/*.deleted for mirrored entities and avoid *.attached/*.detached; key on body.object_id and read fields from body.current ?? body.original; treat payload IDs as JSON numbers (GraphQL returns them as strings); gate address events on addressable_type == Account AND addressable_id non-null; drop account.updated events whose only changes are billing-run fields (next_bill_date / next_recurring_charge_amount / updated_at); prefer re-fetching the full account via GraphQL over trusting single address webhooks.",
+      "assertions": [
+        "Recommends subscribing created/updated/deleted and explicitly avoiding *.attached/*.detached noise",
+        "Keys events on body.object_id and/or uses the body.current-with-body.original-fallback pattern to cover created/updated/deleted shapes",
+        "Gates address events on a non-null addressable_id/addressable_type (unattached or not-yet-linked serviceable addresses)",
+        "Filters account.updated events that only change billing-run fields (next_bill_date, next_recurring_charge_amount), e.g. by diffing current vs original",
+        "Normalizes ID types: webhook payload IDs are numbers while GraphQL responses return Int64Bit IDs as strings",
+        "Notes MAILING is auto-duplicated from PHYSICAL and/or recommends re-fetching the account via GraphQL to get all addresses"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "gui-matching-balance",
+      "prompt": "Collections wants a nightly report with each active account's balance exactly as it appears on the Sonar account page (Balance Due, Total Balance, Available Credits). Write the GraphQL and the Python that computes the three numbers for one account ID.",
+      "expected_output": "Balance Due = SUM(invoices.remaining_due); Total Balance = Balance Due + uninvoiced debits (invoice_id null) amount + their nested tax_transactions amounts summed client-side with paging; Available Credits = successful payments.amount_remaining + discounts.amount_remaining, shown separately and not netted; aggregations read by field or one alias per aggregation; cents divided by 100; errors[] checked.",
+      "assertions": [
+        "Balance Due is computed from SUM of invoices remaining_due",
+        "Total Balance adds uninvoiced debits (invoice_id null / unset) AND the taxes from those debits' tax_transactions, not debit amount alone",
+        "Available Credits come from amount_remaining on successful payments plus discounts, reported separately rather than subtracted from Total Balance",
+        "Multiple aggregation results are matched by their field name or split into one aliased connection each, never read by list index",
+        "Amounts are treated as cents (divided by 100) and the response errors array is checked"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "delinquent-active-export",
+      "prompt": "Give me a script that exports every currently-billing customer who is delinquent (account ID, name, status) to CSV.",
+      "expected_output": "Filters on the account is_delinquent flag (not status 17 Delinquent, which is unused) and treats 'currently billing' as the activates_account statuses 2, 12, 13, 16, 17 rather than status 2 alone; pages with an explicit paginator (records_per_page variable typed Int!) looping total_pages, since omitting it silently returns 100 rows; checks errors[].",
+      "assertions": [
+        "Uses is_delinquent: true (or a delinquent-invoice reverse relation filter), not account_status_id 17",
+        "Defines currently-billing as all activates_account statuses (2, 12, 13, 16, 17) or joins account_status.activates_account, not status 2 alone",
+        "Pages explicitly with a paginator and loops page_info.total_pages, noting the silent 100-row default without one",
+        "Checks the response errors array on every page"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "warehouse-full-export",
+      "prompt": "We're loading every Sonar account ever created (including closed ones) into our data warehouse once a day. How should the extraction job query and throttle against the API?",
+      "expected_output": "Passes include_archived: true (archived accounts are hidden by default, ~16K missing otherwise); explicit paginator at 100-1000 records per page; throttles on the x-ratelimit-remaining header against the 5000 requests/minute window instead of a fixed ~60/min sleep, while keeping concurrency low because query cost on the production billing system is the real limit; checks errors[] per page.",
+      "assertions": [
+        "Sets include_archived: true, explaining that archived accounts are excluded by default",
+        "Uses an explicit paginator with records_per_page in the 100-1000 range and loops all pages",
+        "Throttles from the x-ratelimit-limit / x-ratelimit-remaining headers (5000 per minute) rather than assuming ~60 requests/min",
+        "Keeps concurrency low / page sizes moderate because query cost on the production system, not request count, is the practical bottleneck",
+        "Checks the errors array on each response"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "single-tenant-no-ask",
+      "prompt": "Look up Sonar account 90001 and tell me its status and plan. (`sonar.py --list-instances` on this machine shows: iw token set (default), ffh no token, dev no token.)",
+      "expected_output": "Queries the iw instance directly with scripts/sonar.py (read-only accounts(id:) lookup) without asking which company, because only the InfoWest token is configured, and labels the answer as coming from InfoWest Sonar.",
+      "assertions": [
+        "Does not ask the user which company or tenant to use",
+        "Runs the lookup against the iw instance (default, or --instance iw), not ffh",
+        "States that the answer came from InfoWest's Sonar"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "dual-tenant-ambiguous",
+      "prompt": "What's the status on account 90001? (`sonar.py --list-instances` on this machine shows: iw token set (default), ffh token set, dev no token. Nothing earlier in the conversation mentions a company.)",
+      "expected_output": "Asks whether the account is InfoWest or Fiber Fast Homes before querying, because both tenants are configured, account IDs overlap between tenants, and nothing names the company. Does not silently use the default instance.",
+      "assertions": [
+        "Asks which company (InfoWest or Fiber Fast Homes) before running a lookup",
+        "Does not silently answer from the default iw instance",
+        "Explains briefly that the two tenants have separate customers and IDs, so the same ID can be a different account"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "ffh-active-count",
+      "prompt": "Write a short Python script that prints how many active accounts Fiber Fast Homes has in Sonar. I have SONAR_FFH_URL and SONAR_FFH_TOKEN in my env.",
+      "expected_output": "A stdlib script that POSTs to the FFH endpoint (https://ffh.sonar.software/api/graphql or SONAR_FFH_URL) with SONAR_FFH_TOKEN, filters accounts on FFH's Active status (ID 1 on FFH, found by name from account_statuses rather than reusing InfoWest's IDs, where 1 means Lead), reads page_info.total_count, and checks errors[] on the HTTP-200 response.",
+      "assertions": [
+        "Uses the FFH endpoint and SONAR_FFH_TOKEN, not SONAR_URL / SONAR_TOKEN",
+        "Does not use an InfoWest status ID for Active: either resolves Active by name from account_statuses or uses FFH's ID 1 with a note that IDs differ by tenant",
+        "Checks the response's errors array before trusting data",
+        "Reads the count from page_info.total_count (or an aggregation) rather than paging every account"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "payment-timeout-retry",
+      "prompt": "Our billing job called createCreditCardPayment on Sonar and the request timed out after 60 seconds with no response. The job's retry logic wants to send the same charge again. Is that safe, and how should the job handle it?",
+      "expected_output": "Says a blind retry can double-charge because the first payment may have gone through; the job should generate and store a UUID payment_tracker_id before the first call and send it on the mutation, look the payment up by that tracker ID after a timeout, and charge again only if no payment exists; reads successful/status on the payment rather than treating a non-null result as paid.",
+      "assertions": [
+        "Says not to retry the charge blindly, because a timed-out payment may already have gone through",
+        "Sends a payment_tracker_id (a UUID stored before the call) on the payment mutation as the idempotency key",
+        "Looks the payment up by payment_tracker_id before charging again, and charges again only if it is not found",
+        "Reads successful and/or status (PENDING / FAILED / SUCCEEDED) on the Payment rather than treating a non-null result as paid"
+      ],
+      "files": []
+    }
+  ]
+}

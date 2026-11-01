@@ -1,0 +1,27 @@
+definitions:
+  ip_groups:
+    type: array
+    default: []
+    description: list of ip addresses
+    maxItems: 16
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - ip_address
+      properties:
+        name:
+          type: string
+          description: ip group name
+          maxLength: 64
+          pattern: ^[\w\-]{1,64}$
+        desc:
+          type: string
+        ip_address:
+          type: array
+          items:
+            type: string
+            description: >-
+              subnet, IP or iprange - 192.168.1.0/24 or 192.168.1.1 or
+              192.168.1.1-192.168.1.20

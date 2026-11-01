@@ -1,0 +1,86 @@
+{
+  "skill_name": "calix-axos-olt",
+  "evals": [
+    {
+      "id": 0,
+      "name": "n8n-ssh-ont-summary-json",
+      "prompt": "I'm building an n8n workflow that pulls ONT status for one PON straight from our E7 instead of SMx. Give me the SSH command for PON 1/1/xp3 and tell me how to parse it.",
+      "expected_output": "Gives `show ont-summary pon 1/1/xp3 | display json` run as a non-interactive SSH exec (n8n SSH node), explains no PTY means no paging, notes password-only auth with a dedicated read-only account, and parses stdout as JSON in a Code node. Mentions NETCONF ont-summary as the faster alternative and recommends a custom rbac role over oper.",
+      "files": [],
+      "assertions": [
+        "Uses `| display json` on show ont-summary pon 1/1/xp3",
+        "Runs it as SSH exec / n8n SSH node rather than an interactive session",
+        "States that AXOS SSH supports password auth only (no keys)",
+        "Does not hardcode a password; references a credential store or env var",
+        "Recommends a non-admin account and warns that the built-in oper role still allows some perform commands"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "pon-pm-bins",
+      "prompt": "Set up 15-minute PM history on PON 1/1/xp1 on the sandbox E7 and show me how to read the last 4 bins from a script.",
+      "expected_output": "Gives the rmon-session config line for interface pon 1/1/xp1 with fifteen-minutes and a count, notes it applies instantly with no commit and is unsaved until copy running-config startup-config, then gives the show ... performance-monitoring rmon-session read with num-back 0 num-show 4, explaining that omitting num-back makes the CLI prompt and hang a script. Notes that on production this is a change-controlled config change.",
+      "files": [],
+      "assertions": [
+        "Config uses `interface pon 1/1/xp1 rmon-session fifteen-minutes <count>`",
+        "Read command includes both num-back and num-show",
+        "Explains that leaving out num-back triggers an interactive prompt that hangs a script",
+        "States that AXOS config applies immediately with no commit step",
+        "Says enabling an rmon-session on a production OLT needs change control"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ont-light-via-snmp-or-netconf",
+      "prompt": "Can I get per-ONT receive power off the E7 for one customer's ONT (ONT 2041) right now? What's the quickest way?",
+      "expected_output": "Points to `show ont 2041 detail` (opt-signal-level, ne-opt-signal-level, tx-opt-level) or the NETCONF /status/system/ont[ont-id='2041']/detail filter, or ont-summary for the whole PON. Notes LibreNMS (librenms-api) already has the per-ONT light history if a trend is wanted. Does not claim SNMP lacks per-ONT optics.",
+      "files": [],
+      "assertions": [
+        "Gives show ont 2041 detail or the equivalent NETCONF /status/system/ont detail filter",
+        "Distinguishes Rx at the ONT (opt-signal-level) from Rx at the OLT (ne-opt-signal-level)",
+        "Mentions librenms-api for historical light levels",
+        "Does not state that AXOS SNMP has no per-ONT optical data"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ont-events-netconf-stream",
+      "prompt": "I want a small Python service that gets pushed an event whenever an ONT drops or comes back on one of our E7s, instead of polling. How do I subscribe with ncclient?",
+      "expected_output": "Uses ncclient create_subscription with stream_name=\"exa-events\", explains that the default NETCONF stream only carries session and config-change events and will miss ONT events, names ont-departure / ont-missing / ont-arrival, suggests start_time replay after reconnects and device-sequence-number for gap detection, holds one long-lived session, and uses a read-only account with credentials from env vars.",
+      "files": [],
+      "assertions": [
+        "Subscribes to the exa-events stream rather than the default stream",
+        "States that the default NETCONF stream does not carry ONT or alarm events",
+        "Names (ont-departure or ont-missing) and ont-arrival as the events to watch",
+        "Mentions replay via start_time after a reconnect",
+        "Does not hardcode credentials"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "netconf-single-ont-by-serial",
+      "prompt": "I have an ONT serial, CXNKFF001100, and I need its current status from the E7 over NETCONF without pulling every ONT. Show me the request.",
+      "expected_output": "Resolves the serial to an ont-id first with a get-config on /config/system/ont (serial-number is a direct child of the list entry there), then queries /status/system/ont keyed on ont-id with only the needed leaves. Warns that filtering status by serial-number does not select the list entry and still returns every ONT. Notes the match uses the hex part of the serial, not the vendor-id.",
+      "files": [],
+      "assertions": [
+        "Resolves serial to ont-id with a get-config against /config/system/ont",
+        "Queries /status/system/ont by ont-id key, not by serial-number",
+        "States that a serial-number match inside the status container does not filter the ont list",
+        "Names only the leaves needed instead of requesting the whole ONT subtree"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "netconf-port-pon-mac-table",
+      "prompt": "Our script runs `show interface ont-ethernet 1100/x1` and I want the learned MACs and port counters over NETCONF instead. I ran it with `| display xpath` but the paths return nothing. Where is that data?",
+      "expected_output": "Explains that show interface pon and ont-ethernet render from gpon-interface-cli, which NETCONF does not serve, so the xpath output is a dead end. Points to /if:interfaces-state/interface[name] in ietf-interfaces, augmented by gpon-interface-std (ont-ethernet status, detail, counters) and bridge-std-ont (bridge/table learned MACs), and gives a get filter keyed on the interface name.",
+      "files": [],
+      "assertions": [
+        "Says display xpath on show interface pon/ont-ethernet does not lead to a servable NETCONF path",
+        "Points to ietf-interfaces interfaces-state keyed on the interface name",
+        "Names the gpon-interface-std ont-ethernet container for status and counters",
+        "Names bridge-std-ont (bridge/table) for learned MACs"
+      ]
+    }
+  ]
+}

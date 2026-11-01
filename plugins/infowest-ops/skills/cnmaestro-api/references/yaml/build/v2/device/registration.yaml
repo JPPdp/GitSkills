@@ -1,0 +1,26 @@
+Api.V2.PUT.Device.cnwave60.Replace_Node:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    properties:
+      mac:
+        type: string
+        format: CNS_MAC
+        description: The MAC of the node to be used as replacement.
+      msn:
+        type: string
+        description: The serial number of the node to be used as replacement.
+      managed_account:
+        type: string
+        description: managed account ID
+    additionalProperties: false

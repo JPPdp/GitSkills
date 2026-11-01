@@ -1,0 +1,542 @@
+access_control:
+  get:
+    tags:
+      - Access Control
+    summary: Returns list of Access control Policies (E-Series and XE/XV/X7-Series).
+    description: Retrieve data of Access control Policies (E-Series and XE/XV/X7-Series).
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/limit"
+      - $ref: "../../../common/parameters.yaml#/query/offset"
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/query/partial_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Access Control
+    summary: Create an Access Control Policy (E-Series and XE/XV/X7-Series).
+    description: Create an Access Control Policy (E-Series and XE/XV/X7-Series).
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            oneOf:  
+             - $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/access_control.yaml#/Api.V2.POST.Device.wifi-enterprise.Acp.ap_group/body"
+             - $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/access_control.yaml#/Api.V2.POST.Device.wifi-enterprise.Acp.wlan/body"    
+          example:
+            name: Schema Example
+            air_cleaner_enabled: false
+            acp_type: ap_group
+            shared: false
+            mac_rules:
+            - name: macRule1
+              enabled: true
+              action: permit
+              direction: in
+              proto: any
+              sport: any
+              dport: any
+              type: layer2-filter
+              src_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              rule_type: mac
+              wlan_to_wlan: false
+            ip_app_rules: 
+            - name: ipAppRule1
+              enabled: true
+              action: permit
+              direction: in
+              proto: any
+              type: layer3-filter
+              src: 1.1.1.1
+              src_mask: 255.255.255.0
+              dest: 2.2.2.2
+              dest_mask: 255.255.255.0
+              rule_type: ip
+              qos: 2
+              wlan_to_wlan: false
+            - name: ipAppRule2
+              enabled: true
+              action: permit
+              direction: in
+              proto: any
+              sport: any
+              dport: any
+              type: layer7-filter
+              config_type: category
+              category: social
+              dscp: 2
+              wlan_to_wlan: false
+            - name: ipAppRule3
+              enabled: true
+              action: permit
+              direction: in
+              proto: any
+              type: layer7-filter
+              config_type: application
+              application: syslog
+              traffic_limit_type: ap
+              traffic_limit_unit: mbps
+              traffic_limit_value: 10
+              wlan_to_wlan: false
+              schedule_days:
+              - Mon
+              - Sun
+              schedule_time: 12:40-12:50
+            air_cleaner_rules:
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: any
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: in
+              wlan_to_wlan: true
+              sport: any
+              dport: any
+              proto: arp
+              action: deny
+              enabled: true
+              name: Air-cleaner-Arp.1
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: out
+              wlan_to_wlan: false
+              sport: any
+              dport: "67"
+              proto: udp
+              action: deny
+              enabled: true
+              name: Air-cleaner-Dhcp.1
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: in
+              wlan_to_wlan: false
+              sport: any
+              dport: "68"
+              proto: udp
+              action: deny
+              enabled: true
+              name: Air-cleaner-Dhcp.2
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: any
+              proto: arp
+              action: permit
+              enabled: true
+              name: Air-cleaner-Bcast.1
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: "67"
+              proto: udp
+              action: permit
+              enabled: true
+              name: Air-cleaner-Bcast.2
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: "68"
+              proto: udp
+              action: permit
+              enabled: true
+              name: Air-cleaner-Bcast.3
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: "22610"
+              proto: udp
+              action: permit
+              enabled: true
+              name: Air-cleaner-Bcast.4
+            - type: layer2-filter
+              rule_type: mac
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: any
+              proto: any
+              action: deny
+              enabled: true
+              name: Air-cleaner-Bcast.5
+            - type: layer2-filter
+              rule_type: mac
+              src_mac: any
+              dest_mac: 01:00:5E:00:00:FB
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: any
+              proto: any
+              action: permit
+              enabled: true
+              name: Air-cleaner-mDNS.1
+            - type: layer2-filter
+              rule_type: mac
+              src_mac: any
+              dest_mac: 01:00:00:00:00:00
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: ff:00:00:00:00:00
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: any
+              proto: any
+              action: deny
+              enabled: true
+              name: Air-cleaner-Mcast.1
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error      
+
+access_control.id:
+  get:
+    tags:
+      - Access Control
+    summary: Returns single Access Control Policy information (E-Series and XE/XV/X7-Series)
+    description: Retrieve data of Access Control Policy (E-Series and XE/XV/X7-Series).
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/path/acp_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error                 
+  put:
+    tags:
+      - Access Control
+    summary: Update an Access Control Policy (E-Series and XE/XV/X7-Series).
+    description: Update an Access Control Policy (E-Series and XE/XV/X7-Series).
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/acp_name"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/access_control.yaml#/Api.V2.PUT.Device.wifi-enterprise.Acp.ap_group/body"
+              - $ref: "../../../../../build/v2/device/configuration/enterprise_wifi/access_control.yaml#/Api.V2.PUT.Device.wifi-enterprise.Acp.wlan/body"
+          example:
+            name: Schema Example
+            air_cleaner_enabled: false
+            acp_type: ap_group
+            mac_rules:
+            - name: macRule1
+              enabled: true
+              action: permit
+              direction: in
+              proto: any
+              sport: any
+              dport: any
+              type: layer2-filter
+              src_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              rule_type: mac
+              wlan_to_wlan: false  
+            ip_app_rules: 
+            - name: ipAppRule1
+              enabled: true
+              action: permit
+              direction: in
+              proto: any
+              sport: any
+              dport: any
+              type: layer3-filter
+              src: 1.1.1.1
+              src_mask: 255.255.255.0
+              dest: 2.2.2.2
+              dest_mask: 255.255.255.0
+              rule_type: ip
+              qos: 2
+              wlan_to_wlan: false
+            - name: ipAppRule2
+              enabled: true
+              action: permit
+              direction: in
+              proto: any
+              type: layer7-filter
+              config_type: category
+              category: social
+              dscp: 2
+            - name: ipAppRule3
+              enabled: true
+              action: permit
+              direction: in
+              proto: any
+              type: layer7-filter
+              config_type: application
+              application: syslog
+              traffic_limit_type: ap
+              traffic_limit_unit: mbps
+              traffic_limit_value: 10
+              wlan_to_wlan: false
+              schedule_days:
+              - Mon
+              - Sun
+              schedule_time: 12:40-12:50
+            air_cleaner_rules:
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: any
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: in
+              wlan_to_wlan: true
+              sport: any
+              dport: any
+              proto: arp
+              action: deny
+              enabled: true
+              name: Air-cleaner-Arp.1
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: out
+              wlan_to_wlan: false
+              sport: any
+              dport: "67"
+              proto: udp
+              action: deny
+              enabled: true
+              name: Air-cleaner-Dhcp.1
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: in
+              wlan_to_wlan: false
+              sport: any
+              dport: "68"
+              proto: udp
+              action: deny
+              enabled: true
+              name: Air-cleaner-Dhcp.2
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: any
+              proto: arp
+              action: permit
+              enabled: true
+              name: Air-cleaner-Bcast.1
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: "67"
+              proto: udp
+              action: permit
+              enabled: true
+              name: Air-cleaner-Bcast.2
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: "68"
+              proto: udp
+              action: permit
+              enabled: true
+              name: Air-cleaner-Bcast.3
+            - type: layer2-filter
+              rule_type: proto
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: "22610"
+              proto: udp
+              action: permit
+              enabled: true
+              name: Air-cleaner-Bcast.4
+            - type: layer2-filter
+              rule_type: mac
+              src_mac: any
+              dest_mac: FF:FF:FF:FF:FF:FF
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: any
+              proto: any
+              action: deny
+              enabled: true
+              name: Air-cleaner-Bcast.5
+            - type: layer2-filter
+              rule_type: mac
+              src_mac: any
+              dest_mac: 01:00:5E:00:00:FB
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: FF:FF:FF:FF:FF:FF
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: any
+              proto: any
+              action: permit
+              enabled: true
+              name: Air-cleaner-mDNS.1
+            - type: layer2-filter
+              rule_type: mac
+              src_mac: any
+              dest_mac: 01:00:00:00:00:00
+              src_mac_mask: FF:FF:FF:FF:FF:FF
+              dest_mac_mask: ff:00:00:00:00:00
+              direction: any
+              wlan_to_wlan: false
+              sport: any
+              dport: any
+              proto: any
+              action: deny
+              enabled: true
+              name: Air-cleaner-Mcast.1
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error        
+  delete:
+    tags:
+      - Access Control
+    summary: Delete an Access Control Policy (E-Series and XE/XV/X7-Series).
+    description: Delete an Access Control Policy (E-Series and XE/XV/X7-Series).
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/acp_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+msp.access_control.id:
+  delete:
+    tags:
+      - Access Control
+    summary: Delete an Access Control Policy (E-Series and XE/XV/X7-Series).
+    description: Delete an Access Control Policy (E-Series and XE/XV/X7-Series).
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/acp_name"
+      - $ref: "../../../common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error      
+          

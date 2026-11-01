@@ -1,0 +1,466 @@
+devices.wifi.clients:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "../../common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          ap_mac:
+            description: MAC Address of AP/NSE
+            type: string 
+          address_type:
+            description: Address type
+            type: string
+          age:
+            description: Age
+            type: string
+          auth_status:
+            description: Authentication status
+            type: string
+          auth_type:
+            description: Authentication type
+            type: string
+          client_type:
+            description: Client type
+            enum:
+            - Client
+            - Guest Client
+            type: string
+          expires:
+            description: Expiration duration in seconds
+            type: string
+          guest_access_type:
+            description: Guest access type
+            type: string
+          interface:
+            description: Interface
+            type: string
+          ip:
+            description: IP Address of client
+            type: string
+          mac:
+            description: MAC Address of client
+            type: string
+          managed_account:
+            description: Managed account of AP
+            type: string
+          manufacturer:
+            description: Manufacturer name
+            type: string
+          name:
+            description: Client name
+            type: string
+          os:
+            description: Operating system of client
+            type: string
+          portal_mode:
+            description: Portal mode
+            type: string
+          radio:
+            additionalProperties: false
+            properties:
+              band:
+                description: Radio Band
+                type: string
+              id:
+                description: Radio ID
+                type: integer
+              rssi:
+                description: RSSI
+                type: integer
+              snr:
+                description: SNR
+                type: integer
+              ssid:
+                description: SSID
+                type: string
+              rx_bytes:
+                description: Received bytes
+                type: number
+              tx_bytes:
+                description: Transmitted bytes
+                type: number
+            type: object
+          rx_bytes:
+            description: Received bytes
+            type: number
+          tx_bytes:
+            description: Transmitted bytes
+            type: number
+          total_quota:
+            description: Total quota (Only applicable for Guest Client)
+            type: number
+          total_quota_balance:
+            description: Total quota balance (Only applicable for Guest Client)
+            type: number
+          upload_quota:
+            description: Upload quota (Only applicable for Guest Client)
+            type: number
+          upload_quota_balance:
+            description: Upload quota balance (Only applicable for Guest Client)
+            type: number
+          download_quota:
+            description: Download quota (Only applicable for Guest Client)
+            type: number
+          download_quota_balance:
+            description: Download quota balance (Only applicable for Guest Client)
+            type: number
+          user:
+            description: Name of the user getting authenticated
+            type: string
+          vlan:
+            description: VLAN ID
+            type: string
+          ipv6:
+            description: IPv6 Address of client
+            type: string
+          device_mac:
+            description: MAC Address of AP/NSE
+            type: string 
+  example:  
+    paging:
+      offset: 0
+      limit: 100
+      total: 1
+    data:
+      - address_type: DHCP
+        ap_mac: 00:00:00:00:00:03
+        age: 30
+        auth_status: true
+        auth_type: RADIUS
+        client_type: Guest Client
+        expires: 500
+        guest_access_type: STANDARD
+        interface: LAN2
+        ip: 192.168.0.1
+        mac: 00:00:00:00:00:02
+        managed_account: managed-account-2
+        manufacturer: Cisco
+        name: guest-client-2
+        os: macOS
+        portal_mode: Captive
+        radio:
+          band: 2.4 GHz
+          id: 2
+          rssi: -70
+          snr: 35
+          ssid: ssid-2
+          tx_bytes: 876
+          rx_bytes: 123
+        tx_bytes: 876
+        rx_bytes: 123
+        total_quota: 500
+        total_quota_balance: 250
+        upload_quota: 250
+        upload_quota_balance: 125
+        download_quota: 264
+        download_quota_balance: 308
+        user: user-2
+        vlan: VLAN-456
+        ipv6: 2001:0db8:85a3:0000:0000:8a2e:0370:7334
+        device_mac: 00:00:00:00:00:03
+
+
+devices.wifi.wired.clients:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "../../common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          address_type:
+            type: string
+            description: Address type
+          age:
+            type: string
+            description: Age
+          ap_mac:
+            type: string
+            description: MAC Address of AP/NSE.
+          device_mac:
+            type: string
+            description: MAC Address of AP/NSE.
+          auth_status:
+            type: string
+            description: Authentication status
+          auth_type:
+            type: string
+            description: Authentication type
+          client_type:
+            type: string
+            enum:
+              - Client
+              - Guest Client
+          download_quota:
+            type: number
+            description: Download quota (Only applicable for Guest Client)
+          download_quota_balance:
+            type: number
+            description: Download quota balance (Only applicable for Guest Client)
+          expires:
+            type: string
+            description: Expires
+          guest_access_type:
+            type: string
+            description: Guest access type
+          interface:
+            type: string
+            description: Interface
+          ip:
+            type: string
+            description: IP Address of client
+          mac:
+            type: string
+            description: MAC Address of client
+          managed_account:
+            type: string
+            description: Managed account of AP.
+          manufacturer:
+            type: string
+            description: Manufacturer name
+          name:
+            type: string
+            description: Client name
+          os:
+            type: string
+            description: Operating system of client
+          portal_mode:
+            type: string
+            description: Portal mode
+          rx_bytes:
+            type: number
+            description: Received bytes
+          total_quota:
+            type: number
+            description: Total quota (Only applicable for Guest Client)
+          total_quota_balance:
+            type: number
+            description: Total quota balance (Only applicable for Guest Client)
+          tx_bytes:
+            type: number
+            description: Transmitted bytes
+          upload_quota:
+            type: number
+            description: Upload quota (Only applicable for Guest Client)
+          upload_quota_balance:
+            type: number
+            description: Upload quota balance (Only applicable for Guest Client)
+          vlan:
+            type: string
+            description: VLAN ID
+  example:
+    paging:
+      offset: 0
+      limit: 100
+      total: 1
+    data:
+      - address_type: DHCP
+        ap_mac: 00:00:00:00:00:01
+        device_mac: 00:00:00:00:00:01
+        client_type: Guest Client
+        download_quota: 264
+        download_quota_balance: 308
+        expires: 85983
+        interface: LAN2
+        ip: 192.168.0.1
+        mac: 00:00:00:00:00:00
+        managed_account: managed-account-1
+        manufacturer: cambium
+        name: client-1
+        os: windows
+        rx_bytes: 19425302
+        total_quota: 710
+        total_quota_balance: 631
+        tx_bytes: 19425301
+        upload_quota: 206
+        upload_quota_balance: 668
+        vlan: vlan-id
+
+
+devices.wifi.clients.summary:
+  type: object
+  additionalProperties: false
+  properties:
+    paging:
+      $ref: "../../common/paging.yaml#paging"
+    data:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          device_mac:
+            description: MAC Address of the last associated AP
+            type: string
+          device_name:
+            description: Name of the last associated AP
+            type: string
+          avg_rssi:
+            description: Average RSSI (dBm)
+            type: string
+          avg_signal_quality:
+            description: SNR (dB)
+            type: string
+          avg_usage:
+            description: Avg Usage (Kbps)
+            type: string
+          avg_receive_rate:
+            description: Avg Receive Rate (Kbps)
+            type: string
+          avg_send_rate:
+            description: Avg Transmit Rate (Kbps)
+            type: string
+          band:
+            description: Band
+            type: string
+          capability:
+            description: Capability
+            type: string
+          client_class:
+            description: Client Class
+            type: string
+          mac:
+            description: Client MAC Address
+            type: string
+          client_type:
+            description: Client Type
+            type: string
+          session_duration:
+            description: Total Duration
+            type: string
+          host_name:
+            description: HostName
+            type: string
+          ipv4:
+            description: IPAddress
+            type: string
+          ipv6:
+            description: IPv6
+            type: string
+          last_seen:
+            description: Last seen
+            type: string
+          max_receive_rate:
+            description: Max Receive Rate (Kbps)
+            type: string
+          max_send_rate:
+            description: Max Transmit Rate (Kbps)
+            type: string
+          max_usage:
+            description: Max Usage (Kbps)
+            type: string
+          min_usage:
+            description: Min Usage (Kbps)
+            type: string
+          manufacturer:
+            description: Manufacturer
+            type: string
+          min_receive_rate:
+            description: Min Receive Rate (Kbps)
+            type: string
+          min_send_rate:
+            description: Min Transmit Rate (Kbps)
+            type: string
+          radio_mode:
+            description: Radio Mode
+            type: string
+          radio_id:
+            description: Radio ID
+            type: string
+          rate:
+            description: Rate (Mbps)
+            type: string
+          rssi:
+            description: RSSI (dBm)
+            type: string
+          snr:
+            description: SNR (dB)
+            type: string
+          ssid:
+            description: SSID
+            type: string
+          rx_bytes:
+            description: Total Receive Traffic (MB)
+            type: string
+          tx_bytes:
+            description: Total Transmit Traffic (MB)
+            type: string
+          total_traffic:
+            description: Total Traffic (MB)
+            type: string
+          user:
+            description: User
+            type: string
+          vlan:
+            description: VLAN-ID
+            type: string
+          association_time:
+            description: Association Time
+            type: string
+          dissociation_time:
+            description: Dissociation Time
+            type: string
+          site:
+            description: Site Name
+            type: string
+          network:
+            description: Network Name
+            type: string
+          managed_account:
+            description: Managed Account
+            type: string
+  example:
+    paging:
+      status: "InProgress"
+      next_continuation_token: "YzZmYWUyYzI5NGU0NDMwZjllNTM5OWVhYmU1YjZiMzZ8MXwxfDE="
+    data:
+      - device_mac: "XX:XX:XX:XX:XX:XX"
+        device_name: "Base Station"
+        avg_rssi: "11"
+        avg_signal_quality: "11"
+        avg_usage: "0.03"
+        avg_receive_rate: "0.02"
+        avg_send_rate: "0.01"
+        band: "5 GHz"
+        capability: "6E"
+        client_class: "computer"
+        mac: "XX:XX:XX:XX:XX:XX"
+        client_type: "Tizen"
+        session_duration: "40m"
+        host_name: "Martin_ZdNnIk"
+        ipv4: "155.83.224.227"
+        ipv6: ""
+        last_seen: "2024-11-12 12:25:07"
+        max_receive_rate: "17"
+        max_send_rate: "19"
+        max_usage: "36"
+        min_usage: "6.00"
+        manufacturer: "Cambium Networks"
+        min_receive_rate: "3.00"
+        min_send_rate: "3.00"
+        radio_mode: "11ac"
+        radio_id: "22"
+        rate: "67.25"
+        rssi: "-66"
+        snr: "19"
+        ssid: "ssid_1"
+        rx_bytes: "0.00"
+        tx_bytes: "0.00"
+        total_traffic: "0.01"
+        user: ""
+        vlan: "4"
+        association_time: "2024-11-11 23:59:47"
+        dissociation_time: "2024-11-12 00:03:41"
+        site: "siteA"
+        network: "default"
+        managed_account: "Base Infrastructure"

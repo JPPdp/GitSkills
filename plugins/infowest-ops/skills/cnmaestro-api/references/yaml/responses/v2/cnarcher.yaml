@@ -1,0 +1,271 @@
+cnarcher.installation.summary:
+  schema:
+    type: object
+    properties:
+      name:
+        type: string
+      mac:
+        type: string
+      managed_account:
+        type: string
+      event_time:
+        type: string
+      summary:
+        type: object
+        properties:
+          type:
+            type: string
+          id:
+            type: string
+          name:
+            type: string
+          address:
+            type: string
+          phone:
+            type: string
+          cnmaestro_username:
+            type: string
+          sm_name:
+            type: string
+          product:
+            type: string
+          msn:
+            type: string
+          esn:
+            type: string
+          initial_config:
+            type: string
+          config_template:
+            type: string
+          installer_comment:
+            type: string
+          external_antenna:
+            type: string
+          latitude:
+            type: number
+          longitude:
+            type: number
+          install_start_time:
+            type: string
+          install_end_time:
+            type: string
+          install_duration:
+            type: string
+          received_power:
+            type: string
+          ssr:
+            type: integer
+          nat:
+            type: string
+          ip_setting:
+            type: string
+          ip_address:
+            type: string
+          subnet:
+            type: string
+          gateway:
+            type: string
+          dns:
+            type: string
+          mgmt_vlan:
+            type: string
+          data_vlan:
+            type: string
+          security:
+            type: string
+          psk:
+            type: string
+          cnmaestro_status:
+            type: string
+          cnmaestro_software_upgrade:
+            type: string
+          cnmaestro_configuration_upgrade:
+            type: string    
+          cnmaestro_onboarding_details:
+            type: string    
+      link_test_result:
+        type: array
+        items:
+          type: object
+          properties:
+            time:
+              type: string
+            mode:
+              type: string
+            throughput_down:
+              type: string
+            modulation_down:
+              type: string
+            throughput_up:
+              type: string
+            modulation_up:
+              type: string
+      ap_scan_result:
+        type: array
+        items:
+          type: object
+          properties:
+            ap_mac:
+              type: string
+            ap_bandwidth:
+              type: string
+            ap_frequency:
+              type: string
+            is_registered:
+              type: string
+      images:
+        type: object
+        properties:
+          image1:
+            type: object
+            properties:
+              url:
+                type: string
+              filename:
+                type: string
+          image2:
+            type: object
+            properties:
+              url:
+                type: string
+              filename:
+                type: string
+          image3:
+            type: object
+            properties:
+              url:
+                type: string
+              filename:
+                type: string
+          image4:
+            type: object
+            properties:
+              url:
+                type: string
+              filename:
+                type: string
+  example:
+    epmp:
+      value:
+        name: 208.150-SM
+        mac: 00:04:56:F9:C5:14
+        managed_account: ''
+        event_time: '2022-05-02T09:36:53+05:30'
+        summary:
+          type: cnArcherWO
+          id: 000456F9C514
+          name: VINOD
+          address: Not Configured
+          phone: Not Configured
+          cnmaestro_username: vinod@cambiumnetworks.com
+          sm_name: 208.150-SM
+          product: 5 GHz Force 200 (ROW)
+          msn: E8RLB790S21R
+          esn: 00:04:56:F9:C5:14
+          initial_config: NO_CONFIG
+          config_template: N/A
+          installer_comment: epmp-50-sm-installation
+          external_antenna: No External Antenna
+          latitude: 12.9338905
+          longitude: 77.6943654
+          install_start_time: '2022-05-02T09:33:04+05:30'
+          install_end_time: '2022-05-02T09:36:01+05:30'
+          install_duration: '00:02:57'
+          nat: DISABLED
+          ip_setting: Static
+          ip_address: 10.110.208.150
+          subnet: 255.255.255.0
+          gateway: 10.110.208.254
+          dns: 10.110.12.110
+          mgmt_vlan: '0'
+          data_vlan: '0'
+          security: psk
+          psk: cambium123
+          cnmaestro_status: Already Onboarded
+          cnmaestro_software_upgrade: Not Configured
+          cnmaestro_configuration_upgrade: Not Configured
+          cnmaestro_onboarding_details: SM was already cloud managed and onboarded
+        ap_scan_result:
+        - ap_mac: 00:04:56:42:3c:c9
+          ap_bandwidth: 20 MHz
+          ap_frequency: 5830 MHz
+          is_registered: 'No'
+        - ap_mac: 00:04:56:fa:0e:c1
+          ap_bandwidth: 20 MHz
+          ap_frequency: 5850 MHz
+          is_registered: 'Yes'
+        images:
+          image1:
+            url: https://127.0.0.1:7443/cn-srv/download/cnarcher/summary/1651464413789/img_2_16.jpeg?Expires=1694695137
+            filename: img_2_16.jpeg
+          image2:
+            url: https://127.0.0.1:7443/cn-srv/download/cnarcher/summary/1651464413789/img_2_32.jpeg?Expires=1694695137
+            filename: img_2_32.jpeg
+          image3:
+            url: https://127.0.0.1:7443/cn-srv/download/cnarcher/summary/1651464413789/img_2_64.jpeg?Expires=1694695137
+            filename: img_2_64.jpeg
+    pmp:
+      value:
+        name: deo-sm-450b
+        mac: 0A:00:3E:44:00:7F
+        managed_account: msp2
+        event_time: '2021-11-09T11:34:04+05:30'
+        summary:
+          type: cnArcherWO
+          id: 0A-00-3E-44-00-7F
+          name: VINOD
+          address: Not Configured
+          phone: Not Configured
+          cnmaestro_username: vinod@cambiumnetworks.com
+          sm_name: deo-sm-450b
+          product: PMP 450b High Gain SM 3.6 GHz
+          msn: MXVH0047CCQC
+          esn: 0A:00:3E:44:00:7F
+          initial_config: NO_CONFIG
+          config_template: N/A
+          installer_comment: deviceinstallation 450b
+          external_antenna: No External Antenna
+          latitude: 12.9339102
+          longitude: 77.6943807
+          install_start_time: '2021-11-09T11:28:24+05:30'
+          install_end_time: '2021-11-09T11:31:55+05:30'
+          install_duration: '00:03:31'
+          received_power: "-52.2 dBm"
+          ssr: 3
+          nat: DISABLED
+          ip_setting: Static
+          ip_address: 10.110.246.167
+          subnet: 255.255.255.0
+          gateway: 10.110.246.254
+          dns: 10.110.12.110
+          mgmt_vlan: Not Configured
+          data_vlan: Not Configured
+          security: none
+          cnmaestro_status: Onboarded
+          cnmaestro_software_upgrade: No change
+          cnmaestro_configuration_upgrade: Not Configured
+        link_test_result:
+        - time: '2021-11-09T11:30:42+05:30'
+          mode: Extrapolated
+          throughput_down: 47.1 Mbps
+          modulation_down: "-"
+          throughput_up: 1.7 Mbps
+          modulation_up: 4 X
+        ap_scan_result:
+        - ap_mac: 0A:00:3E:45:11:B0
+          ap_bandwidth: 40 MHz
+          ap_frequency: 3625.0 MHz
+          is_registered: 'Yes'
+        images:
+          image1:
+            url: https://127.0.0.1:7443/cn-srv/download/cnarcher/summary/1636437844004/img_9_16.jpeg?Expires=1694695261
+            filename: img_9_16.jpeg
+          image2:
+            url: https://127.0.0.1:7443/cn-srv/download/cnarcher/summary/1636437844004/img_9_32.jpeg?Expires=1694695261
+            filename: img_9_32.jpeg
+          image3:
+            url: https://127.0.0.1:7443/cn-srv/download/cnarcher/summary/1636437844004/img_9_64.jpeg?Expires=1694695261
+            filename: img_9_64.jpeg
+          image4:
+            url: https://127.0.0.1:7443/cn-srv/download/cnarcher/summary/1636437844004/img_9_128.jpeg?Expires=1694695261
+            filename: img_9_128.jpeg

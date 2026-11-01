@@ -1,0 +1,91 @@
+devices.wifi.mesh.peers:
+  get:
+    tags:
+      - Wi-Fi
+    summary: Returns list of mesh peers.
+    description: Retrieve all Wi-Fi Peers data or a specific peer data or a peers of an AP. This API only works with cnPilot Enterprise.
+    parameters:
+      - $ref: '../../common/parameters.yaml#/query/fields'
+      - $ref: '../../common/parameters.yaml#/query/msp'
+      - $ref: '../../common/parameters.yaml#/query/limit'
+      - $ref: '../../common/parameters.yaml#/query/offset'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.wifi.mesh.peers.end_hosts:
+  get:
+    tags:
+      - Wi-Fi
+    summary: Returns list of mesh peer's end hosts.
+    description: Retrieve end host's mesh peer and corresponding base AP details. This API only works with cnPilot Enterprise.
+    parameters:
+      - $ref: '../../common/parameters.yaml#/query/fields'
+      - $ref: '../../common/parameters.yaml#/query/msp'
+      - $ref: '../../common/parameters.yaml#/query/limit'
+      - $ref: '../../common/parameters.yaml#/query/offset'
+      - $ref: '../../common/parameters.yaml#/path/end_host_mac'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.wifi.mesh.peers.mac:
+  get:
+    tags:
+      - Wi-Fi
+    summary: Returns single mesh peer.
+    description: Retrieve single Wi-Fi Peers data or a specific peer data or a peers of an AP. This API only works with cnPilot Enterprise.
+    parameters:
+      - $ref: '../../common/parameters.yaml#/query/fields'
+      - $ref: '../../common/parameters.yaml#/query/msp'
+      - $ref: '../../common/parameters.yaml#/path/peer_mac'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.wifi.mac.mesh.peers.mac:
+  get:
+    tags:
+      - Wi-Fi
+    summary: Returns single mesh peer.
+    description: Retrieve all Wi-Fi Peers data or a specific peer data or a peers of an AP. This API only works with cnPilot Enterprise.
+    parameters:
+      - $ref: '../../common/parameters.yaml#/query/fields'
+      - $ref: '../../common/parameters.yaml#/query/msp'
+      - $ref: '../../common/parameters.yaml#/path/mac'
+      - $ref: '../../common/parameters.yaml#/path/peer_mac'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

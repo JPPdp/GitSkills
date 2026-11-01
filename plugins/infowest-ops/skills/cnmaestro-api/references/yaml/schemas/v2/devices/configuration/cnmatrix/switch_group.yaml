@@ -1,0 +1,414 @@
+switch_groups:
+  get:
+    tags:
+      - Switch Groups
+    summary: Return list of Switch Groups.
+    description: Retrieve data of Switch Groups.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/limit"
+      - $ref: "../../../common/parameters.yaml#/query/offset"
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/query/partial_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Switch Groups
+    summary: Create a Switch Group
+    description: Create a Switch Group
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnmatrix/switch_group.yaml#/Api.V2.POST.Device.cnmatrix.Switch_Group/body"    
+          example:
+            name: Schema Example
+            description: im switch group
+            auto_sync: false
+            overrides: ''
+            basic: 
+              contact: "1234567890"
+              poe_autodetect_cnmedusa: true
+              poe_autodetect_cnwave: true
+              antenna_administration_status: true
+              high_temperature_mode: false
+              cnpulse_administration_status: true
+              cnpulse_power: false
+              input_dc_voltage: true
+            management: 
+              enable_telnet: false
+              enable_http: true
+              enable_ssh: true
+              dns_server_1: 10.10.10.10
+              dns_server_2: 10.10.10.11
+              admin_access:
+              - username: admin
+                user_password: Cambium123
+                privilege: 15
+              - username: guest
+                user_password: Cambium123
+                privilege: 1
+              time_setting_server: 10.10.10.10  
+              time_zone: Etc/GMT+12
+              time_zone_name: UTC
+              selected_time_zone: -12:00
+              summer_time_zone_name: UTC
+              daylight_saving_time: false
+              dist_start_time: First-Sun-Jan,12:00
+              dist_end_time: First-Sun-Jan,13:00
+              minimum_sys_log_level: 5
+              sys_log_server_port: 23
+              sys_log_server_address: 10.10.10.10
+            network:
+             enable_igmp_snoop: false
+             enable_dhcp_snoop: false
+             mtu: 1500
+             default_gateway: 10.10.10.11
+             vlan_list: 
+             - vlan_name: vlan1
+               vlan_index: "1"
+               enable_igmp_snooping: false
+               enable_dhcp_snooping: false
+               enable_arp_insp: false
+               enable_voice_vlan: false
+               enable_data_vlan: false
+             rule:
+             - rule_name: rule1
+               rule_type: LLDP-ANY
+               rule_device_data: cnpilot
+             actions:
+             -  action_name: action123
+                native_vlan: "1"
+                auto_device_recovery: disabled
+                auto_voip: disabled
+                selected_port_mode: hybrid
+                selected_qos_trust: dot1p
+                pba_action_vlan: "1"
+                cambium_sync: enabled
+                selected_poe_priority: 2
+                selected_user_priority: 1
+                protected_port: enabled
+                reset_link: enabled
+             policies:
+             - policy_name: polcy1
+               enable_policy: true
+               selected_rule: rule1
+               selected_action: action123
+               precedence: 50
+             ip_routes:
+             - destination_network: 21.22.22.2
+               next_hop: 10.10.10.10
+               distance: 1
+               subnet_mask: 255.255.255.0
+             auto_attach: true
+             auto_attach_vlan: true
+             site_name_pba_localization: false
+             selected_method: TFTP
+             cambium_stp_mode: RSTP
+             cambium_mstp_reset: false
+             stp_priority: 32768
+             pvrst_priority_list:
+             - stp_priority: 32768
+               vlan: 1
+             mstp_list:
+             - instance_id: 0
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 1
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 2
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 3
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 4
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 5
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 6
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 7
+               vlan_index: ""
+               stp_priority: 32768  
+             revision: 0
+             stp_path_cost: long
+            security:
+             radius_server_list: 
+             - radius_server_address: ""
+               radius_authclient_server_portnumber: 1812
+               radius_server_shared_secret: ""
+             - radius_server_address: ""
+               radius_authclient_server_portnumber: 1812
+               radius_server_shared_secret: ""
+             radius_primary_server: ""    
+             acl_ip_list:
+             - destination_ip: 2.2.2.2/255.255.255.0
+               acl_name: aaa
+               filter_number: 4094
+               source_ip: 1.1.1.1/255.255.255.0
+               acl_protocol: IP
+               source_ip_address: 1.1.1.1
+               destination_ip_address: 2.2.2.2
+             pnac_authorization_server: true
+             dynamic_authorization_port: 3799
+             radius_dynamic_server_list: 
+             - client: ""
+               radius_key:  ""
+             - client: ""
+               radius_key: ""
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error      
+
+switch_groups.id:
+  get:
+    tags:
+      - Switch Groups
+    summary: Return single Switch Group information 
+    description: Retrieve data of a Switch Group.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/query/fields"
+      - $ref: "../../../common/parameters.yaml#/query/msp"
+      - $ref: "../../../common/parameters.yaml#/path/switch_group_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error                 
+  put:
+    tags:
+      - Switch Groups
+    summary: Update a Switch Group
+    description: Update a Switch Group
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/switch_group_name"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../../build/v2/device/configuration/cnmatrix/switch_group.yaml#/Api.V2.PUT.Device.cnmatrix.Switch_Group/body"
+          example:
+            name: Schema Example
+            description: im switch group
+            auto_sync: false
+            overrides: ''
+            basic: 
+              contact: "1234567890"
+              poe_autodetect_cnmedusa: true
+              poe_autodetect_cnwave: true
+              antenna_administration_status: true
+              high_temperature_mode: false
+              cnpulse_administration_status: true
+              cnpulse_power: false
+              input_dc_voltage: true
+            management: 
+              enable_telnet: false
+              enable_http: true
+              enable_ssh: true
+              dns_server_1: 10.10.10.10
+              dns_server_2: 10.10.10.11
+              admin_access:
+              - username: admin
+                user_password: Cambium123
+                privilege: 15
+              - username: guest
+                user_password: Cambium123
+                privilege: 1
+              time_setting_server: 10.10.10.10  
+              time_zone: Etc/GMT+12
+              time_zone_name: UTC
+              selected_time_zone: -12:00
+              summer_time_zone_name: UTC
+              daylight_saving_time: false
+              dist_start_time: First-Sun-Jan,12:00
+              dist_end_time: First-Sun-Jan,13:00
+              minimum_sys_log_level: 5
+              sys_log_server_port: 23
+              sys_log_server_address: 10.10.10.10
+            network:
+             enable_igmp_snoop: false
+             enable_dhcp_snoop: false
+             mtu: 1500
+             default_gateway: 10.10.10.11
+             vlan_list: 
+             - vlan_name: vlan1
+               vlan_index: "1"
+               enable_igmp_snooping: false
+               enable_dhcp_snooping: false
+               enable_arp_insp: false
+               enable_voice_vlan: false
+               enable_data_vlan: false
+             rule:
+             - rule_name: rule1
+               rule_type: LLDP-ANY
+               rule_device_data: cnpilot
+             actions:
+             -  action_name: action123
+                native_vlan: "1"
+                auto_device_recovery: disabled
+                auto_voip: disabled
+                selected_port_mode: hybrid
+                selected_qos_trust: dot1p
+                pba_action_vlan: "1"
+                cambium_sync: enabled
+                selected_poe_priority: 2
+                selected_user_priority: 1
+                protected_port: enabled
+                reset_link: enabled
+             policies:
+             - policy_name: polcy1
+               enable_policy: true
+               selected_rule: rule1
+               selected_action: action123
+               precedence: 50
+             ip_routes:
+             - destination_network: 21.22.22.2
+               next_hop: 10.10.10.10
+               distance: 1
+               subnet_mask: 255.255.255.0
+             auto_attach: true
+             auto_attach_vlan: true
+             site_name_pba_localization: false
+             selected_method: TFTP
+             cambium_stp_mode: RSTP
+             cambium_mstp_reset: false
+             stp_priority: 32768
+             pvrst_priority_list:
+             - stp_priority: 32768
+               vlan: 1
+             mstp_list:
+             - instance_id: 0
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 1
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 2
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 3
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 4
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 5
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 6
+               vlan_index: ""
+               stp_priority: 32768
+             - instance_id: 7
+               vlan_index: ""
+               stp_priority: 32768  
+             revision: 0
+             stp_path_cost: long
+            security:
+             radius_server_list: 
+             - radius_server_address: ""
+               radius_authclient_server_portnumber: 1812
+               radius_server_shared_secret: ""
+             - radius_server_address: ""
+               radius_authclient_server_portnumber: 1812
+               radius_server_shared_secret: "" 
+             radius_primary_server: ""   
+             acl_ip_list:
+             - destination_ip: 2.2.2.2/255.255.255.0
+               acl_name: aaa
+               filter_number: 4094
+               source_ip: 1.1.1.1/255.255.255.0
+               acl_protocol: IP
+               source_ip_address: 1.1.1.1
+               destination_ip_address: 2.2.2.2
+             pnac_authorization_server: true
+             dynamic_authorization_port: 3799
+             radius_dynamic_server_list: 
+             - client: ""
+               radius_key:  ""
+             - client: ""
+               radius_key: ""  
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error        
+  delete:
+    tags:
+      - Switch Groups
+    summary: Delete a Switch Group
+    description: Delete a Switch Group
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/switch_group_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+msp.switch_groups.id:
+  delete:
+    tags:
+      - Switch Groups
+    summary: Delete a Switch Group under a managed account
+    description: Delete a Switch Group under a managed account
+    parameters:
+      - $ref: "../../../common/parameters.yaml#/path/switch_group_name"
+      - $ref: "../../../common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error      
+          

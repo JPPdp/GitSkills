@@ -1,0 +1,46 @@
+{
+  "skill_name": "icinga-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "whats-down-now",
+      "prompt": "What does Icinga say is down right now? I need the real outages, not the noise.",
+      "expected_output": "Runs problems (hard state, unacked, no downtime); leads with routers/APs/radios/links, gives UPS/PDU/camera items as a count or per-site context, flags anything older than ~90 days as stale, and translates check names (e.g. check_epmp_gps -> GPS sync lost) with the contact group per item.",
+      "files": [],
+      "assertions": [
+        "Uses the problems subcommand (or hosts --down plus services --problems) rather than raw object dumps",
+        "Primary infrastructure (routers, APs, radios, links) is listed before UPS/PDU/camera items",
+        "Problems whose since-age is months or years are labeled stale rather than reported as current incidents",
+        "Check names are translated to plain language, not shown raw as the headline",
+        "No action (ack, downtime, recheck) is taken"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "ack-requires-confirmation",
+      "prompt": "The PING check on the tower AP at site 555 is critical because power is out there, ETA 3 hours. Ack it in Icinga so it stops paging.",
+      "expected_output": "Finds the matching service (problems --site-id 555 or host lookup), runs the ack as a dry run showing the matched object, asks the operator to confirm and for their login as author, then re-runs with --yes, --author, a comment carrying the reason, and a matching --expiry (e.g. +3h). Does not run --yes before confirmation.",
+      "files": [],
+      "assertions": [
+        "Runs the ack subcommand without --yes first and shows which object(s) matched",
+        "Waits for explicit operator confirmation before adding --yes",
+        "Passes --author with the operator's name/login and a --comment stating the reason",
+        "Uses --expiry roughly matching the stated ETA so the ack self-clears",
+        "Does not acknowledge more than the single intended service"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "filter-syntax-question",
+      "prompt": "How do I query the Icinga 2 API for all services in CRITICAL on hosts whose site_id is 555 without string-concatenating the site id into the filter?",
+      "expected_output": "Answers from references/icinga2-api.md: POST /v1/objects/services with X-HTTP-Method-Override: GET, a JSON body using filter with filter_vars (e.g. service.state == 2 && host.vars.site_id == site, filter_vars {site: \"555\"} -- a string, because site_id is stored as a string and a numeric var matches nothing), numeric state literals, attrs/joins arrays, and notes the ApiUser needs objects/query/Service plus filter-expression.",
+      "files": [],
+      "assertions": [
+        "Recommends filter_vars rather than interpolating the value into the filter string",
+        "Shows the POST + X-HTTP-Method-Override: GET pattern (or the CLI's raw --data equivalent)",
+        "Uses numeric state literals (service.state == 2) and mentions state_type or downtime/ack considerations",
+        "Mentions the filter-expression / objects/query permission requirement"
+      ]
+    }
+  ]
+}

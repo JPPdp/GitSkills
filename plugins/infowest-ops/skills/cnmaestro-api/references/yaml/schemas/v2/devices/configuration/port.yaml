@@ -1,0 +1,275 @@
+port:
+  put:
+    tags:
+      - Switch Groups
+    summary: Change the settings of ports of a switch group attached to a device.
+    description: Change the settings of ports of a switch group attached to a device.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../build/v2/device/configuration/port.yaml#/Api.V2.PUT.Device.cnmatrix.port/body"
+          example:
+            ports:
+             - mac: A0:B0:C0:02:23:51
+               config: 
+                basic:
+                  description: test1
+                  tags: test
+                physical: 
+                  admin_state: true
+                  port_speed: Auto
+                  enable_system_mtu: false
+                  mtu: 46
+                  poe_admin_state: true
+                  poe_priority: High
+                  poe_mode: Hybrid
+                  enable_gps_sync: true
+                network:
+                  access_mode: Access
+                  vlans:
+                  - 1
+                  native_vlan: 1
+                  native_vlan_tagged: false
+                  ext_rate_ctrl_port_rate_limit: 0
+                  ext_rate_ctrl_port_burst_size: "0"
+                  ext_rate_ctrl_port_input_rate_limit: 0
+                  bpdu_guard: false
+                  port_fast: false
+                  stp_status: true
+                  pba_policy_enable: true
+                  expiration_reset: false
+                  auto_lldp_med: true
+                  suppression_rate: 1
+                  broadcast: true
+                  multicast: true
+                  unknown_unicast: true
+                security:
+                  host_mode: "Single Host"
+                  mac_auth_bypass: false
+                  port_control: "Auto"
+                  dhcp_snooping_trust: "Trusted"
+                  qos_trust: "Untrust"
+                  qos_priority: 2
+                  protected_port: true
+                  router_advertisement_guard: "Host"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+switch_group.id:
+  get:
+    tags:
+      - Switch Groups
+    summary: Return ports information of device(s) attached to a Switch Group. 
+    description: Return ports information of device(s) attached to a Switch Group.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../common/parameters.yaml#/query/msp"
+      - $ref: "../../common/parameters.yaml#/path/switch_group_name"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error 
+switch_group.id.mac:
+  get:
+    tags:
+      - Switch Groups
+    summary: Return ports information of a device attached to a Switch Group 
+    description: Return ports information of a device attached to a Switch Group 
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../common/parameters.yaml#/query/msp"
+      - $ref: "../../common/parameters.yaml#/path/switch_group_name"
+      - $ref: "../../common/parameters.yaml#/path/device_mac"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error 
+
+port_channel:
+  post:
+    tags:
+      - Switch Groups
+    summary: Create a Port Channel.
+    description: Create a Port Channel.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../build/v2/device/configuration/port.yaml#/Api.V2.POST.Device.cnmatrix.port_channel/body"
+          example:
+               id: 1
+               device_mac: A6:67:03:00:00:04
+               port_channel_mode: Active
+               ports_list:
+               - 1
+               - 2 
+               config: 
+                basic:
+                  description: test1
+                  tags: test
+                physical: 
+                  admin_state: true
+                  enable_system_mtu: false
+                  mtu: 46
+                network:
+                  access_mode: Access
+                  native_vlan: 1
+                  native_vlan_tagged: false
+                  bpdu_guard: false
+                  port_fast: false
+                  stp_status: true
+                security:
+                  dhcp_snooping_trust: "Trusted"                   
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error    
+  put:
+    tags:
+      - Switch Groups
+    summary: Update a Port Channel.
+    description: Update a Port Channel.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../build/v2/device/configuration/port.yaml#/Api.V2.PUT.Device.cnmatrix.port_channel/body"
+          example:
+               id : 1
+               device_mac: A6:67:03:00:00:04
+               ports_list:
+               - 1
+               - 2
+               config: 
+                basic:
+                  description: test1
+                  tags: test
+                physical: 
+                  admin_state: true
+                  enable_system_mtu: false
+                  mtu: 46
+                network:
+                  access_mode: Access
+                  native_vlan: 1
+                  native_vlan_tagged: false
+                  bpdu_guard: false
+                  port_fast: false
+                  stp_status: true
+                security:
+                  dhcp_snooping_trust: "Trusted"          
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error  
+  delete:
+    tags:
+      - Switch Groups
+    summary: Delete a Port Channel.
+    description: Delete a Port Channel.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../../build/v2/device/configuration/port.yaml#/Api.V2.DELETE.Device.cnmatrix.port_channel/body"
+          example:
+               id : 1
+               device_mac: A6:67:03:00:00:04
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error      
+
+port_channel.id:
+  get:
+    tags:
+      - Switch Groups
+    summary: Returns Port Channel information
+    description: Returns Port Channel information.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../../common/parameters.yaml#/query/msp"
+      - $ref: "../../common/parameters.yaml#/path/device_mac"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error                         
+msp.port_channel.id:
+  delete:
+    tags:
+      - Switch Groups
+    summary: Delete a Port Channel under a managed account.
+    description: Delete a Port Channel under a managed account.
+    parameters:
+      - $ref: "../../common/parameters.yaml#/path/acp_name"
+      - $ref: "../../common/parameters.yaml#/path/managed_account"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error      
+                  

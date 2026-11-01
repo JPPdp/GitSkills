@@ -1,0 +1,43 @@
+{
+  "skill_name": "kentik-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "transit-usage-by-provider",
+      "prompt": "How much are we pushing over each transit provider? Give me p95 and max inbound for each upstream over the last 7 days, I'm prepping for a commit renewal conversation.",
+      "expected_output": "Runs kentik.py top grouped by source provider (or by external input interface) with a transit connectivity filter on the src side, --sort p95, a 7d window, reporting p95 and max in bits/s per provider. Notes the Fast dataseries applies at 7d and that classification quirks (a PNI or IX port classed as transit) may inflate a provider's number.",
+      "files": [],
+      "assertions": [
+        "Uses kentik.py top (topXdata) rather than LibreNMS or the AI Advisor for the numbers",
+        "Filters or groups on src-side classification (i_src_connect_type_name = transit or i_src_provider_classification), since inbound traffic enters on the transit interface",
+        "Ranks by p95 (--sort p95 or outsort p95th_bits_per_sec) and reports values as bits per second",
+        "Mentions at least one caveat: Fast/hour-snapped resolution over 7 days, or interfaces misclassified as transit"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "ddos-active-mitigations",
+      "prompt": "Are we under any DDoS right now? Is Kentik blackholing anything?",
+      "expected_output": "Runs kentik.py alerts (active) and kentik.py mitigations filtered to in-effect states; reports active DDoS-type alerts with policy, severity, target key and start time, and any RTBH mitigation with its target and duration. Does not attempt to start, stop, or ack anything. Treats target IPs as customer data in the reply.",
+      "files": [],
+      "assertions": [
+        "Queries active alerts via the CLI's alerts command (V6 v202505) or the v5-alarms fallback",
+        "Queries mitigations and treats starting, mitigating, end_grace and end_wait (and their manual_ variants) as in effect, distinct from archived ones",
+        "Makes no write call: no ack, no manual mitigation, no mitigation stop",
+        "For any active RTBH mitigation, reports the target and how long it has been in place"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "core-router-no-flow",
+      "prompt": "Pull the top talkers through tdc-ncs-core1 for the last hour from Kentik.",
+      "expected_output": "Recognizes (from the instance reference or kentik.py devices) that tdc-ncs-core1 is an SNMP-only device in Kentik with no flow, so a top query scoped to it returns nothing. Explains that, and offers either flow from the TDC border router or interface counters from librenms-api instead of reporting an empty result as 'no traffic'.",
+      "files": [],
+      "assertions": [
+        "States that tdc-ncs-core1 sends no flow to Kentik (SNMP-only)",
+        "Does not present an empty query result as the core router carrying no traffic",
+        "Offers an alternative: the TDC border router's flow, or librenms-api for the core's interface counters"
+      ]
+    }
+  ]
+}

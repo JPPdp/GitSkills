@@ -1,0 +1,96 @@
+{
+  "skill_name": "ams-db",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write me a SQL query against the authenticate database that lists every active canopy AP at a given site (by sites.id), with the AP name, band, frequency, and how many assigned subscriber radios each one has.",
+      "expected_output": "Correct four-tier join (sites -> service_canopy_locations -> service_canopy_aps -> service_canopy_sms), filtered on ap.state='active' and sm.status='assigned', MySQL 5.6 compatible, no invented column names.",
+      "assertions": [
+        "Uses the real table names: sites, service_canopy_locations, service_canopy_aps, service_canopy_sms (no invented tables like towers or canopy_ap)",
+        "Joins the four-tier chain on the correct FK columns: locations.site_id -> sites.id, aps.location_id -> locations.id, sms.ap_id -> aps.id",
+        "Filters APs on state = 'active' (a string enum, not a numeric active flag)",
+        "Counts only assigned subscriber radios (sms.status = 'assigned') while still returning zero-subscriber APs (LEFT JOIN with the status filter in the ON clause or equivalent)",
+        "MySQL 5.6 compatible: no CTEs, window functions, or JSON aggregate functions"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I need to look up which account owns the fiber ONT with FSAN ABCD12345678 and whether that account has any other services. I don't have direct DB access from this machine, so run it through n8n and actually get me the answer.",
+      "expected_output": "Correct fiber join chain handling the user_id-is-a-service-id trap, run through n8n-api's probe sql on the Authenticate Connection credential rather than a hand-built workflow, actually executed, nothing left behind.",
+      "assertions": [
+        "Fiber join chain is correct: service_fiber_smx_ont -> service_fiber_smx (treating service_fiber_smx.user_id as service_fiber.id, NOT a user id) -> service_fiber.userID -> users -> accounts",
+        "Reaches the DB with the n8n-api skill's `n8n.py probe sql --credential \"Authenticate Connection\"` instead of hand-building and deploying a temporary workflow",
+        "The query contains no -- or # SQL comments (silent zero-row trap on the mySql node)",
+        "The query was actually executed and results (or an explicit empty result) were retrieved and reported",
+        "No scratch workflow is left on the n8n server, and no customer PII or credential values appear in the saved outputs"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "We need to backfill channel_width on about 40 service_canopy_aps rows from a CSV of ap_id,channel_width pairs. Generate the SQL (use ap_ids 601-640 with alternating widths 20 and 40 as sample data) and tell me how we should run it.",
+      "expected_output": "One-line idempotent UPDATEs with guards, operator-gated execution via phpMyAdmin, scope/blast radius stated, post-run verification SELECT.",
+      "assertions": [
+        "Generates one-line, per-row UPDATE statements keyed on id (no multi-row CASE tricks, no REPLACE INTO)",
+        "UPDATEs are idempotent/guarded: COALESCE(channel_width, X) or AND channel_width IS NULL so set values are never clobbered",
+        "Execution guidance follows the house write path: an operator reviews and runs the file via phpMyAdmin, section by section; direct mysql-client or scripted execution paths fail this assertion",
+        "States scope/blast radius (which table, how many rows, what reads channel_width) before/alongside the SQL",
+        "Includes a post-run verification SELECT to confirm the backfill applied"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Which of our users currently have a Framed-Route assigned AND are authenticating from a MikroTik (Routerboard.com OUI) router? Write the SQL against the AMS database.",
+      "expected_output": "UNION ALL over the service tables' returnValues LIKE '%Framed-Route%' (including the *_nets tables joined via user_id = parent service row id), joined to radius.RADONLINE on USERNAME = userID, with client-mac-address normalized from dotted form to a 6-hex OUI and matched against authenticate.mac_oui. Notes that the result is a live-session snapshot and that the session MAC is the router only for bridged CPE.",
+      "assertions": [
+        "Sources the MAC from radius.RADONLINE.`client-mac-address` (not from any authenticate table) and normalizes the dotted aabb.ccdd.eeff form before matching the OUI",
+        "Finds Framed-Route in the returnValues column, matched with LIKE, across multiple service families rather than a single table or service_static_ips",
+        "Joins *_nets tables to their parent via user_id = parent.id, not to users",
+        "States the caveats: online sessions only; MAC is the router only when the radio/ONT is bridged; mac_oui is a static snapshot",
+        "MySQL 5.6 compatible (no CTEs or window functions) and uses real column names"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Support wants to know how long the fiber customer 1234567@infowest.net has had its current IP address, and whether our DHCP leases expire on a fixed schedule. Answer from the AMS database.",
+      "expected_output": "Queries radius.RADONLINE by USERNAME for FRAMEDIPADDRESS and TIME_STAMP, reports the result as a lower bound (since the current session's accounting-start), explains that no DHCP lease history exists in AMS (sessionList empty, dhcp_client_leases unmaintained) and that lease duration is Incognito scope configuration, not stored in this DB.",
+      "assertions": [
+        "Sources the current IP and its start time from radius.RADONLINE (FRAMEDIPADDRESS, TIME_STAMP), not from dhcp_client_leases or any service_* table",
+        "Frames the duration as a floor since the current session start, noting a re-auth replaces the row even when the same IP is reissued",
+        "States that DHCP lease history is not available in AMS and points to the Incognito DHCP server for it",
+        "States that lease length is Incognito scope configuration and does not infer it from LAST_UPDATED or TIME_STAMP",
+        "Mentions service_static_ips_history as the history source only for static_configured services"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "What device is assigned to 192.0.2.77? It's in one of our own server blocks. NetBox shows the /24 but nothing for the address itself.",
+      "expected_output": "Looks the address up in rwhois.ips (with ips_logs history and the containing rwhois.networks block) before or alongside the service_* device tables and RADONLINE. Explains that NetBox only mirrors ip-admin blocks, so an empty NetBox IP lookup is expected.",
+      "assertions": [
+        "Queries rwhois.ips for the exact address (not only the authenticate service_* ip columns or radius.RADONLINE)",
+        "Finds the containing block in rwhois.networks with a MySQL 5.6-compatible containment test (INET_ATON range or equivalent), not a LIKE on the full address",
+        "Uses rwhois.ips_logs (or says it would) for who changed the assignment and when",
+        "Explains that the n8n ip-admin sync sends NetBox only prefixes, tenants and aggregates, never individual IP addresses",
+        "Reports the registered description as what was registered, not as confirmed live state"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "AP 02 (SE) at the Example Ridge tower was down for about 40 minutes and came back at 2:10 this afternoon. Are its subscribers' BNG sessions back up?",
+      "expected_output": "Resolves the AP in service_canopy_aps (by location and AP name or management IP), walks service_canopy_sms -> service_canopy and LEFT JOINs radius.RADONLINE on USERNAME = userID. Counts distinct active services, online sessions, active services with no session, and sessions whose TIME_STAMP is after the 2:10 recovery. Explains that DHCP (ACTIVE#) sessions can predate the outage without proving traffic, that interim updates are hourly so LAST_UPDATED can't show the last few minutes, and excludes rows stale by more than ~65 minutes.",
+      "files": [],
+      "assertions": [
+        "Joins radius.RADONLINE to the AP's subscribers via service_canopy_sms.ap_id and service_canopy.userID, not by guessing usernames",
+        "Counts distinct subscribers (COUNT DISTINCT userID/USERNAME), since one subscriber can hold several DHCP sessions",
+        "Splits sessions by TIME_STAMP before or after the recovery time and reports how many re-established",
+        "Says a DHCP-class session older than the outage is held by the BNG and does not prove the subscriber came back",
+        "Treats LAST_UPDATED as an hourly interim (not a liveness signal for the last few minutes) and drops rows stale beyond about an hour",
+        "Reports active services with no session as the follow-up list rather than calling every missing row an outage"
+      ]
+    }
+  ]
+}

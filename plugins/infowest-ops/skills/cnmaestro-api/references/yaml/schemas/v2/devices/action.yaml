@@ -1,0 +1,471 @@
+devices.mac.reboot:
+  post:
+    tags:
+      - Devices
+    summary: Reboot device
+    description: Reboot the specified device.
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+devices.mac.ping:
+  get:
+    tags:
+      - Devices
+    summary: Returns result of device ping.
+    description: >
+      The PING Test uses HTTP POST to start the test and HTTP GET to retrieve the results. 
+      The MAC address of the device running the test.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Devices
+    summary: Initiate device ping.
+    description: >
+      The PING Test uses HTTP POST to start the test and HTTP GET to retrieve the results. 
+      The MAC address of the device running the test.
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/action.yaml#/Api.V2.POST.Device.Ping/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.mac.cli:
+  get:
+    tags:
+      - Devices
+    summary: Returns result of the command that is executed.
+    description: >
+      Execute CLI Command using HTTP POST and HTTP GET to retrieve the results. This API is supported only on Enterprise Wi-Fi and cnMatrix devices.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Devices
+    summary: Initiate execution of CLI command.
+    description: >
+      Execute CLI Command using HTTP POST and HTTP GET to retrieve the results. This API is supported only on Enterprise Wi-Fi and cnMatrix devices.
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/action.yaml#/Api.V2.POST.Device.Cli/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.mac.pull_config:
+  get:
+    tags:
+      - Devices
+    summary: Returns result of device pull configuration request.
+    description: >
+      This API will return the results of the POST pull_config request.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Devices
+    summary: Initiate device pull configuration request.
+    description: >
+      This API will send a pull configuration request to the device which will
+      return its configuration file to later be retrieved using the GET API.
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/configuration/config.yaml#/Api.V2.POST.Device.Pull_Config/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.mac.traceroute:
+  get:
+    tags:
+      - Devices
+    summary: Returns result of device traceroute.
+    description: >
+      The Traceroute Test uses HTTP POST to start the test and HTTP GET to retrieve the results. 
+      The MAC address of the device running the test.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Devices
+    summary: Initiate device traceroute.
+    description: >
+      The Traceroute Test uses HTTP POST to start the test and HTTP GET to retrieve the results. 
+      The MAC address of the device running the test.
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/action.yaml#/Api.V2.POST.Device.Traceroute/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+devices.mac.wifiperf:
+  get:
+    tags:
+      - Devices
+    summary: Returns result of device wi-fiperf.
+    description: >
+      The Wi-Fi Performance uses HTTP POST to start the test and HTTP GET to retrieve the results. 
+      The MAC address of the AP running the test. It is supported only for cnPilot E and cnPilot R series device. <br/> <br/> 
+      **Note**: Minimum supported software version for cnPilot E is 3.2 and cnPilot R is 4.3.3. 
+      WifiPerf daemon should be running on both endpoints. 
+      WifiPerf performance interoperates with the open source zapwireless tool. 
+      Download instructions are provided in cnMaestro user guide (https://support.cambiumnetworks.com/files/cnmaestro/).
+
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Devices
+    summary: Initiate device wi-fiperf.
+    description: >
+      The Wi-Fi Performance uses HTTP POST to start the test and HTTP GET to retrieve the results. 
+      The MAC address of the AP running the test. It is supported only for cnPilot E and cnPilot R series device.<br/> <br/> 
+      **Note** Minimum supported software version for cnPilot E is 3.2 and cnPilot R is 4.3.3. 
+      WifiPerf daemon should be running on both endpoints. 
+      WifiPerf performance interoperates with the open source zapwireless tool. 
+      Download instructions are provided in cnMaestro user guide (https://support.cambiumnetworks.com/files/cnmaestro/).
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/action.yaml#/Api.V2.POST.Device.wifi.Wi-fiPerf/body"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.mac.disconnect.clients:
+  get:
+    tags:
+      - Devices
+    summary: Returns result of client disconnect.
+    description: >
+      The Client Disconnect uses HTTP POST to start the client disconnect and HTTP GET to retrieve the results. 
+      The MAC address of the AP on which clients will be disconnected.
+    producers:
+      - application/json
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - Devices
+    summary: Initiate client disconnect.
+    description: >
+      The Client Disconnect uses HTTP POST to start the client disconnect and HTTP GET to retrieve the results. 
+      The MAC address of the AP on which clients will be disconnected.
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/action.yaml#/Api.V2.POST.Device.wifi.Disconnect_Clients/body"
+          examples:
+            All clients:
+              value:
+                clients: ["all"]
+            Specific clients:
+              value:
+                clients: ["00:00:00:00:00:00", "00:00:00:00:00:01"]
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+networks.links.link_name.link_operation:
+  put:
+    tags:
+      - 60 GHz cnWave
+    summary: Performs Operation on link
+    description: Performs a operation on link
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/nid"
+      - $ref: "../common/parameters.yaml#/path/link_name"
+      - $ref: "../common/parameters.yaml#/path/link_operation"
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/action.yaml#/Api.V2.PUT.Network.cnwave60.Link_action/body"
+          example:
+            enable: true
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+devices.cnwave60.best_route:
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Get The Best Route For The Given Mac Address
+    description: Get The Best Route For The Given Mac Address
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+devices.cnwave60.iperf:
+  post:
+    tags:
+      - 60 GHz cnWave
+    summary: Run Iperf On The Given Node.
+    description: Run Iperf On The Given Node.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/action.yaml#/Api.V2.POST.Device.cnwave60.Iperf/body"
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Get Iperf Results For The Given Node.
+    description: Get Iperf Results For The Given Node.
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+
+devices.cnwave60.links.iperf:
+  post:
+    tags:
+      - 60 GHz cnWave
+    summary: Run Iperf Between The Two Link Nodes.
+    description: Run Iperf Between The Two Link Nodes.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../../build/v2/device/action.yaml#/Api.V2.POST.Device.cnwave60.Links.Iperf/body"
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+      - $ref: "../common/parameters.yaml#/path/link_name"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error
+  get:
+    tags:
+      - 60 GHz cnWave
+    summary: Get Iperf Results For The Given Node.
+    description: Get Iperf Results For The Given Node.
+    parameters:
+      - $ref: "../common/parameters.yaml#/path/mac"
+      - $ref: "../common/parameters.yaml#/path/link_name"
+    responses:
+      "200":
+        description: OK
+      "400":
+        description: Bad Request
+      "404":
+        description: Not Found
+      "422":
+        description: Request params are malformed
+      "5XX":
+        description: Unexpected error

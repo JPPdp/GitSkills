@@ -1,0 +1,220 @@
+definitions:
+  firewall:
+    type: object
+    additionalProperties: false
+    properties:
+      stateful_firewall:
+        type: boolean
+        default: true
+      filter_config:
+        type: array
+        default: []
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            desc:
+              oneOf:
+                - type: 'null'
+                - type: string
+                  maxLength: 64
+            filter_rule:
+              $ref: filter.yaml#/definitions/filter
+      nat_one_one:
+        type: array
+        default: []
+        minItems: 0
+        maxItems: 16
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            wan_port:
+              description: Specify wan port on which nat is required
+              type: string
+              enum:
+                - wan1
+                - wan2
+              default: wan1
+            lan_IP:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+            protocol:
+              type: string
+              default: tcp
+              enum:
+                - tcp
+                - udp
+            public_IP:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+      nat_one_many:
+        type: array
+        default: []
+        minItems: 0
+        maxItems: 16
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            wan_port:
+              type: string
+              description: Specify wan port on which nat is required
+              enum:
+                - wan1
+                - wan2
+              default: wan1
+            lan_IP:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+            lan_port:
+              type: string
+              minimum: 1
+              maximum: 65535
+            port:
+              type: string
+              minimum: 1
+              maximum: 65535
+            protocol:
+              type: string
+              default: tcp
+              enum:
+                - tcp
+                - udp
+            public_IP:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+      port_forward_rule:
+        type: array
+        default: []
+        minItems: 0
+        maxItems: 16
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            wan_port:
+              description: Specify wan port on which nat is required
+              type: string
+              enum:
+                - wan1
+                - wan2
+              default: wan1
+            desc:
+              type: string
+              maxLength: 64
+            lan_IP:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+            lan_port:
+              type: string
+              minimum: 1
+              maximum: 65535
+            port:
+              type: string
+              minimum: 1
+              maximum: 65535
+            protocol:
+              type: string
+              default: tcp
+              enum:
+                - tcp
+                - udp
+            wan_ip_address:
+              type: string
+              pattern: >-
+                ^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:\/(?:3[0-2]|[12]?[0-9]))?$
+              description: ip or subnet
+            wan_ip_group:
+              type: array
+              items:
+                type: string
+                description: ip-group name
+            allow_all_sources:
+              type: boolean
+              default: true
+      geoip_inbound_countries:
+        description: Configure comma seperated list of country codes (ISO 3166-1 alpha-2)
+        type: string
+      geoip_inbound_mode:
+        type: string
+        enum:
+          - allow
+          - block
+          - none
+      geoip_outbound_countries:
+        description: Configure comma seperated list of country codes (ISO 3166-1 alpha-2)
+        type: string
+      geoip_outbound_mode:
+        type: string
+        enum:
+          - allow
+          - block
+          - none
+      geoip_inbound_allow_list:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            start_ip:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+            end_ip:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+      geoip_outbound_allow_list:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            start_ip:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+            end_ip:
+              type: string
+              pattern: >-
+                ^(?!255\.255\.255\.255)(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$
+      dos_protection_icmp_frag:
+        type: boolean
+        default: false
+      dos_protection_ip_spoof:
+        type: boolean
+        default: false
+      dos_protection_ip_spoof_log:
+        type: boolean
+        default: false
+      dos_protection_smurf_attack:
+        type: boolean
+        default: false
+      device_access:
+        type: object
+        additionalProperties: false
+        properties:
+          allowed_services:
+            type: array
+            default: []
+            items:
+              type: string
+              description: >-
+                selected service is enabled for all sources unless specific ip
+                address or ip group is configured in below table. E.g:["ping"]
+          ip_address:
+            type: string
+            description: ip or subnet
+            pattern: >-
+              ^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:\/(?:3[0-2]|[12]?[0-9]))?$
+          ip_group:
+            type: array
+            items:
+              type: string
+              description: ip-group name

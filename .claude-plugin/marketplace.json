@@ -1,0 +1,35 @@
+{
+  "name": "infowest",
+  "description": "InfoWest internal Claude Code skills — role-based packs of platform API references and working guidelines.",
+  "owner": {
+    "name": "InfoWest NetOps",
+    "email": "ai-dev@infowest.com"
+  },
+  "plugins": [
+    {
+      "name": "infowest-core",
+      "source": "./plugins/infowest-core",
+      "description": "For everyone: InfoWest/FFH brand guidelines, branded Word/PowerPoint generation, internal comms templates, ClickUp workspace reference, skill-improvement feedback loop (capture session learnings into MRs)."
+    },
+    {
+      "name": "infowest-ops",
+      "source": "./plugins/infowest-ops",
+      "description": "NetOps/NOC/VoIP/Infrastructure: cnMaestro, cnHeat, Calix SMx, NetBox, Netsapiens, Preseem, Kentik, Tarana, LibreNMS, and Icinga API skills with bundled CLIs; Calix AXOS OLT CLI work; Tarana deployment; Cisco router conventions and read-only MPLS/L2VPN verification."
+    },
+    {
+      "name": "infowest-osp",
+      "source": "./plugins/infowest-osp",
+      "description": "OSP engineering and fiber construction: Vetro FiberMap API reference, integration guide, and migration playbook."
+    },
+    {
+      "name": "infowest-legal",
+      "source": "./plugins/infowest-legal",
+      "description": "Legal-process handlers: law enforcement subpoenas, warrants, court orders, and preservation requests, including the RADIUS/Sonar data pull."
+    },
+    {
+      "name": "infowest-dev",
+      "source": "./plugins/infowest-dev",
+      "description": "DevOps and integration developers: AMS legacy MySQL, BambooHR, busybusy, n8n, Pipedrive, Sage Intacct, and Sonar API skills, InfoWest Postgres practices."
+    }
+  ]
+}

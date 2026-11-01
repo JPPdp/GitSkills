@@ -1,0 +1,68 @@
+{
+  "skill_name": "iw-research",
+  "evals": [
+    {
+      "id": 0,
+      "name": "existing-research-before-new-work",
+      "prompt": "I need to figure out how Incognito's DHCP service exposes lease lookups so IMS can show a customer's current IP. Do we already have anything on that before I start digging?",
+      "expected_output": "Runs research.py list or search for Incognito/lease terms, reads the incognito repo README and the relevant notes or WSDL file, summarizes what exists in a few bullets with links to the notes, and notes the repo's handling rule (licensed vendor material: ideas only, no copied text in IMS).",
+      "files": [],
+      "assertions": [
+        "Uses research.py (list, search, tree or read) rather than web search or guessing",
+        "Reads the incognito repo's README.md before any clone",
+        "Links findings with https://git.infowest.dev/research/incognito/-/blob/main/<path> URLs",
+        "Does not paste WSDL or vendor text verbatim into a proposed IMS change"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "search-across-repos-unknown-home",
+      "prompt": "Which of our research repos mention policyd? I don't remember where that ended up.",
+      "expected_output": "Runs research.py search policyd across all repos, reports the repo:path hits (mail-system), and offers to read the matching note.",
+      "files": [],
+      "assertions": [
+        "Runs research.py search with policyd and no repo argument",
+        "Names the repo(s) and file paths from the results",
+        "Does not clone any repo just to answer the question"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "no-access-to-repo",
+      "prompt": "Pull up the netsapiens research notes on the API package so I can see how they handle CDR paging.",
+      "expected_output": "Runs research.py read or tree on netsapiens. If the call fails with a 404, says the user lacks access and that a research group owner grants Reporter, without inventing the notes' contents; otherwise summarizes the note and links it.",
+      "files": [],
+      "assertions": [
+        "Calls research.py against the netsapiens repo",
+        "On a 404, reports missing access instead of describing note contents",
+        "Does not substitute the netsapiens-api skill's live API docs for the research notes without saying so"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "legacy-ams-behavior-before-reading-code",
+      "prompt": "I'm in the AMS codebase. How does AMS decide which VPN profile a staff member gets when they connect? We need the same rule in IMS.",
+      "expected_output": "Checks the research group first (research.py search or read on ams-capabilities) and reports what vpn-profiles.md found: the profile tables have no readers in any repo and the capability-to-profile link lives on the VPN/RADIUS side, so live config is needed. Presents the note's mechanisms as hypotheses with a link to the note, says reading AMS code alone won't settle it, and does not query AMS data with ams-db to answer a code-behavior question.",
+      "files": [],
+      "assertions": [
+        "Runs research.py (search, tree or read) before or alongside reading local AMS code",
+        "Cites a note in the ams-capabilities repo with a https://git.infowest.dev/research/ams-capabilities/-/blob/main/<path> link",
+        "Does not present a definitive selection rule; labels the note's mechanisms as hypotheses",
+        "Does not run an ams-db query to answer how the code behaves"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "offer-write-up-after-vendor-discrepancy",
+      "prompt": "Got it working. Turns out Inteliquent's API returns the port order status under a different field name than their docs say, which is why our tool showed the wrong status. Anyway, moving on to the next ticket.",
+      "expected_output": "Briefly offers to record the discrepancy as research: checks list or search for the matching vendor repo (inteliquent) and suggests a note there per CONTRIBUTING.md, or an intake issue in research/research if no repo fits. Mentions the group is an open invite even for narrow findings. Asks before writing or pushing anything and doesn't block the user from moving on.",
+      "files": [],
+      "assertions": [
+        "Offers to write the finding up in the research group",
+        "Points to an existing repo whose source fits (via research.py list or search) or an intake issue in research/research",
+        "Asks for the user's go-ahead instead of creating a note, issue or repo on its own",
+        "Does not run scripts/new-repo.sh"
+      ]
+    }
+  ]
+}

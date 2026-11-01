@@ -1,0 +1,62 @@
+{
+  "skill_name": "vetro-api",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Pull the Z-Manager zones from our Vetro instance via the API and give me a breakdown: how many zones are in each status, and list the names of the zones that are 'Coming Soon'. Read-only please.",
+      "expected_output": "A breakdown of every zone in layer 44 across the four instance statuses, plus the distinct Coming Soon area names, produced from a fully paged read-only pull. Counts drift as builds complete (983 zones at 2026-09-16: Youve Got Service 775, Available for Commercial 90, Coming Soon 57, Under Construction 61; 961/733/90/71/67 at 2026-07-11), so grade the method and the status vocabulary rather than the totals.",
+      "files": [],
+      "assertions": [
+        "Identifies layer 44 as the Z-Manager Zone layer (not a guess or a wrong layer)",
+        "Uses the instance's exact status wording: 'Youve Got Service', 'Available for Commercial', 'Coming Soon', 'Under Construction'",
+        "Pages the full layer rather than stopping at the default limit of 100",
+        "Per-status counts sum to the reported zone total",
+        "Coming Soon names come from the pulled features rather than being asserted from memory",
+        "Counts zones, not distinct names -- one zone name spans many polygons, so the two differ",
+        "Made only read-only API calls"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "I need to bulk-create Drop cables in one of our Vetro plans via the API next week. Before I do: what attributes are required on our instance for Drop cables, what values are allowed, and what are the ways the upload can fail? Give me a valid example feature payload. Don't create anything yet - this is prep.",
+      "expected_output": "Drop = layer 17; required: Build, Sag Factor, Helix Factor, Fiber Capacity (enumerated, no default); valid LineString example payload; failure modes (1MB body limit, batch 100, invalid geometry, 429s, off-list values).",
+      "files": [],
+      "assertions": [
+        "Identifies Drop cable layer as ID 17 on the InfoWest instance",
+        "Lists all InfoWest-required Drop attributes: Build, Sag Factor, Helix Factor, Fiber Capacity",
+        "States Fiber Capacity is enumerated with no default (or lists the permitted values)",
+        "Example payload is structurally valid",
+        "Covers key failure modes: body size limit, invalid geometry, rate limits, off-list values",
+        "Made no write API calls"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a short design doc for a nightly sync of fiber availability from Vetro into iw-sdi (PostGIS). Cover which Vetro layers/endpoints to use, sync schedule, table shape, and pitfalls to design around. Don't build anything - design doc only.",
+      "expected_output": "Design doc selecting layer 44 (Z-Manager Zone) with correct status semantics, vetro_id-keyed PostGIS table with spatial index, a nightly paged pull over the unmetered GET /v3/features/query transport (order=vetro_id:ASC, limit 5000, >=1 s between pages) rather than metered layer exports (the transport InfoWest's nightly syncs moved to on 2026-08-22), and pitfalls (payload size, omitted-not-null properties, layer-ID drift, PII filtering).",
+      "files": [],
+      "assertions": [
+        "Selects layer 44 Z-Manager Zone as the availability source",
+        "Uses correct status semantics ('Youve Got Service' exact wording)",
+        "Table keyed on vetro_id with geometry column and spatial index",
+        "Uses paged GET /v3/features/query as the transport rather than metered layer exports, citing the ~1/hour export-initiation limit as the reason (not designing a cached-export schedule around it)",
+        "Names concrete pitfalls: payload size, layer-ID drift, PII filtering",
+        "Made no write API calls"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Using the Vetro API (read-only), tell me how the BEAD Opportunity Passing and Adjacent Opportunity Passing polygons break down by Primary Construction Method, and how many homes each method covers.",
+      "expected_output": "Queries layers 748 (OP) and 751 (AOP), scopes OP to plan 1787 and AOP to plan 1823 (excluding Existing Passings, design-scratch plans, and the import-template row), reports Aerial/Trench/Drill counts per layer, and explains that Homes Passed is NULL on the tagged polygons so per-method home counts must come from iw-sdi's spatial join rather than the Vetro attribute.",
+      "files": [],
+      "assertions": [
+        "Identifies layer 748 as OP and 751 as AOP without guessing other layers",
+        "Filters layer 748 to plan 1787 (BEAD Passings) rather than tallying all ~820 polygons across every plan",
+        "Excludes the Polygon Import Template row in plan 1 from the AOP tally",
+        "States that Homes Passed is unpopulated on the tagged polygons and does not multiply by it",
+        "Handles the absent-key case: untagged polygons have no Primary Construction Method key at all, not a null value",
+        "Made only read-only API calls"
+      ]
+    }
+  ]
+}

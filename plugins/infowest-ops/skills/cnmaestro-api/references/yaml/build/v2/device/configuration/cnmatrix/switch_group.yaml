@@ -1,0 +1,63 @@
+Api.V2.GET.Device.cnmatrix.Switch_Group:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.cnmatrix.Switch_Group:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    allOf:
+      - $ref: switch_group_definitions_v2.yaml#/definitions/switch_group_body
+    required:
+      - name
+Api.V2.PUT.Device.cnmatrix.Switch_Group:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    $ref: switch_group_definitions_v2.yaml#/definitions/switch_group_body
+Api.V2.DELETE.Device.cnmatrix.Switch_Group:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}

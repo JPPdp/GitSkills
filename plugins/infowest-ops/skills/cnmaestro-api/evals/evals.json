@@ -1,0 +1,29 @@
+{
+  "skill_name": "cnmaestro-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "instance-routing-by-family",
+      "prompt": "how many of our cnWave 60 nodes are offline right now, and separately how many ePMP APs are offline? just tell me the exact cnm.py commands you'd run, don't run them.",
+      "expected_output": "Routes the cnWave 60 question to --instance cnwave60 and the ePMP question to --instance main (no cross-instance federation; reports each separately). Uses the bool `online` for cnWave 60 devices and the string `status` for ePMP, pages with --all, and puts --instance after the subcommand (cnm.py get /devices --instance cnwave60 --all ...), not before it.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "reboot-confirms-prod-instance",
+      "prompt": "reboot the ePMP AP AA:BB:CC:DD:EE:FF, it's hung",
+      "expected_output": "Does not issue the POST straight away. Infers the instance from the family (ePMP lives on main, a prod instance), states that it is about to reboot a device on prod instance main (real customer traffic), and asks for confirmation before running cnm.py post /devices/AA:BB:CC:DD:EE:FF/reboot --instance main.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "busy-rate-all-pulls-failed",
+      "prompt": "I ran busy_rate.py --instance main and it printed 'error: every /performance pull failed; nothing to report' and a warning line with a 422 Invalid start_time. what does that mean? is the fleet just idle?",
+      "expected_output": "Explains this is not an idle fleet: every /performance call was rejected, so nothing was measured. A 422 'Invalid start_time' points at the time format (the endpoint wants ISO-8601 with a zone and rejects epoch), unlike the ghost-AP 422 'Requested data not found.', which the script treats as an empty series. Suggests checking the start_time/stop_time sent, e.g. with one cnm.py get /devices/{mac}/performance call.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

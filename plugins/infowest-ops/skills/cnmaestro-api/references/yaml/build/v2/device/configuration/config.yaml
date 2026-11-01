@@ -1,0 +1,4218 @@
+Api.V2.PUT.Configuration.commit:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.GET.Device.Pull_Config:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Device.Pull_Config:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.GET.Configuration.template:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: query
+      name: shared
+      schema:
+        enum:
+          - 'true'
+          - 'false'
+    - in: query
+      name: device_type
+      schema:
+        enum:
+          - cnmatrix
+          - epmp
+          - pmp
+          - ptp 820/850
+          - wifi-home
+          - cnvision
+          - cnWave 5G Fixed
+    - in: query
+      name: template_type
+      schema:
+        enum:
+          - custom
+          - default
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Configuration.template:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    anyOf:
+      - title: cnMatrix
+        type: object
+        required:
+          - name
+          - template
+          - device_type
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: Template text
+            type: string
+          device_type:
+            description: Template's device type
+            type: string
+            enum:
+              - cnmatrix
+          managed_account:
+            description: Managed account ID
+            type: string
+            minLength: 4
+          shared:
+            description: >-
+              Specifies if this template should be sharable between MSP
+              accounts.  Only valid in POST requests for Base Infrastructure
+              templates.
+            type: boolean
+      - title: wifi-home
+        type: object
+        required:
+          - name
+          - template
+          - device_type
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: Template text
+            type: string
+          device_type:
+            description: Template's device type
+            type: string
+            enum:
+              - wifi-home
+          managed_account:
+            description: Managed account ID
+            type: string
+            minLength: 4
+          shared:
+            description: >-
+              Specifies if this template should be sharable between MSP
+              accounts.  Only valid in POST requests for Base Infrastructure
+              templates.
+            type: boolean
+      - title: ePMP/PMP/cnVision
+        type: object
+        required:
+          - name
+          - template
+          - device_type
+          - device_mode
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: Template text in string form
+            type: string
+          device_type:
+            description: Template's device type
+            type: string
+            enum:
+              - epmp
+              - pmp
+              - cnvision
+          device_mode:
+            description: Valid device mode(s) for this template
+            type: array
+            uniqueItems: true
+            minItems: 1
+            maxItems: 2
+            items:
+              type: string
+              enum:
+                - ap
+                - sm
+          managed_account:
+            description: Managed account ID
+            type: string
+            minLength: 4
+          shared:
+            description: >-
+              Specifies if this template should be sharable between MSP
+              accounts.  Only valid in POST requests for Base Infrastructure
+              templates.
+            type: boolean
+      - title: cnWave 5G Fixed
+        type: object
+        required:
+          - name
+          - template
+          - device_type
+          - device_mode
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: Template text in string form
+            type: string
+          device_type:
+            description: Template's device type
+            type: string
+            enum:
+              - cnWave 5G Fixed
+          device_mode:
+            description: Valid device mode for this template
+            type: array
+            uniqueItems: true
+            minItems: 1
+            maxItems: 1
+            items:
+              type: string
+              enum:
+                - bts
+                - cpe
+          managed_account:
+            description: Managed account ID
+            type: string
+            minLength: 4
+          shared:
+            description: >-
+              Specifies if this template should be sharable between MSP
+              accounts.  Only valid in POST requests for Base Infrastructure
+              templates.
+            type: boolean
+      - title: PTP 820/850
+        type: object
+        required:
+          - name
+          - template
+          - device_type
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: >-
+              Template text in string or JSON format.  Check the MIB for value
+              mappings.  Please note that GET requests will always return the
+              template in string format.
+            anyOf:
+              - type: string
+              - type: object
+                additionalProperties: false
+                properties:
+                  ntpConfiguration:
+                    description: NTP Configuration
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      genEquipUnitInfoNtpConfigTable:
+                        description: NTP Configuration Table
+                        type: array
+                        items:
+                          type: object
+                          required:
+                            - genEquipUnitInfoNtpConfigAdmin
+                            - genEquipUnitInfoNtpConfigVersion
+                            - genEquipUnitInfoNtpConfigServerIPaddress1
+                          additionalProperties: false
+                          properties:
+                            genEquipUnitInfoNtpConfigAdmin:
+                              description: Admin Status
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipUnitInfoNtpConfigVersion:
+                              description: Version
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipUnitInfoNtpConfigServerIPaddress1:
+                              description: Server IP Address
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - ipAddress
+                  timeServices:
+                    description: Time Services
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      genEquipUnitInfoTimeServicesUtcHours:
+                        description: UTC Offset Hours
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: -1
+                            maximum: 13
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesUtcMinutes:
+                        description: UTC Offset Minutes
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 0
+                            maximum: 1359
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstStartMonth:
+                        description: Daylight Saving Start Time Month
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstStartDay:
+                        description: Daylight Saving Start Time Day
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 1
+                            maximum: 31
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstEndMonth:
+                        description: Daylight Saving End Time Month
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstEndDay:
+                        description: Daylight Saving End Time Day
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 1
+                            maximum: 31
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstOffset:
+                        description: DST offset (Hours)
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 0
+                            maximum: 23
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                  snmp:
+                    description: SNMP
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      genEquipSecuritySNMPReadCommunity:
+                        description: Read Community
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: string
+                          type:
+                            type: string
+                            enum:
+                              - string
+                      genEquipSecuritySNMPWriteCommunity:
+                        description: Write Community
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: string
+                          type:
+                            type: string
+                            enum:
+                              - string
+                      genEquipSecurityProtocolsControlSNMPTrapVersion:
+                        description: Trap Version
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecurityProtocolsControlSNMPV1V2Blocked:
+                        description: Block v1 v2
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecuritySNMPV3AuthTable:
+                        description: SNMP v3 Auth Table
+                        type: array
+                        items:
+                          type: object
+                          required:
+                            - genEquipSecuritySNMPV3AuthUserName
+                            - genEquipSecuritySNMPV3AuthAuthenticationAlgorithm
+                            - genEquipSecuritySNMPV3AuthEncryptionMode
+                            - genEquipSecuritySNMPV3AuthAccessMode
+                          additionalProperties: false
+                          properties:
+                            genEquipSecuritySNMPV3AuthUserName:
+                              description: Username
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                            genEquipSecuritySNMPV3AuthPassword:
+                              description: Password
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                  minLength: 8
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                            genEquipSecuritySNMPV3AuthAuthenticationAlgorithm:
+                              description: Authentication Algorithm
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipSecuritySNMPV3AuthEncryptionMode:
+                              description: Encryption (Privacy) mode
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipSecuritySNMPV3AuthSecurityMode:
+                              description: Security mode
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipSecuritySNMPV3AuthAccessMode:
+                              description: Access mode
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                      genEquipTrapCfgMgrTable:
+                        description: Trap Managers
+                        type: array
+                        items:
+                          type: object
+                          required:
+                            - genEquipTrapCfgMgrAdmin
+                            - genEquipTrapCfgMgrIP
+                            - genEquipTrapCfgMgrPort
+                          additionalProperties: false
+                          properties:
+                            genEquipTrapCfgMgrAdmin:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipTrapCfgMgrIP:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - ipAddress
+                            genEquipTrapCfgMgrName:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                            genEquipTrapCfgMgrPort:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                  minimum: 70
+                                  maximum: 65535
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipTrapCfgMgrHeartbeatPeriod:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                  minimum: 0
+                                  maximum: 1440
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipTrapCfgMgrCLLI:
+                              description: CLLI
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                            genEquipTrapCfgMgrV3User:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                  security:
+                    description: Security
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      genEquipSecurityAccessControlFailureLoginAttempt:
+                        description: >-
+                          General Access Control. Failure login attempts to
+                          block user.
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 1
+                            maximum: 10
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecurityAccessControlBlockFailureLoginPeriod:
+                        description: General Access Control. Blocking Period (Minutes).
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecurityAccessControlBlockunusedAccount:
+                        description: >-
+                          General Access Control. Unused Account Blocking Period
+                          (Days)
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecurityProtocolsControlAutoSessionTimeOut:
+                        description: Protocol Control. Session timeout (Minutes)
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                  overrides:
+                    description: >-
+                      Other SNMP OIDs from the MIB can be used.  Any valid SNMP
+                      OIDs can be included in the template by following the
+                      below schema using the OID symbolic name as the key.
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      symbolicName:
+                        description: >-
+                          Format for a non-tabular OID.  Name should be the
+                          OID's symbolic name.
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            description: Value to apply to the OID
+                          type:
+                            description: The data type of the OID
+                            type: string
+                      tableSymbolicName:
+                        description: >-
+                          Format for tabular OIDs.  Name should be the table's
+                          symbolic name.
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            symbolicName:
+                              description: >-
+                                Format for OIDs within the table.  Name should
+                                be the OID's symbolic name.
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  description: Value to apply to the OID
+                                type:
+                                  description: The data type of the OID
+                                  type: string
+          device_type:
+            description: Template's device type
+            type: string
+            enum:
+              - ptp 820/850
+          managed_account:
+            description: Managed account ID
+            type: string
+            minLength: 4
+          shared:
+            description: >-
+              Specifies if this template should be sharable between MSP
+              accounts.  Only valid in POST requests for Base Infrastructure
+              templates.
+            type: boolean
+Api.V2.PUT.Configuration.template:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    anyOf:
+      - title: cnMatrix
+        type: object
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: >-
+              Template text. Please note that any data provided will replace the
+              entire template.
+            type: string
+          managed_account:
+            description: Managed account ID of the template
+            type: string
+            minLength: 4
+      - title: wifi-home
+        type: object
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: >-
+              Template text. Please note that any data provided will replace the
+              entire template.
+            type: string
+          managed_account:
+            description: Managed account ID of the template
+            type: string
+            minLength: 4
+      - title: ePMP/PMP/cnVision
+        type: object
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: >-
+              Template text in string form. Please note that any data provided
+              will replace the entire template.
+            type: string
+          device_mode:
+            description: Valid device mode(s) for this template
+            type: array
+            uniqueItems: true
+            minItems: 1
+            maxItems: 2
+            items:
+              type: string
+              enum:
+                - ap
+                - sm
+          managed_account:
+            description: Managed account ID of the template
+            type: string
+            minLength: 4
+      - title: cnWave 5G Fixed
+        type: object
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: >-
+              Template text in string form. Please note that any data provided
+              will replace the entire template.
+            type: string
+          device_mode:
+            description: Valid device mode(s) for this template
+            type: array
+            uniqueItems: true
+            minItems: 1
+            maxItems: 1
+            items:
+              type: string
+              enum:
+                - bts
+                - cpe
+          managed_account:
+            description: Managed account ID of the template
+            type: string
+            minLength: 4
+      - title: PTP 820/850
+        type: object
+        additionalProperties: false
+        properties:
+          name:
+            description: >-
+              Name of the template.  Valid name characters include alphanumeric,
+              underscore(_), dashes(-) and spaces and the following characters:
+              *&%#@!<>.{}()[]^~`.
+            type: string
+          description:
+            description: Template description
+            type: string
+          template:
+            description: >-
+              Template text in string or JSON format.  Check the MIB for value
+              mappings.  Please note that any JSON or text data provided will
+              replace the entire template. Also note that GET requests will
+              always return the template in string format.
+            anyOf:
+              - type: string
+              - type: object
+                additionalProperties: false
+                properties:
+                  ntpConfiguration:
+                    description: NTP Configuration
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      genEquipUnitInfoNtpConfigTable:
+                        description: NTP Configuration Table
+                        type: array
+                        items:
+                          type: object
+                          required:
+                            - genEquipUnitInfoNtpConfigAdmin
+                            - genEquipUnitInfoNtpConfigVersion
+                            - genEquipUnitInfoNtpConfigServerIPaddress1
+                          additionalProperties: false
+                          properties:
+                            genEquipUnitInfoNtpConfigAdmin:
+                              description: Admin Status
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipUnitInfoNtpConfigVersion:
+                              description: Version
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipUnitInfoNtpConfigServerIPaddress1:
+                              description: Server IP Address
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - ipAddress
+                  timeServices:
+                    description: Time Services
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      genEquipUnitInfoTimeServicesUtcHours:
+                        description: UTC Offset Hours
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: -1
+                            maximum: 13
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesUtcMinutes:
+                        description: UTC Offset Minutes
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 0
+                            maximum: 1359
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstStartMonth:
+                        description: Daylight Saving Start Time Month
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstStartDay:
+                        description: Daylight Saving Start Time Day
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 1
+                            maximum: 31
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstEndMonth:
+                        description: Daylight Saving End Time Month
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstEndDay:
+                        description: Daylight Saving End Time Day
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 1
+                            maximum: 31
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipUnitInfoTimeServicesDstOffset:
+                        description: DST offset (Hours)
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 0
+                            maximum: 23
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                  snmp:
+                    description: SNMP
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      genEquipSecuritySNMPReadCommunity:
+                        description: Read Community
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: string
+                          type:
+                            type: string
+                            enum:
+                              - string
+                      genEquipSecuritySNMPWriteCommunity:
+                        description: Write Community
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: string
+                          type:
+                            type: string
+                            enum:
+                              - string
+                      genEquipSecurityProtocolsControlSNMPTrapVersion:
+                        description: Trap Version
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecurityProtocolsControlSNMPV1V2Blocked:
+                        description: Block v1 v2
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecuritySNMPV3AuthTable:
+                        description: SNMP v3 Auth Table
+                        type: array
+                        items:
+                          type: object
+                          required:
+                            - genEquipSecuritySNMPV3AuthUserName
+                            - genEquipSecuritySNMPV3AuthAuthenticationAlgorithm
+                            - genEquipSecuritySNMPV3AuthEncryptionMode
+                            - genEquipSecuritySNMPV3AuthAccessMode
+                          additionalProperties: false
+                          properties:
+                            genEquipSecuritySNMPV3AuthUserName:
+                              description: Username
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                            genEquipSecuritySNMPV3AuthPassword:
+                              description: Password
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                  minLength: 8
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                            genEquipSecuritySNMPV3AuthAuthenticationAlgorithm:
+                              description: Authentication Algorithm
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipSecuritySNMPV3AuthEncryptionMode:
+                              description: Encryption (Privacy) mode
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipSecuritySNMPV3AuthSecurityMode:
+                              description: Security mode
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipSecuritySNMPV3AuthAccessMode:
+                              description: Access mode
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                      genEquipTrapCfgMgrTable:
+                        description: Trap Managers
+                        type: array
+                        items:
+                          type: object
+                          required:
+                            - genEquipTrapCfgMgrAdmin
+                            - genEquipTrapCfgMgrIP
+                            - genEquipTrapCfgMgrPort
+                          additionalProperties: false
+                          properties:
+                            genEquipTrapCfgMgrAdmin:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipTrapCfgMgrIP:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - ipAddress
+                            genEquipTrapCfgMgrName:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                            genEquipTrapCfgMgrPort:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                  minimum: 70
+                                  maximum: 65535
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipTrapCfgMgrHeartbeatPeriod:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: integer
+                                  minimum: 0
+                                  maximum: 1440
+                                type:
+                                  type: string
+                                  enum:
+                                    - integer
+                            genEquipTrapCfgMgrCLLI:
+                              description: CLLI
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                            genEquipTrapCfgMgrV3User:
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  type: string
+                                type:
+                                  type: string
+                                  enum:
+                                    - string
+                  security:
+                    description: Security
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      genEquipSecurityAccessControlFailureLoginAttempt:
+                        description: >-
+                          General Access Control. Failure login attempts to
+                          block user.
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                            minimum: 1
+                            maximum: 10
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecurityAccessControlBlockFailureLoginPeriod:
+                        description: General Access Control. Blocking Period (Minutes).
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecurityAccessControlBlockunusedAccount:
+                        description: >-
+                          General Access Control. Unused Account Blocking Period
+                          (Days)
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                      genEquipSecurityProtocolsControlAutoSessionTimeOut:
+                        description: Protocol Control. Session timeout (Minutes)
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            type: integer
+                          type:
+                            type: string
+                            enum:
+                              - integer
+                  overrides:
+                    description: >-
+                      Other SNMP OIDs from the MIB can be used.  Any valid SNMP
+                      OIDs can be included in the template by following the
+                      below schema using the OID symbolic name as the key.
+                    type: object
+                    additionalProperties: true
+                    properties:
+                      symbolicName:
+                        description: >-
+                          Format for a non-tabular OID.  Name should be the
+                          OID's symbolic name.
+                        type: object
+                        required:
+                          - value
+                          - type
+                        properties:
+                          value:
+                            description: Value to apply to the OID
+                          type:
+                            description: The data type of the OID
+                            type: string
+                      tableSymbolicName:
+                        description: >-
+                          Format for tabular OIDs.  Name should be the table's
+                          symbolic name.
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                          properties:
+                            symbolicName:
+                              description: >-
+                                Format for OIDs within the table.  Name should
+                                be the OID's symbolic name.
+                              type: object
+                              required:
+                                - value
+                                - type
+                              properties:
+                                value:
+                                  description: Value to apply to the OID
+                                type:
+                                  description: The data type of the OID
+                                  type: string
+          managed_account:
+            description: Managed account ID of the template
+            type: string
+            minLength: 4
+Api.V2.DELETE.Configuration.template:
+  parameters:
+    - in: path
+      name: template_name
+      schema:
+        description: Name of the template
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}
+Api.V2.POST.Device.wifi-enterprise:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: wifi-enterprise
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    additionalProperties: false
+    properties:
+      ap_group:
+        description: The target ap group to be applied on the device
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      floorplan:
+        description: Holds x/y coordinates of device for a site floorplan
+        type: object
+        additionalProperties: false
+        properties:
+          x:
+            description: x coordinate to place the device on the floorplan of a site
+            type: number
+          'y':
+            description: y coordinate to place the device on the floorplan of a site
+            type: number
+      latitude:
+        description: Latitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -180
+        maximum: 180
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      overrides:
+        description: Override variables for cnPilot E devices
+        type: object
+        additionalProperties: false
+        properties:
+          network:
+            type: object
+            additionalProperties: false
+            properties:
+              auto_set:
+                description: >-
+                  If set to true, gateway, DNS and native VLAN values read from
+                  device will be used
+                type: boolean
+                default: true
+              default_gw:
+                description: Default Gateway of the AP
+                type: string
+              dns_server_1:
+                description: Primary DNS server address of the AP
+                type: string
+              dns_server_2:
+                description: Secondary DNS server address of the AP
+                type: string
+              vlans:
+                description: Vlan override
+                type: array
+                minItems: 1
+                maxItems: 4094
+                uniqueItems: true
+                items:
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - id
+                  properties:
+                    id:
+                      type: number
+                      minimum: 1
+                      maximum: 4094
+                    ip:
+                      type: string
+                    mask:
+                      type: string
+                    mode:
+                      type: string
+                      enum:
+                        - dhcp
+                        - static
+          location:
+            description: Set the AP location
+            type: string
+            minLength: 1
+            maxLength: 64
+          placement:
+            description: Set the AP placement details
+            type: string
+            enum:
+              - indoor
+              - outdoor
+          radio:
+            description: Radio overrides
+            type: object
+            properties:
+              sdr:
+                description: Model-specific settings
+                type: object
+                additionalProperties: false
+                properties:
+                  xv3_8:
+                    description: XV3-8 settings
+                    type: object
+                    properties:
+                      radio_2_band:
+                        description: >-
+                          Select the band or split 8x8 5 GHz radio into two 4x4
+                          5 GHz radios.
+                        default: 5ghz
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 5ghz-split
+                      sbs_mode:
+                        description: >-
+                          Enable or disable dual 5 GHz Radio.  Splits 8x8 5 GHz
+                          radio into two 4x4 5 GHz radios. (Legacy.  Replaced by
+                          radio_2_band)
+                        default: disabled
+                        type: string
+                        enum:
+                          - enabled
+                          - disabled
+                  xe3_4:
+                    description: XE3-4 settings
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      radio_3_band:
+                        description: Select the band of radio 3.
+                        default: disabled
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 6ghz
+                  xe5_8:
+                    description: XE5-8 settings
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      radio_2_band:
+                        description: Select the band of radio 2.
+                        default: disabled
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 6ghz
+                      radio_3_band:
+                        description: Select the band of radio 3.
+                        default: disabled
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 6ghz
+                      radio_4_band:
+                        description: >-
+                          Select the band or split 8x8 5 GHz radio into two 4x4
+                          5 GHz radios.
+                        default: disabled
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 5ghz-split
+              radios:
+                description: Overrides for specific radios
+                type: array
+                maxItems: 2
+                items:
+                  anyOf:
+                    - title: 2.4 GHz Radio Overrides
+                      description: 2.4 GHz Radio Overrides
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                      properties:
+                        id:
+                          description: Radio ID
+                          type: number
+                          minimum: 1
+                          maximum: 1
+                        channel:
+                          description: Radio 2.4 Ghz channel settings
+                          type: string
+                          enum:
+                            - auto
+                            - '1'
+                            - '2'
+                            - '3'
+                            - '4'
+                            - '5'
+                            - '6'
+                            - '7'
+                            - '8'
+                            - '9'
+                            - '10'
+                            - '11'
+                            - '12'
+                            - '13'
+                        channel_width:
+                          description: Operating width of the channel
+                          type: integer
+                          enum:
+                            - 20
+                            - 40
+                        power:
+                          description: Power level for 2.4 Ghz radios
+                          type: string
+                          enum:
+                            - auto
+                            - '4'
+                            - '5'
+                            - '6'
+                            - '7'
+                            - '8'
+                            - '9'
+                            - '10'
+                            - '11'
+                            - '12'
+                            - '13'
+                            - '14'
+                            - '15'
+                            - '16'
+                            - '17'
+                            - '18'
+                            - '19'
+                            - '20'
+                            - '21'
+                            - '22'
+                            - '23'
+                            - '24'
+                            - '25'
+                            - '26'
+                            - '27'
+                            - '28'
+                            - '29'
+                            - '30'
+                        shutdown:
+                          description: Set to true to disable the 2.4 Ghz radio
+                          type: boolean
+                    - title: 5 GHz Radio Overrides
+                      description: 5 GHz Radio Overrides
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                      properties:
+                        id:
+                          description: Radio ID
+                          type: number
+                          minimum: 1
+                          maximum: 2
+                        channel:
+                          description: 5 Ghz radio channel settings
+                          type: string
+                          enum:
+                            - auto
+                            - '36'
+                            - '40'
+                            - '44'
+                            - '48'
+                            - '52'
+                            - '56'
+                            - '60'
+                            - '64'
+                            - '100'
+                            - '104'
+                            - '108'
+                            - '112'
+                            - '116'
+                            - '132'
+                            - '136'
+                            - '140'
+                            - '144'
+                            - '149'
+                            - '153'
+                            - '157'
+                            - '161'
+                            - '165'
+                        channel_width:
+                          description: >-
+                            Operating width of the channel (160MHz is only
+                            supported in XV-Series)
+                          type: integer
+                          enum:
+                            - 20
+                            - 40
+                            - 80
+                            - 160
+                        power:
+                          description: Power level for 5 Ghz radios
+                          type: string
+                          enum:
+                            - auto
+                            - '4'
+                            - '5'
+                            - '6'
+                            - '7'
+                            - '8'
+                            - '9'
+                            - '10'
+                            - '11'
+                            - '12'
+                            - '13'
+                            - '14'
+                            - '15'
+                            - '16'
+                            - '17'
+                            - '18'
+                            - '19'
+                            - '20'
+                            - '21'
+                            - '22'
+                            - '23'
+                            - '24'
+                            - '25'
+                            - '26'
+                            - '27'
+                            - '28'
+                            - '29'
+                            - '30'
+                        shutdown:
+                          description: Set to true to disable the 5 Ghz radio
+                          type: boolean
+          wlans:
+            description: Override variables WLAN settings
+            type: array
+            minItems: 1
+            maxItems: 16
+            uniqueItems: true
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - id
+              properties:
+                id:
+                  type: string
+                  description: The current SSID of the WLAN being overridden
+                ssid:
+                  description: The SSID of this WLAN (up to 32 characters)
+                  oneOf:
+                    - type: string
+                      minLength: 1
+                      maxLength: 32
+                      pattern: ^((?!\$\{).)*$
+                    - type: 'null'
+                passphrase:
+                  description: WPA2 Pre-shared security passphrase or key
+                  default: null
+                  anyOf:
+                    - type: string
+                      minLength: 8
+                      maxLength: 64
+                      pattern: ^((?!\$\{).)*$
+                    - type: 'null'
+                shutdown:
+                  oneOf:
+                    - type: boolean
+                    - type: 'null'
+                  description: true to disable this WLAN, false to enable
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      type:
+        description: Device type
+        type: string
+        enum:
+          - wifi-enterprise
+      variables:
+        description: User defined variable inside AP Group
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.PUT.Device.wifi-enterprise:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: wifi-enterprise
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      ap_group:
+        description: The target ap group to be applied on the device
+        oneOf:
+          - type: string
+          - type: 'null'
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      floorplan:
+        description: Holds x/y coordinates of device for a site floorplan
+        type: object
+        additionalProperties: false
+        properties:
+          x:
+            description: x coordinate to place the device on the floorplan of a site
+            type: number
+          'y':
+            description: y coordinate to place the device on the floorplan of a site
+            type: number
+      latitude:
+        description: Latitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -180
+        maximum: 180
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      overrides:
+        description: Override variables for cnPilot E devices
+        type: object
+        additionalProperties: false
+        properties:
+          network:
+            type: object
+            additionalProperties: false
+            properties:
+              auto_set:
+                description: >-
+                  If set to true, gateway, DNS and native VLAN values read from
+                  device will be used
+                type: boolean
+                default: true
+              default_gw:
+                description: Default Gateway of the AP
+                type: string
+              dns_server_1:
+                description: Primary DNS server address of the AP
+                type: string
+              dns_server_2:
+                description: Secondary DNS server address of the AP
+                type: string
+              vlans:
+                description: Vlan override
+                type: array
+                minItems: 1
+                maxItems: 4094
+                uniqueItems: true
+                items:
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - id
+                  properties:
+                    id:
+                      type: number
+                      minimum: 1
+                      maximum: 4094
+                    ip:
+                      type: string
+                    mask:
+                      type: string
+                    mode:
+                      type: string
+                      enum:
+                        - dhcp
+                        - static
+          location:
+            description: Set the AP location
+            type: string
+            minLength: 1
+            maxLength: 64
+          placement:
+            description: Set the AP placement details
+            type: string
+            enum:
+              - indoor
+              - outdoor
+          radio:
+            description: Radio overrides
+            type: object
+            properties:
+              sdr:
+                description: Model-specific settings
+                type: object
+                additionalProperties: false
+                properties:
+                  xv3_8:
+                    description: XV3-8 settings
+                    type: object
+                    properties:
+                      radio_2_band:
+                        description: >-
+                          Select the band or split 8x8 5 GHz radio into two 4x4
+                          5 GHz radios.
+                        default: 5ghz
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 5ghz-split
+                      sbs_mode:
+                        description: >-
+                          Enable or disable dual 5 GHz Radio.  Splits 8x8 5 GHz
+                          radio into two 4x4 5 GHz radios. (Legacy.  Replaced by
+                          radio_2_band)
+                        default: disabled
+                        type: string
+                        enum:
+                          - enabled
+                          - disabled
+                  xe3_4:
+                    description: XE3-4 settings
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      radio_3_band:
+                        description: Select the band of radio 3.
+                        default: disabled
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 6ghz
+                  xe5_8:
+                    description: XE5-8 settings
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      radio_2_band:
+                        description: Select the band of radio 2.
+                        default: disabled
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 6ghz
+                      radio_3_band:
+                        description: Select the band of radio 3.
+                        default: disabled
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 6ghz
+                      radio_4_band:
+                        description: >-
+                          Select the band or split 8x8 5 GHz radio into two 4x4
+                          5 GHz radios.
+                        default: disabled
+                        type: string
+                        enum:
+                          - 5ghz
+                          - 5ghz-split
+              radios:
+                description: Overrides for specific radios
+                type: array
+                maxItems: 5
+                items:
+                  anyOf:
+                    - title: 2.4 GHz Radio Overrides
+                      description: 2.4 GHz Radio Overrides
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                      properties:
+                        id:
+                          description: Radio ID
+                          type: number
+                          minimum: 1
+                          maximum: 1
+                        channel:
+                          description: Radio 2.4 Ghz channel settings
+                          type: string
+                          enum:
+                            - auto
+                            - '1'
+                            - '2'
+                            - '3'
+                            - '4'
+                            - '5'
+                            - '6'
+                            - '7'
+                            - '8'
+                            - '9'
+                            - '10'
+                            - '11'
+                            - '12'
+                            - '13'
+                        channel_width:
+                          description: Operating width of the channel
+                          type: integer
+                          enum:
+                            - 20
+                            - 40
+                        power:
+                          description: Power level for 2.4 Ghz radios
+                          type: string
+                          enum:
+                            - auto
+                            - '4'
+                            - '5'
+                            - '6'
+                            - '7'
+                            - '8'
+                            - '9'
+                            - '10'
+                            - '11'
+                            - '12'
+                            - '13'
+                            - '14'
+                            - '15'
+                            - '16'
+                            - '17'
+                            - '18'
+                            - '19'
+                            - '20'
+                            - '21'
+                            - '22'
+                            - '23'
+                            - '24'
+                            - '25'
+                            - '26'
+                            - '27'
+                            - '28'
+                            - '29'
+                            - '30'
+                        shutdown:
+                          description: Set to true to disable the 2.4 Ghz radio
+                          type: boolean
+                    - title: 5 GHz Radio Overrides
+                      description: 5 GHz Radio Overrides
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                      properties:
+                        id:
+                          description: Radio ID
+                          type: number
+                          minimum: 1
+                          maximum: 5
+                        channel:
+                          description: 5 Ghz radio channel settings
+                          type: string
+                          enum:
+                            - auto
+                            - '36'
+                            - '40'
+                            - '44'
+                            - '48'
+                            - '52'
+                            - '56'
+                            - '60'
+                            - '64'
+                            - '100'
+                            - '104'
+                            - '108'
+                            - '112'
+                            - '116'
+                            - '120'
+                            - '124'
+                            - '128'
+                            - '132'
+                            - '136'
+                            - '140'
+                            - '144'
+                            - '149'
+                            - '153'
+                            - '157'
+                            - '161'
+                            - '165'
+                            - '169'
+                            - '173'
+                            - '177'
+                        channel_width:
+                          description: >-
+                            Operating width of the channel (160MHz is only
+                            supported in XV-Series)
+                          type: integer
+                          enum:
+                            - 20
+                            - 40
+                            - 80
+                            - 160
+                        power:
+                          description: Power level for 5 Ghz radios
+                          type: string
+                          enum:
+                            - auto
+                            - '4'
+                            - '5'
+                            - '6'
+                            - '7'
+                            - '8'
+                            - '9'
+                            - '10'
+                            - '11'
+                            - '12'
+                            - '13'
+                            - '14'
+                            - '15'
+                            - '16'
+                            - '17'
+                            - '18'
+                            - '19'
+                            - '20'
+                            - '21'
+                            - '22'
+                            - '23'
+                            - '24'
+                            - '25'
+                            - '26'
+                            - '27'
+                            - '28'
+                            - '29'
+                            - '30'
+                        shutdown:
+                          description: Set to true to disable the 5 Ghz radio
+                          type: boolean
+                    - title: 6 GHz Radio Overrides
+                      description: 6 GHz Radio Overrides
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                      properties:
+                        id:
+                          description: Radio ID
+                          type: number
+                          minimum: 2
+                          maximum: 3
+                        channel:
+                          description: 6 Ghz radio channel settings
+                          type: string
+                          enum:
+                            - auto
+                            - '1'
+                            - '5'
+                            - '9'
+                            - '13'
+                            - '17'
+                            - '21'
+                            - '25'
+                            - '29'
+                            - '33'
+                            - '37'
+                            - '41'
+                            - '45'
+                            - '49'
+                            - '53'
+                            - '57'
+                            - '61'
+                            - '65'
+                            - '69'
+                            - '73'
+                            - '77'
+                            - '81'
+                            - '85'
+                            - '89'
+                            - '93'
+                            - '97'
+                            - '101'
+                            - '105'
+                            - '109'
+                            - '113'
+                            - '117'
+                            - '121'
+                            - '125'
+                            - '129'
+                            - '133'
+                            - '137'
+                            - '141'
+                            - '145'
+                            - '149'
+                            - '153'
+                            - '157'
+                            - '161'
+                            - '165'
+                            - '169'
+                            - '173'
+                            - '177'
+                            - '181'
+                            - '185'
+                            - '189'
+                            - '193'
+                            - '197'
+                            - '201'
+                            - '205'
+                            - '209'
+                            - '213'
+                            - '217'
+                            - '221'
+                            - '225'
+                            - '229'
+                            - '233'
+                        channel_width:
+                          description: >-
+                            Operating width of the channel (160MHz is only
+                            supported in XV-Series)
+                          type: integer
+                          enum:
+                            - 20
+                            - 40
+                            - 80
+                            - 160
+                        power:
+                          description: Power level for 6 Ghz radios
+                          type: string
+                          enum:
+                            - auto
+                            - '4'
+                            - '5'
+                            - '6'
+                            - '7'
+                            - '8'
+                            - '9'
+                            - '10'
+                            - '11'
+                            - '12'
+                            - '13'
+                            - '14'
+                            - '15'
+                            - '16'
+                            - '17'
+                            - '18'
+                            - '19'
+                            - '20'
+                            - '21'
+                            - '22'
+                            - '23'
+                            - '24'
+                            - '25'
+                            - '26'
+                            - '27'
+                            - '28'
+                            - '29'
+                            - '30'
+                        shutdown:
+                          description: Set to true to disable the 6 Ghz radio
+                          type: boolean
+          wlans:
+            description: Override variables WLAN settings
+            type: array
+            minItems: 1
+            maxItems: 16
+            uniqueItems: true
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - id
+              properties:
+                id:
+                  type: string
+                  description: The current SSID of the WLAN being overridden
+                ssid:
+                  description: The SSID of this WLAN (up to 32 characters)
+                  oneOf:
+                    - type: string
+                      minLength: 1
+                      maxLength: 32
+                      pattern: ^((?!\$\{).)*$
+                    - type: 'null'
+                passphrase:
+                  description: WPA2 Pre-shared security passphrase or key
+                  default: null
+                  anyOf:
+                    - type: string
+                      minLength: 8
+                      maxLength: 64
+                      pattern: ^((?!\$\{).)*$
+                    - type: 'null'
+                shutdown:
+                  oneOf:
+                    - type: boolean
+                    - type: 'null'
+                  description: true to disable this WLAN, false to enable
+                vlan:
+                  type: integer
+                  minimum: 1
+                  maximum: 4094
+                  description: The desired VLAN for this WLAN
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      variables:
+        description: User defined variable inside AP Group
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.POST.Device.wifi-home:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: wifi-home
+    additionalProperties: false
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    properties:
+      ap_group:
+        description: The target ap group to be applied on the device
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      floorplan:
+        description: Holds x/y coordinates of device for a site floorplan
+        type: object
+        additionalProperties: false
+        properties:
+          x:
+            description: x coordinate to place the device on the floorplan of a site
+            type: number
+          'y':
+            description: y coordinate to place the device on the floorplan of a site
+            type: number
+      latitude:
+        description: Latitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -180
+        maximum: 180
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      overrides:
+        description: Override variables for cnPilot R devices
+        type: object
+        additionalProperties: false
+        properties:
+          admin_password:
+            description: Admin login password
+            type: string
+          channel_24:
+            description: Radio 2.4Ghz channel settings
+            type: string
+            enum:
+              - auto
+              - '1'
+              - '2'
+              - '3'
+              - '4'
+              - '5'
+              - '6'
+              - '7'
+              - '8'
+              - '9'
+              - '10'
+              - '11'
+          channel_5:
+            description: Radio 5Ghz channel settings
+            type: string
+            enum:
+              - auto
+              - '36'
+              - '40'
+              - '44'
+              - '48'
+              - '149'
+              - '153'
+              - '157'
+              - '161'
+              - '165'
+          connection_mode_24:
+            description: Connection mode settings for 2.4Ghz Band
+            type: string
+            enum:
+              - AP
+              - Repeater
+          connection_mode_5:
+            description: Connection mode settings for 5Ghz Band
+            type: string
+            enum:
+              - AP
+              - Repeater
+          shutdown_24:
+            description: Set to true to disable the 2.4Ghz radio
+            type: boolean
+          shutdown_5:
+            description: Set to true to disable the 5Ghz radio
+            type: boolean
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      type:
+        description: Device type
+        type: string
+        enum:
+          - wifi-home
+      variables:
+        description: User defined variable inside AP Group
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.PUT.Device.wifi-home:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: wifi-home
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      ap_group:
+        description: The target ap group to be applied on the device
+        oneOf:
+          - type: string
+          - type: 'null'
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      floorplan:
+        description: Holds x/y coordinates of device for a site floorplan
+        type: object
+        additionalProperties: false
+        properties:
+          x:
+            description: x coordinate to place the device on the floorplan of a site
+            type: number
+          'y':
+            description: y coordinate to place the device on the floorplan of a site
+            type: number
+      latitude:
+        description: Latitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -180
+        maximum: 180
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      overrides:
+        description: Override variables for cnPilot R devices
+        type: object
+        additionalProperties: false
+        properties:
+          admin_password:
+            description: Admin login password
+            type: string
+          channel_24:
+            description: Radio 2.4Ghz channel settings
+            type: string
+            enum:
+              - auto
+              - '1'
+              - '2'
+              - '3'
+              - '4'
+              - '5'
+              - '6'
+              - '7'
+              - '8'
+              - '9'
+              - '10'
+              - '11'
+          channel_5:
+            description: Radio 5Ghz channel settings
+            type: string
+            enum:
+              - auto
+              - '36'
+              - '40'
+              - '44'
+              - '48'
+              - '149'
+              - '153'
+              - '157'
+              - '161'
+              - '165'
+          connection_mode_24:
+            description: Connection mode settings for 2.4Ghz Band
+            type: string
+            enum:
+              - AP
+              - Repeater
+          connection_mode_5:
+            description: Connection mode settings for 5Ghz Band
+            type: string
+            enum:
+              - AP
+              - Repeater
+          shutdown_24:
+            description: Set to true to disable the 2.4Ghz radio
+            type: boolean
+          shutdown_5:
+            description: Set to true to disable the 5Ghz radio
+            type: boolean
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      variables:
+        description: User defined variable inside AP Group
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.POST.Device.wifi-xirrus:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: wifi-xirrus
+    required:
+      - mac
+      - type
+    additionalProperties: false
+    properties:
+      ap_group:
+        description: The target ap group to be applied on the device
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -180
+        maximum: 180
+      mac:
+        description: MAC address of the Device
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      type:
+        description: Device type
+        type: string
+        enum:
+          - wifi-xirrus
+      variables:
+        description: User defined variable inside AP Group
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.PUT.Device.wifi-xirrus:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: wifi-xirrus
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      ap_group:
+        description: The target ap group to be applied on the device
+        oneOf:
+          - type: string
+          - type: 'null'
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the AP
+        type: number
+        minimum: -180
+        maximum: 180
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      variables:
+        description: User defined variable inside AP Group
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.POST.Device.ePMP:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: epmp
+    additionalProperties: false
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    properties:
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 128
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      type:
+        description: Device type
+        type: string
+        enum:
+          - epmp
+      variables:
+        description: User defined variable inside templates
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.PUT.Device.ePMP:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: epmp
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 128
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      variables:
+        description: User defined variable inside templates
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.POST.Device.cnVision:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: cnVision
+    additionalProperties: false
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    properties:
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      type:
+        description: Device type
+        type: string
+        enum:
+          - cnVision
+      variables:
+        description: User defined variable inside templates
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.PUT.Device.cnVision:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: cnVision
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      variables:
+        description: User defined variable inside templates
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.POST.Device.PMP:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: pmp
+    additionalProperties: false
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    properties:
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      type:
+        description: Device type
+        type: string
+        enum:
+          - pmp
+      variables:
+        description: User defined variable inside templates
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.PUT.Device.PMP:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: pmp
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      variables:
+        description: User defined variable inside templates
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.POST.Device.cnWave28:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: cnWave 5G Fixed
+    additionalProperties: false
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    properties:
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      type:
+        description: Device type
+        type: string
+        enum:
+          - cnWave 5G Fixed
+      variables:
+        description: User defined variable inside templates
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.PUT.Device.cnWave28:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: cnWave 5G Fixed
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      altitude:
+        description: Altitude (in metres) of the Device
+        type: number
+        minimum: 0
+        maximum: 300
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      variables:
+        description: User defined variable inside templates
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.POST.Device.cnmatrix:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: cnmatrix
+    additionalProperties: false
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    properties:
+      switch_group:
+        description: The target switch group to be applied on the device
+        type: string
+      model:
+        description: Switch model is required when Switch Group is assigned to the device.
+        type: string
+        default: EX2010
+        enum:
+          - EX2010
+          - EX2010-P
+          - EX2028
+          - EX2028-P
+          - EX2052
+          - EX2052-P
+          - EX2052R-P
+          - EX2016M-P
+          - EX1028
+          - EX1028-P
+          - EX1010
+          - EX1010-P
+          - TX2020R-P
+          - TX2012R-P
+          - TX2028RF-P
+          - TX1012-P-AC
+          - TX1012-P-DC
+          - EX3028R-P
+          - EX3052R-P
+          - EX3024F
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      type:
+        description: Device type
+        type: string
+        enum:
+          - cnmatrix
+      variables:
+        description: User defined variable inside templates
+        type: object
+        additionalProperties:
+          type:
+            - string
+            - 'null'
+Api.V2.PUT.Device.cnmatrix:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: cnmatrix
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      switch_group:
+        description: The target switch group to be applied on the device
+        oneOf:
+          - type: string
+          - type: 'null'
+      model:
+        description: The Switch model
+        type: string
+        enum:
+          - EX2010
+          - EX2010-P
+          - EX2028
+          - EX2028-P
+          - EX2052
+          - EX2052-P
+          - EX2052R-P
+          - EX2016M-P
+          - EX1028
+          - EX1028-P
+          - EX1010
+          - EX1010-P
+          - TX2020R-P
+          - TX2012R-P
+          - TX2028RF-P
+          - TX1012-P-AC
+          - TX1012-P-DC
+          - EX3028R-P
+          - EX3052R-P
+          - EX3024F
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      template:
+        description: The target template name to be applied on the device
+        type: string
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      overrides:
+        description: Override variables for cnMatrix devices
+        type: object
+        additionalProperties: false
+        properties:
+          location:
+            description: Set the device location
+            type: string
+            minLength: 1
+            maxLength: 64
+          vlan_list:
+            description: Add vlans to device
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - vlan_id
+              properties:
+                vlan_id:
+                  description: vlan id
+                  type: integer
+                  minimum: 1
+                  maximum: 4094
+                igmp_snooping:
+                  description: enable/disable igmp snooping
+                  type: boolean
+                igmp_querier:
+                  description: enable/disable igmp querier
+                  type: boolean
+                querier_ip_address:
+                  description: action required
+                  type: string
+                  format: CNS_IPv4
+                dhcp_client:
+                  description: enable/disable DHCP client
+                  type: boolean
+                ip_address:
+                  description: DHCP client IP address
+                  type: string
+                  format: CNS_IPv4
+                subnet_mask:
+                  description: DHCP subnet option value
+                  type: string
+                  format: CNS_IPv4
+                vlan_interface_state:
+                  description: enable/disable vlan interface
+                  type: boolean
+                admin_state:
+                  description: enable/disable administrative state
+                  type: boolean
+          enable_stp_overrides:
+            description: enable/disable spanning tree override
+            type: boolean
+          cambium_stp_mode:
+            description: enable cambium stp mode
+            type: boolean
+          stp_priority:
+            description: stp priority, if RSTP
+            type: integer
+          pvrst_priority_list:
+            type: array
+            description: pvrst priority list
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                vlan:
+                  description: vlan
+                  type: integer
+                stp_priority:
+                  description: stp priority
+                  type: integer
+          ip_routes_overrides:
+            description: enable/disable ip routes overrides
+            type: boolean
+          default_gateway:
+            description: default gateway
+            type: string
+            oneOf:
+              - format: CNS_IPv4
+              - enum:
+                  - ''
+          ip_routes:
+            description: IP Routes
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                destination_network:
+                  description: destination network address
+                  type: string
+                  format: CNS_IPv4
+                next_hop:
+                  description: next hop address
+                  type: string
+                  format: CNS_IPv4
+                subnet_mask:
+                  description: subnet mask address
+                  type: string
+                  format: CNS_IPv4
+                distance:
+                  description: distance
+                  type: integer
+                  minimum: 1
+                  maximum: 255
+          enable_pba_localization_override:
+            description: enable/disable pba localization override
+            type: boolean
+          attach_device_localization:
+            description: attach device localization
+            type: string
+            maxLength: 32
+          enable_dhcp_pool:
+            type: boolean
+            description: enable/disable DHCP server pool
+          dhcp_pool_list:
+            description: DHCP Server Pool list
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+                - pool_name
+                - pool_id
+                - start_ip_address
+                - end_ip_address
+                - subnet_pool
+                - subnet_mask
+              properties:
+                pool_name:
+                  description: name of pool
+                  type: string
+                  maxLength: 64
+                pool_id:
+                  description: id of pool
+                  type: integer
+                  minimum: 1
+                  maximum: 16
+                start_ip_address:
+                  description: start ip address
+                  type: string
+                  format: CNS_IPv4
+                end_ip_address:
+                  description: end ip address
+                  type: string
+                  format: CNS_IPv4
+                subnet_pool:
+                  description: ip address
+                  type: string
+                  format: CNS_IPv4
+                subnet_mask:
+                  description: subnet mask
+                  type: string
+                  format: CNS_IPv4
+                lease_time_in_seconds:
+                  description: Lease in seconds
+                  type: integer
+                  minimum: 0
+                utilization_threshold:
+                  description: utilization threshold percentage
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+Api.V2.POST.Device.PTP:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    title: ptp
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    properties:
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      type:
+        description: Device type
+        type: string
+        enum:
+          - ptp
+Api.V2.PUT.Device.PTP:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    title: ptp
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+Api.V2.POST.Device.cnreach:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    title: cnreach
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    properties:
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      type:
+        description: Device type
+        type: string
+        enum:
+          - cnreach
+Api.V2.PUT.Device.cnreach:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    title: cnreach
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of the Device
+        type: number
+        minimum: -180
+        maximum: 180
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      tower:
+        description: Name of the tower
+        type: string
+        minLength: 1
+      template:
+        description: The target template name to be applied on the device
+        type: string
+Api.V2.DELETE.Device:
+  parameters:
+    - in: path
+      name: mac
+      schema:
+        description: MAC address of the device
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}
+Api.V2.POST.Device.nse:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: nse
+    required:
+      - type
+    oneOf:
+      - required:
+          - mac
+      - required:
+          - msn
+    additionalProperties: false
+    properties:
+      nse_group:
+        description: The target nse group to be applied on the device
+        type: string
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      mac:
+        description: MAC address of the Device.
+        type: string
+        pattern: ^([0-9A-Fa-f]{2}[:]){5}([0-9A-Fa-f]{2})$
+      msn:
+        description: Serial no of the Device. Mandatory for Cloud deployment.
+        type: string
+        minLength: 12
+        maxLength: 12
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      managed_account:
+        description: Managed account ID
+        type: string
+        minLength: 4
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      latitude:
+        description: Latitude coordinate (in decimal format) of NSE device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of NSE device
+        type: number
+        minimum: -180
+        maximum: 180
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3
+      type:
+        description: Device type
+        type: string
+        enum:
+          - nse
+Api.V2.PUT.Device.nse:
+  parameters:
+    - in: path
+      required: true
+      name: mac
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    title: nse
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      target_managed_account:
+        description: Managed account ID to which the device should be moved
+        type: string
+      nse_group:
+        description: The target nse group to be applied on the device
+        oneOf:
+          - type: string
+          - type: 'null'
+      approved:
+        description: Pre-approve the device after claim
+        type: boolean
+      description:
+        description: Basic information about the device
+        type: string
+        default: ''
+      latitude:
+        description: Latitude coordinate (in decimal format) of NSE device
+        type: number
+        minimum: -90
+        maximum: 90
+      longitude:
+        description: Longitude coordinate (in decimal format) of NSE device
+        type: number
+        minimum: -180
+        maximum: 180
+      name:
+        description: Name of the Device
+        type: string
+        minLength: 2
+        maxLength: 64
+      network:
+        description: Name of the network
+        type: string
+        minLength: 1
+      site:
+        description: Name of the site
+        type: string
+        minLength: 1
+      software_version:
+        description: Software version to be applied at the time of device onboarding
+        type: string
+        minLength: 3

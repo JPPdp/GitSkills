@@ -1,0 +1,8 @@
+{
+  "name": "infowest-dev",
+  "description": "InfoWest developer/integration skills: AMS legacy MySQL database, BambooHR (HRIS) API, busybusy (field time tracking) API, n8n public API and CLI, Pipedrive (sales CRM) API, Sage Intacct (finance/inventory) API, Sonar API, and self-hosted Postgres practices.",
+  "author": {
+    "name": "Cody Anderson",
+    "email": "ai-dev@infowest.com"
+  }
+}

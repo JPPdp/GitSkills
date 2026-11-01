@@ -1,0 +1,256 @@
+Api.V2.GET.MSP.Managed_Accounts:
+  parameters:
+    - in: path
+      name: id
+      schema:
+        description: Managed account name
+        type: string
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.MSP.Managed_Accounts:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - name
+    properties:
+      name:
+        type: string
+      active:
+        type: boolean
+      friendly_name:
+        type: string
+      managed_service:
+        type: object
+        additionalProperties: false
+        required:
+          - email
+          - name
+        properties:
+          name:
+            type: string
+          email:
+            type: string
+          role:
+            type: string
+            enum:
+              - admin
+              - monitor
+              - operator
+Api.V2.PUT.MSP.Managed_Accounts:
+  parameters:
+    - in: path
+      name: id
+      schema:
+        description: Managed account name
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      name:
+        type: string
+      active:
+        type: boolean
+      friendly_name:
+        type: string
+Api.V2.DELETE.MSP.Managed_Accounts:
+  parameters:
+    - in: path
+      name: id
+      schema:
+        description: Managed account name
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}
+Api.V2.GET.MSP.Managed_Services:
+  parameters:
+    - in: path
+      name: id
+      schema:
+        description: Managed service name
+        type: string
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.MSP.Managed_Services:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - name
+      - url_path
+    properties:
+      name:
+        type: string
+      url_path:
+        type: string
+      color:
+        type: string
+Api.V2.PUT.MSP.Managed_Services:
+  parameters:
+    - in: path
+      name: id
+      schema:
+        description: Managed service name
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      name:
+        type: string
+      url_path:
+        type: string
+      color:
+        type: string
+      media:
+        type: object
+        additionalProperties: false
+        minProperties: 1
+        maxProperties: 3
+        properties:
+          login_background:
+            type: object
+            description: Managed service login background image
+            required:
+              - contentType
+              - data
+            additionalProperties: false
+            properties:
+              contentType:
+                type: string
+                enum:
+                  - image/gif
+                  - image/png
+                  - image/jpeg
+                  - image/jpg
+              data:
+                type: string
+                description: base64 encoded image string
+          logo:
+            type: object
+            description: Managed service application logo
+            required:
+              - contentType
+              - data
+            additionalProperties: false
+            properties:
+              contentType:
+                type: string
+                enum:
+                  - image/gif
+                  - image/png
+                  - image/jpeg
+                  - image/jpg
+              data:
+                type: string
+                description: base64 encoded image string
+          login_banner:
+            type: object
+            description: Managed service login brand image
+            required:
+              - contentType
+              - data
+            additionalProperties: false
+            properties:
+              contentType:
+                type: string
+                enum:
+                  - image/gif
+                  - image/png
+                  - image/jpeg
+                  - image/jpg
+              data:
+                type: string
+                description: base64 encoded image string
+Api.V2.DELETE.MSP.Managed_Services:
+  parameters:
+    - in: path
+      name: id
+      schema:
+        description: Managed service name
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}

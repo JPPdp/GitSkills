@@ -1,0 +1,597 @@
+definitions:
+  switch_group_body:
+    type: object
+    additionalProperties: false
+    properties:
+      basic:
+        type: object
+        additionalProperties: false
+        properties:
+          contact:
+            description: contact
+            type: string
+            minLength: 0
+            maxLength: 64
+          poe_autodetect_cnmedusa:
+            description: automatically sets poe mode to hybrid
+            type: boolean
+            default: true
+          poe_autodetect_cnwave:
+            description: automatically sets poe mode to hybrid
+            type: boolean
+            default: true
+          antenna_administration_status:
+            description: enable internal antenna for gps sync
+            type: boolean
+            default: true
+          high_temperature_mode:
+            description: >-
+              lower poe budget for switch to operate in high temperature mode
+              (TX2K only)
+            type: boolean
+            default: false
+          cnpulse_administration_status:
+            description: enable cnpulse for gps sync
+            type: boolean
+            default: true
+          cnpulse_power:
+            description: enable poe to power cnpulse
+            type: boolean
+            default: false
+          input_dc_voltage:
+            description: True sets poe budget 120W (9-60V) and false for 170W (30-60V)
+            type: boolean
+            default: true
+      managed_account:
+        description: Managed account ID of the Switch Group being created/edited
+        type: string
+      management:
+        type: object
+        additionalProperties: false
+        properties:
+          enable_telnet:
+            description: enable telnet
+            type: boolean
+            default: false
+          enable_http:
+            description: enable http
+            type: boolean
+            default: true
+          enable_ssh:
+            description: enable ssh
+            type: boolean
+            default: true
+          dns_server_1:
+            description: DNS Server 1
+            type: string
+          dns_server_2:
+            description: DNS Server 2
+            type: string
+          admin_access:
+            type: array
+            description: Contains details of users
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                username:
+                  description: username
+                  type: string
+                  default: admin
+                user_password:
+                  description: >-
+                    user password, must contain 1 upppercase , 1 lowercase and 1
+                    numeric character of lenth between 8-20
+                  type: string
+                  pattern: ^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{8,20}$
+                  minLength: 8
+                  maxLength: 20
+                  default: Admin@123
+                privilege:
+                  description: set 15 for root privileges or 1 for guest privileges.
+                  type: integer
+                  enum:
+                    - 1
+                    - 15
+                  default: 15
+          time_setting_server:
+            description: SNTP Server Address
+            type: string
+          time_zone:
+            description: >-
+              selected timezone, eg "Etc/GMT+12 (Mandatory parameter while
+              creating Switch Group)."
+            type: string
+            default: Etc/GMT+12
+          time_zone_name:
+            description: >-
+              set time zone name (3-6) capital letters e.g. EST, PST, AST, IST
+              UTC etc.
+            type: string
+            default: UTC
+          selected_time_zone:
+            description: offset from UTC, i.e. "-12:00".
+            type: string
+            default: '-12:00'
+          summer_time_zone_name:
+            description: >-
+              set summer time zone name to be displayed during Day light savings
+              (3-6) capital letters e.g. EST, PST, AST, IST etc. default value
+              set is UTC
+            type: string
+            default: UTC
+          daylight_saving_time:
+            description: enable or disable daylight saving time
+            type: boolean
+            default: false
+          dist_start_time:
+            description: start distribution time, eg First-Sun-Jan,12:00
+            type: string
+          dist_end_time:
+            description: Time to end the DST settings, eg First-Sun-Jan,13:00
+            type: string
+          minimum_sys_log_level:
+            description: minimum system log level
+            type: integer
+            default: 5
+          sys_log_server_address:
+            description: Server Address
+            type: string
+          sys_log_server_port:
+            description: server port
+            type: integer
+          snmp_enable:
+            description: enable SNMP support on the device
+            type: boolean
+            default: true
+          snmp_readonly_community:
+            description: snmp readonly community
+            type: string
+            minLength: 0
+            maxLength: 32
+          snmp_readwrite_community:
+            description: snmp read write community
+            type: string
+            minLength: 0
+            maxLength: 32
+          snmp_trap_ipaddress:
+            description: snmp trap IP address
+            type: string
+          snmp_username:
+            description: snmp user name
+            type: string
+            minLength: 0
+            maxLength: 32
+          snmp_user_authkey:
+            description: SNMPv3 authentication Key
+            type: string
+            minLength: 0
+            maxLength: 32
+            default: None
+          snmp_user_privkey:
+            description: SNMPv3 privacy key
+            type: string
+            minLength: 0
+            maxLength: 32
+          snmp_user_access:
+            description: enable snmp user access
+            type: boolean
+            default: true
+          snmp_userauth_protocol:
+            description: enable snmp user authentication protocol
+            type: string
+            default: None
+            enum:
+              - None
+              - MD5
+              - SHA
+              - SHA224
+              - SHA256
+              - SHA384
+              - SHA512
+          snmp_user_priv_protocol:
+            description: enable snmp user private protocol
+            type: string
+            default: None
+            enum:
+              - None
+              - DES
+              - TDES
+              - AES
+              - AES192
+              - AES256
+          clear_snmp_data:
+            description: reset SNMP settings
+            type: boolean
+            default: false
+      network:
+        type: object
+        additionalProperties: false
+        properties:
+          enable_igmp_snoop:
+            description: IGMP snooping
+            type: boolean
+            default: false
+          enable_dhcp_snoop:
+            description: DHCP Snooping
+            type: boolean
+            default: false
+          mtu:
+            description: configure same MTU value on all ports
+            type: integer
+            default: 1500
+          default_gateway:
+            description: Configure if Switches have static IP address assigned
+            type: string
+          vlan_list:
+            type: array
+            description: Contains vlan list
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                vlan_name:
+                  description: name of vlan
+                  type: string
+                  default: vlan1
+                vlan_index:
+                  description: vlan index, Multiple vlans can be sent like this '1,15,151'.
+                  type: string
+                  default: '1'
+                enable_igmp_snooping:
+                  description: enable igmp snooping
+                  type: boolean
+                  default: false
+                enable_dhcp_snooping:
+                  description: enable dhcp snooping
+                  type: boolean
+                  default: false
+                enable_arp_insp:
+                  description: enable arp insp
+                  type: boolean
+                  default: false
+                enable_voice_vlan:
+                  description: enable voice vlan
+                  type: boolean
+                  default: false
+                enable_data_vlan:
+                  description: enable data vlan
+                  type: boolean
+                  default: false
+          rule:
+            type: array
+            description: Networking rule
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                rule_name:
+                  description: name of network rule
+                  type: string
+                rule_type:
+                  description: >-
+                    type of rule eg,
+                    LLDP-ANY,LLDP-CAP,LLDP-CHASSIS,LLDP-IPV4-MGMT
+                  type: string
+                  enum:
+                    - LLDP-ANY
+                    - LLDP-CAP
+                    - LLDP-CHASSIS
+                    - LLDP-IPV4-MGMT
+                    - LLDP-PORT
+                    - LLDP-PORT-DESC
+                    - LLDP-SYS-DESC
+                    - LLDP-SYS-NAME
+                    - MAC-FULL
+                    - MAC-LIST
+                    - MAC-OUI
+                    - MAC-RANGE
+                    - DEFAULT
+                rule_device_data:
+                  description: rule device type eg cnpilot,cnmatrix.
+                  type: string
+          actions:
+            type: array
+            description: Contains vlan actions
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                action_name:
+                  description: name of action
+                  type: string
+                native_vlan:
+                  description: Enter comma separated or range of VLANs e.g., 10,12,14-20
+                  type: string
+                auto_device_recovery:
+                  description: enable/disable Automatic Device Recovery
+                  type: string
+                  enum:
+                    - none
+                    - enabled
+                    - disabled
+                auto_voip:
+                  description: Toggle the option to enable Auto-VoIP
+                  type: string
+                  enum:
+                    - enabled
+                    - disabled
+                selected_port_mode:
+                  description: Switch Port Mode
+                  type: string
+                  enum:
+                    - none
+                    - access
+                    - hybrid
+                    - trunk
+                selected_qos_trust:
+                  description: QoS Trust
+                  type: string
+                  enum:
+                    - none
+                    - dot1p
+                    - untrusted
+                pba_action_vlan:
+                  description: Enter comma separated or range of VLANs, e.g., 10,12,14-20
+                  type: string
+                cambium_sync:
+                  description: Cambium Sync
+                  type: string
+                  enum:
+                    - none
+                    - enabled
+                    - disabled
+                selected_poe_priority:
+                  description: PoE Priority
+                  type: integer
+                selected_user_priority:
+                  description: User Priority from 1 to 8
+                  type: integer
+                protected_port:
+                  description: Enable/disable protected port
+                  type: string
+                  enum:
+                    - none
+                    - enabled
+                    - disabled
+                reset_link:
+                  description: enable to reset link
+                  type: string
+                  enum:
+                    - enabled
+                    - disabled
+          policies:
+            type: array
+            description: Associate Rules and Actions
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                policy_name:
+                  description: name of policy
+                  type: string
+                enable_policy:
+                  description: enable policy
+                  type: boolean
+                selected_rule:
+                  description: name of selected rule
+                  type: string
+                selected_action:
+                  description: name of selected action
+                  type: string
+                precedence:
+                  description: precedence
+                  type: integer
+          ip_routes:
+            type: array
+            description: IP Routes
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                destination_network:
+                  description: IP address of destination network
+                  type: string
+                next_hop:
+                  description: IP address of next_hop
+                  type: string
+                distance:
+                  description: distance
+                  type: integer
+                subnet_mask:
+                  description: IP address of subnet mask
+                  type: string
+          auto_attach:
+            description: auto attach service
+            type: boolean
+            default: true
+          auto_attach_vlan:
+            description: auto VLAN
+            type: boolean
+            default: true
+          site_name_pba_localization:
+            description: site name pba localization
+            type: boolean
+            default: false
+          selected_method:
+            description: selected method
+            type: string
+            default: TFTP
+            enum:
+              - TFTP
+              - SFTP
+              - SCP
+          cambium_stp_mode:
+            description: select cambium stp mode
+            type: string
+            default: RSTP
+            enum:
+              - Disable
+              - RSTP
+              - PVRST
+              - MSTP
+          cambium_mstp_reset:
+            description: cambium mst preset
+            type: boolean
+            default: false
+          stp_priority:
+            description: stp priority
+            type: integer
+            default: 32768
+          pvrst_priority_list:
+            type: array
+            description: pvrst priority list
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                vlan:
+                  description: vlan
+                  type: integer
+                stp_priority:
+                  description: stp priority
+                  type: integer
+          mstp_list:
+            type: array
+            description: mstp list
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                instance_id:
+                  description: instance id
+                  type: integer
+                vlan_index:
+                  description: vlan index
+                  type: string
+                stp_priority:
+                  description: stp priority
+                  type: integer
+          revision:
+            description: revision
+            type: integer
+            default: 0
+          stp_path_cost:
+            description: stp path cost
+            type: string
+            default: false
+      security:
+        type: object
+        additionalProperties: true
+        properties:
+          radius_server_list:
+            type: array
+            description: radius server list
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                radius_server_address:
+                  description: server address
+                  type: string
+                  default: ''
+                radius_authclient_server_portnumber:
+                  description: server port
+                  type: integer
+                  default: 1812
+                radius_server_shared_secret:
+                  description: radius key
+                  type: string
+                  default: ''
+                  minLength: 0
+                  maxLength: 46
+          radius_primary_server:
+            type: string
+            description: radius primary server IP, same as radius_server_address
+          acl_ip_list:
+            type: array
+            description: Acl IP list
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                acl_name:
+                  description: acl name
+                  type: string
+                filter_number:
+                  description: filter number
+                  type: integer
+                source_ip:
+                  description: source IP address
+                  type: string
+                source_ip_address:
+                  description: source IP address
+                  type: string
+                source_ip_prefix_length:
+                  description: source IP prefix length
+                  type: string
+                source_ip_min_port:
+                  description: source IP address
+                  type: string
+                source_ip_max_port:
+                  description: source IP prefix length
+                  type: string
+                destination_ip:
+                  description: destination IP address
+                  type: string
+                destination_ip_address:
+                  description: destination IP address
+                  type: string
+                dest_ip_prefix_Length:
+                  description: destination IP prefix Length
+                  type: string
+                destination_ip_min_port:
+                  description: source IP address
+                  type: string
+                destination_ip_max_port:
+                  description: source IP prefix length
+                  type: string
+                acl_protocol:
+                  description: name of protocol eg IP,TCP,UDP.
+                  type: string
+                  enum:
+                    - IP
+                    - TCP
+                    - UDP
+          pnac_authorization_server:
+            description: enable/disable AAA Authorization server
+            type: boolean
+            default: true
+          dynamic_authorization_port:
+            description: RADIUS Dynamic Authorization server port
+            type: integer
+            default: 3799
+          radius_dynamic_server_list:
+            type: array
+            description: radius dynamic serverList
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                client:
+                  description: client Name or IP address
+                  type: string
+                  default: ''
+                radius_key:
+                  description: secret key
+                  type: string
+                  default: ''
+                  minLength: 0
+                  maxLength: 46
+      name:
+        type: string
+        description: Unique name of the switch group
+      auto_sync:
+        type: boolean
+        default: true
+        description: >-
+          Indicates if changes made to the switch group should automatically be
+          applied to devices.  Defaults to true.
+      description:
+        type: string
+        description: description of the switch group
+      overrides:
+        description: User-Defined Overrides.
+        type:
+          - string
+          - 'null'

@@ -1,0 +1,8 @@
+{
+  "name": "infowest-legal",
+  "description": "InfoWest legal-process handling: law enforcement subpoenas, warrants, court orders, and preservation requests, with the RADIUS/Sonar data pull.",
+  "author": {
+    "name": "Cody Anderson",
+    "email": "ai-dev@infowest.com"
+  }
+}

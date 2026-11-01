@@ -1,0 +1,200 @@
+Api.V2.GET.Services.wifi-enterprise.Guest_Access.Voucher_Plans:
+  parameters:
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.GET.Services.wifi-enterprise.Guest_Access.Portals:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.PUT.Services.wifi-enterprise.Guest_Access.Portals:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - whitelist
+    properties:
+      whitelist:
+        type: array
+Api.V2.GET.Services.wifi-enterprise.Guest_Access.Vouchers:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: path
+      required: true
+      name: voucherPlan
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Services.wifi-enterprise.Guest_Access.Vouchers:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: path
+      required: true
+      name: voucherPlan
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    required:
+      - count
+    properties:
+      count:
+        type: number
+Api.V2.GET.Services.wifi-enterprise.Guest_Access.Events:
+  parameters:
+    - in: path
+      required: true
+      name: portalName
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.Services.wifi-enterprise.Guest_Access.Ext-Portals:
+  parameters:
+    - in: path
+      required: true
+      name: operation
+      schema:
+        type: string
+        enum:
+          - login
+          - logout
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: true
+    required:
+      - ga_ap_mac
+      - ga_cmac
+      - ga_Qv
+    properties:
+      ga_ap_mac:
+        type: string
+        description: >-
+          Guest access Cambium AP MAC address read from captive portal
+          redirection URL query string ga_ap_mac
+      ga_cmac:
+        type: string
+        description: >-
+          Guest access client MAC address read from captive portal redirection
+          URL query string ga_cmac
+      ga_Qv:
+        type: string
+        description: >-
+          Guest access token read from captive portal redirection URL query
+          string ga_Qv
+      ga_user:
+        type: string
+        description: Guest access user name
+      ga_pass:
+        type: string
+        description: Guest access user password

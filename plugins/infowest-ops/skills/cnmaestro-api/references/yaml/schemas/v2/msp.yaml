@@ -1,0 +1,244 @@
+
+managed.account:
+  get:
+    tags:
+      - MSP
+    summary: Returns list of managed accounts.
+    description: > 
+            This API is only available if MSP is enabled. Access all Managed Accounts, or filter APIs by Managed Account.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/limit'
+      - $ref: 'common/parameters.yaml#/query/offset'
+      - $ref: 'common/parameters.yaml#/query/fields'
+      - $ref: 'common/parameters.yaml#/query/partial_name'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - MSP
+    summary: Create managed account
+    description: Create a managed account.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../build/v2/msp.yaml#/Api.V2.POST.MSP.Managed_Accounts/body'
+          example:
+            name: test_managed_account
+            active: true
+            friendly_name: test managed account
+            managed_service:
+              name: test_managed_service
+              email: test@cambium.com
+              role: monitor
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+managed.account.mcid:
+  get:
+    tags:
+      - MSP
+    summary: Returns managed account.
+    description: Returns single managed account.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/fields'
+      - $ref: 'common/parameters.yaml#/path/account'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - MSP
+    summary: Update managed account
+    description: Update a managed account.
+    parameters:
+      - $ref: 'common/parameters.yaml#/path/account'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../build/v2/msp.yaml#/Api.V2.PUT.MSP.Managed_Accounts/body'
+          example:
+            name: test_managed_account_1
+            active: false
+            friendly_name: test managed account 1
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  delete:
+    tags:
+      - MSP
+    summary: Delete managed account
+    description: Delete a managed account.
+    parameters:
+      - $ref: 'common/parameters.yaml#/path/account'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+managed.service:
+  get:
+    tags:
+      - MSP
+    summary: Returns list of managed services.
+    description: This API is only available if MSP is enabled. Access all the managed services, or filter APIs by managed service name.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/limit'
+      - $ref: 'common/parameters.yaml#/query/offset'
+      - $ref: 'common/parameters.yaml#/query/fields'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  post:
+    tags:
+      - MSP
+    summary: Create managed service
+    description: Create a managed service.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../build/v2/msp.yaml#/Api.V2.POST.MSP.Managed_Services/body'
+          example:
+            name: test_managed_service
+            url_path: test_managed_service
+            color: '#cccccc'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+
+managed.service.id:
+  get:
+    tags:
+      - MSP
+    summary: Returns managed service information.
+    description: Returns single managed service information.
+    producers:
+      - application/json
+    parameters:
+      - $ref: 'common/parameters.yaml#/query/fields'
+      - $ref: 'common/parameters.yaml#/path/service'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  put:
+    tags:
+      - MSP
+    summary: Update managed service
+    description: Update a managed service.
+    parameters:
+      - $ref: 'common/parameters.yaml#/path/service'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            - $ref: '../../build/v2/msp.yaml#/Api.V2.PUT.MSP.Managed_Services/body'
+          example:
+            name: test_managed_service_1
+            url_path: test_managed_service_1
+            color: '#dddddd'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error
+  delete:
+    tags:
+      - MSP
+    summary: Delete managed service
+    description: Delete a managed service.
+    parameters:
+      - $ref: 'common/parameters.yaml#/path/service'
+    responses:
+      '200':
+        description: OK
+      '400':
+        description: Bad Request
+      '404':
+        description: Not Found
+      '422':
+        description: Request params are malformed
+      '5XX':
+        description: Unexpected error

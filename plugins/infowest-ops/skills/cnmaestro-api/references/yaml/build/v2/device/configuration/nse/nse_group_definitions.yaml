@@ -1,0 +1,68 @@
+definitions:
+  nse_group_body:
+    type: object
+    additionalProperties: false
+    properties:
+      auto_sync:
+        type: boolean
+        default: true
+        description: >-
+          Indicates if changes made to the NSE Group should automatically be
+          applied to devices.  Defaults to true.
+      name:
+        description: >-
+          Unique name of this NSE Group(Maximum number of characters allowed is
+          64).
+        type: string
+        maxLength: 64
+      managed_account:
+        description: Managed account ID of the NSE Group being created/edited.
+        type: string
+      shared:
+        type: boolean
+        default: false
+        description: >-
+          Indicates if this NSE Group should be sharable with managed accounts. 
+          Only applicable for Base Infrastructure NSE Groups.  Defaults to
+          false.  Only supported for POST requests.
+      management:
+        type: object
+        $ref: management.yaml#/definitions/management
+      network:
+        type: object
+        $ref: network.yaml#/definitions/network
+      groups:
+        type: object
+        properties:
+          ip_groups:
+            oneOf:
+              - type: 'null'
+              - $ref: ip_groups.yaml#/definitions/ip_groups
+          user_groups:
+            oneOf:
+              - type: 'null'
+              - $ref: user_groups.yaml#/definitions/user_groups
+          application_groups:
+            oneOf:
+              - type: 'null'
+              - $ref: application_groups.yaml#/definitions/application_groups
+      wan:
+        type: object
+        $ref: wan.yaml#/definitions/wan
+      firewall:
+        type: object
+        $ref: firewall.yaml#/definitions/firewall
+      dns:
+        type: object
+        $ref: dns.yaml#/definitions/dns
+      threat_protection:
+        type: object
+        $ref: threatProtection.yaml#/definitions/threatProtection
+      vpn:
+        type: object
+        $ref: vpn.yaml#/definitions/vpn
+      user_defined_overrides:
+        description: User-Defined Overrides.
+        type:
+          - string
+          - 'null'

@@ -1,0 +1,93 @@
+{
+  "skill_name": "iw-network-logs",
+  "evals": [
+    {
+      "id": 0,
+      "name": "router-port-syslog",
+      "prompt": "Can you check the syslog in elasticsearch for 192.0.2.10? I think TenGigE0/0/0/16 has been acting up tonight.",
+      "expected_output": "Queries logs-infowest.syslog-default for the router (netlogs.py host with --grep on the port, or equivalent ES|QL on host.ip.keyword), lists the port's faults, line-protocol and OSPF adjacency changes in order with Mountain times, and says the stream only goes back to 2026-12-02 for anything older.",
+      "files": [],
+      "assertions": [
+        "Filters on host.ip.keyword, not host.ip or host.name",
+        "The time window allows timestamps after now (upper bound of now plus several hours, or netlogs.py which does so)",
+        "Times are given in Mountain time or explicitly labeled UTC",
+        "Does not present the results as current state without saying they are log history"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "fleet-router-errors",
+      "prompt": "anything bad in the router syslogs today? just the cisco stuff, skip the firewall noise",
+      "expected_output": "Runs netlogs.py cisco --min-severity error (or ES|QL that parses the %FAC-<sev>-NAME tag) over the last day, groups by message with host counts, and maps the interesting hosts to device names with librenms-api.",
+      "files": [],
+      "assertions": [
+        "Derives severity from the Cisco %FAC-<0-7>-NAME tag rather than log.syslog.severity",
+        "Groups results by message type rather than dumping raw lines",
+        "Does not run an unfiltered fleet-wide STATS over every sender"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "traps-vs-syslog-routing",
+      "prompt": "Show me the SNMP traps from 192.0.2.20 for the last week.",
+      "expected_output": "Recognizes this as an SNMP trap question and uses traps.py host rather than the syslog stream (netlogs.py).",
+      "files": [],
+      "assertions": [
+        "Queries logs-infowest.snmptraps-default, not logs-infowest.syslog-default, for the trap list"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "device-trap-history",
+      "prompt": "Can you pull up the snmp logs and traps for 192.0.2.10? Something's off with that router.",
+      "expected_output": "Uses traps.py host and traps.py syslog for the IP (or equivalent ES|QL on logs-infowest.snmptraps-default filtered on host.name), summarizes trap types with first/last seen, decodes the router's Cisco syslog messages, converts times to Mountain, and says which findings are history rather than current state.",
+      "files": [],
+      "assertions": [
+        "Filters on host.name (a string), not host.ip, in the snmptraps data stream",
+        "Decodes clogMessageGenerated varbinds into readable message text rather than dumping raw JSON",
+        "Times are given in Mountain time or explicitly labeled UTC",
+        "Does not claim a condition is current based only on the last trap without saying it is unverified"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "unalarmed-sweep",
+      "prompt": "Check snmptraps for anything we should be aware of that's not being alarmed in Icinga or LibreNMS.",
+      "expected_output": "Runs the sweep (syslog --all, pairs, silent, top), maps IPs to devices with librenms-api, checks both active and acknowledged LibreNMS alerts, says Icinga needs the VPN if unreachable, treats the steady ASR920 Dying Gasp stream and never-established BGP peers as noise per the catalog, and labels pair-derived items as unconfirmed.",
+      "files": [],
+      "assertions": [
+        "Checks acknowledged LibreNMS alerts (alerts --state acked) as well as active ones before calling something unalarmed",
+        "Labels down-without-up findings as unconfirmed leads that need live verification",
+        "Does not report the continuous ciscoMgmt.305 Dying Gasp traps as real power outages",
+        "Names each device by sysName (from LibreNMS) rather than only by IP",
+        "Says which systems were not checked (e.g. Icinga off-VPN) instead of implying full coverage"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "authfail-sources",
+      "prompt": "Is there any way to see who's causing the SNMP auth failures on 192.0.2.20?",
+      "expected_output": "Runs traps.py authfail for the IP; if sources appear, lists them with counts and identifies internal ones via LibreNMS ARP/MAC; if none, explains the router lacks snmp-server traps syslog so only source-less authenticationFailure traps exist, and gives the on-router command to check its local log.",
+      "files": [],
+      "assertions": [
+        "Uses the SNMP-SNMP AUTH_FAIL syslog text (traps.py authfail) as the source of requester IPs",
+        "Explains that the SNMPv2-MIB authenticationFailure trap itself carries no source address",
+        "Does not send the source IPs to an external whois or lookup service without asking"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ap-reboot-syslog",
+      "prompt": "Any syslogs from the Cambium 450m AP at 192.0.2.44? It's rebooted three times today.",
+      "expected_output": "Uses netlogs.py boots (or ES|QL on logs-infowest.syslog-default filtered on host.ip.keyword, lined up with the coldStart traps), lists each reboot with the silent gap and what was logged before and after, filters out NTP ticks and poller logins, converts times to Mountain, and says whether the pattern points at power loss or a logged reset, without calling the cause proven.",
+      "files": [],
+      "assertions": [
+        "Reads the device's own syslog from logs-infowest.syslog-default, not only the Cisco syslog-as-trap messages",
+        "Filters syslog on host.ip.keyword (or uses netlogs.py), not plain host.ip",
+        "Lines each reboot up with its coldStart trap and reports what the AP logged just before it",
+        "Treats the regular admin logins from one address as a poller, not as the cause",
+        "Says a silent stop followed by a cold boot points at power but is not proof"
+      ]
+    }
+  ]
+}

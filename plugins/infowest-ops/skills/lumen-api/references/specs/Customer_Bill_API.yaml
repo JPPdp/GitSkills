@@ -1,0 +1,785 @@
+openapi: 3.0.1
+info:
+  title: Customer Bill API
+  description: APIs to enable retrieval of Lumen invoice data.
+  version: 2.0.11
+servers:
+  - url: https://api.lumen.com
+    description: Production server
+  - url: https://api-test.lumen.com
+    description: Sandbox server
+  - url: https://api-mock.lumen.com
+    description: Mock server
+security:
+  - OAuth2: []
+paths:
+  /Billing/v2/CustomerBillManagement/customerBill:
+    get:
+      tags:
+        - Customer Bill
+      summary: Get invoices.
+      description: Retrieve invoices for a specified customer. Use query parameters to filter results.
+      operationId: listCustomerBill
+      parameters:
+        - name: x-billing-account-number
+          in: header
+          description: Customer billing account number (BAN).
+          required: true
+          style: simple
+          explode: false
+          schema:
+            type: string
+          example: 5-123ABC45
+        - name: billingAccountNumber
+          in: query
+          description: Customer billing account number (BAN).
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: string
+          example: 5-123ABC45
+        - name: startBillDate
+          in: query
+          description: Starting date for requested invoices in ISO 8601 format (YYYY-MM-DDTHH:MM:SSZ) or YYYY-MM-DD format.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+          example: '2025-04-01'
+        - name: endBillDate
+          in: query
+          description: Ending date for requested invoices in ISO 8601 format (YYYY-MM-DDTHH:MM:SSZ) or YYYY-MM-DD format.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+          example: '2025-04-30'
+        - name: offset
+          in: query
+          description: Requested index for start of resources to be provided in response. Index starts from 0.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: integer
+            format: int32
+          example: 0
+        - name: limit
+          in: query
+          description: Requested number of resources to be provided in response
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      responses:
+        '200':
+          description: OK. The request retrieves a paginated list of invoices.
+          content:
+            application/json;charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CustomerBillResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '403':
+          description: Forbidden
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Not Found
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '405':
+          description: Method Not allowed
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '409':
+          description: Conflict
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+  /Billing/v2/CustomerBillManagement/customerBill/{invoiceNumber}:
+    get:
+      tags:
+        - Customer Bill
+      summary: Get invoice details.
+      description: Retrieve details for a specified invoice. </br> A successful response provides a link to any available invoice attachments in the <code>url</code>. This link expires 60 minutes after executing the call. To generate a new link, run the call again.
+      operationId: retrieveCustomerBill
+      parameters:
+        - name: invoiceNumber
+          in: path
+          description: Invoice ID.
+          required: true
+          style: simple
+          explode: false
+          schema:
+            type: string
+          example: '688439968'
+        - name: x-billing-account-number
+          in: header
+          description: Customer billing account number (BAN).
+          required: true
+          style: simple
+          explode: false
+          schema:
+            type: string
+          example: 5-123ABC45
+        - name: billingAccountNumber
+          in: query
+          description: Customer billing account number (BAN).
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: string
+          example: 5-123ABC45
+      responses:
+        '200':
+          description: OK. The request retrieves details about the specified invoice.
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/CustomerBillResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '403':
+          description: Forbidden
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Not Found
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '405':
+          description: Method Not allowed
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '409':
+          description: Conflict
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+  /Billing/v2/CustomerBillManagement/serviceLevelChargeDetails:
+    get:
+      tags:
+        - Customer Bill
+      summary: Get service level charge details.
+      description: Retrieves details for charges at the service level in an invoice. Responses include both recurring and non-recurring charges.
+      operationId: listServiceLevelChargeDetail
+      parameters:
+        - name: x-billing-account-number
+          in: header
+          description: Customer billing account number (BAN).
+          required: true
+          style: simple
+          explode: false
+          schema:
+            type: string
+          example: 5-123ABC45
+        - name: billingAccountNumber
+          in: query
+          description: Customer billing account number (BAN).
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: string
+          example: 5-123ABC45
+        - name: invoiceNumber
+          in: query
+          description: Number identifying the customer invoice or bill.
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: string
+          example: 672472478
+        - name: offset
+          in: query
+          description: Page number to start the list at.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: integer
+            format: int32
+          example: 0
+        - name: limit
+          in: query
+          description: Maximum limit of results per page in the response.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      responses:
+        '200':
+          description: OK. The request retrieves the service level charge details.
+          content:
+            application/json;charset=utf-8:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ServiceLevelChargeDetailResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '403':
+          description: Forbidden
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Not Found
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '405':
+          description: Method Not allowed
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '409':
+          description: Conflict
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json;charset=utf-8:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+components:
+  schemas:
+    CustomerBillResponse:
+      type: object
+      properties:
+        totalRecordsFound:
+          type: integer
+          description: Number of records returned in the response.
+          example: 100
+        totalAvailableRecords:
+          type: integer
+          description: Total available records.
+          example: 100
+        offset:
+          type: integer
+          description: Requested index for start of resources to be provided in response.
+          example: 1
+        limit:
+          type: integer
+          description: Requested number of resources to be provided in response
+          example: 100
+        CustomerBillDetails:
+          type: array
+          description: List of InvoiceSummaryDetailsMkt
+          items:
+            $ref: '#/components/schemas/CustomerBillDetails'
+    CustomerBillDetails:
+      type: object
+      properties:
+        invoiceNumber:
+          type: string
+          description: A unique identifier of the customer invoice.
+          example: '672472478'
+        billingAccountNumber:
+          type: string
+          description: A unique identifier for the billing account.
+          example: 5-RHQBGCGK
+        billingAccountName:
+          type: string
+          description: Company name.
+          example: Bob's Auto Supply
+        customerNumber:
+          type: string
+          description: Customer Number
+          example: 1-ABCDE
+        billFrequency:
+          type: string
+          description: Bill Frequency
+          example: Monthly
+        currencyCode:
+          type: string
+          description: ISO4217 currency code (e.g., USD, etc.)
+          example: USD
+        documentSummaryDetails:
+          type: array
+          description: List of documentSummaryDetails
+          items:
+            $ref: '#/components/schemas/DocumentSummaryDetails'
+        parentTaxSummary:
+          type: array
+          description: List of parent Tax Summary
+          items:
+            $ref: '#/components/schemas/ParentTaxSummary'
+        paymentDetails:
+          type: array
+          description: List of paymentDetails
+          items:
+            $ref: '#/components/schemas/PaymentDetails'
+    DocumentSummaryDetails:
+      type: object
+      properties:
+        statementDate:
+          type: string
+          description: The date when Lumen generated a statement.
+          example: '2025-03-28'
+        paymentDueDate:
+          type: string
+          description: The date when payment for a statement is due.
+          example: '2025-04-28'
+        fromDate:
+          type: string
+          description: The billing start date.
+          example: '2025-03-01'
+        toDate:
+          type: string
+          description: The billing end date.
+          example: '2025-03-28'
+        isInterimBill:
+          type: boolean
+          description: Interim bill indicator.
+          example: false
+          default: false
+        currencyCode:
+          type: string
+          description: ISO4217 currency code (e.g., USD, etc.)
+          example: USD
+        billDocument:
+          type: string
+          description: The url to the Invoice PDF.
+          example: https://URL
+        billCharges:
+          $ref: '#/components/schemas/BillCharges'
+        corporateBranchSummaryTotals:
+          type: array
+          description: List of Corporate Branch Summary Totals
+          items:
+            $ref: '#/components/schemas/CorporateBranchSummaryTotals'
+    BillCharges:
+      type: object
+      properties:
+        previousStatementBalance:
+          type: number
+          description: Previous Statement Balance
+          format: double
+          example: 0
+        payments:
+          type: number
+          description: Payments
+          format: double
+          example: 54.59
+        adjustments:
+          type: number
+          description: Adjustments
+          format: double
+          example: 54.59
+        amountPastDue:
+          type: number
+          description: Amount Past Due
+          format: double
+          example: 54.59
+        currentCharges:
+          type: number
+          description: Current Charges
+          format: double
+          example: 904.74
+        financeCharges:
+          type: number
+          description: Finance Charges
+          format: double
+          example: 54.59
+        totalAmountDue:
+          type: number
+          description: The total Amount Due
+          format: double
+          example: 904.74
+        totalTaxAmt:
+          type: number
+          description: The Tax amount
+          format: double
+          example: 63.54
+    CorporateBranchSummaryTotals:
+      type: object
+      properties:
+        recordTypeIndicator:
+          type: string
+          description: BranchTotal or CorporateTotal
+          example: BranchTotal,CorporateTotal
+          enum:
+            - BranchTotal
+            - CorporateTotal
+        charge:
+          $ref: '#/components/schemas/Charge'
+    ParentTaxSummary:
+      type: object
+      properties:
+        recordTypeIndicator:
+          type: string
+          description: GrandTotal
+          example: GrandTotal
+          enum:
+            - GrandTotal
+        federalTax:
+          type: number
+          description: Federal Tax
+          format: double
+          example: 0
+        stateTax:
+          type: number
+          description: State Tax
+          format: double
+          example: 53.34
+        countyTax:
+          type: number
+          description: County Tax
+          format: double
+          example: 0.94
+        cityTax:
+          type: number
+          description: City Tax
+          format: double
+          example: 9.26
+        otherTax:
+          type: number
+          description: Any other Tax
+          format: double
+          example: 0
+        netTax:
+          type: number
+          description: The Net Tax
+          format: double
+          example: 63.54
+    PaymentDetails:
+      type: object
+      properties:
+        receiptDate:
+          type: string
+          description: The receipt Date.
+          example: '2025-04-28'
+        transactionDate:
+          type: string
+          description: The transaction Date.
+          example: '2025-04-28'
+        appliedToInvoiceNumber:
+          type: string
+          description: The invoiceNumber a payment is applied to.
+          example: '672472478'
+        receiptNumber:
+          type: string
+          description: The payment receipt number.
+          example: Wire WIR020924-6
+        transactionAmount:
+          type: number
+          description: The transaction amount.
+          format: double
+          example: -47905.04
+        reference:
+          type: string
+          description: The reference details.
+          example: 'RBC GC Conf CAD 641429: WIR020924-6'
+        recordTypeIndicator:
+          type: string
+          description: DetailRecord
+          example: DetailRecord
+          enum:
+            - DetailRecord
+    ServiceLevelChargeDetailResponse:
+      type: object
+      properties:
+        totalRecordsFound:
+          type: integer
+          description: Number of records returned in the response.
+          example: 100
+        totalAvailableRecords:
+          type: integer
+          description: Total available records.
+          example: 500
+        offset:
+          type: integer
+          description: Requested index for start of resources to be provided in response.
+          example: 1
+        limit:
+          type: integer
+          description: Requested number of resources to be provided in response
+          example: 100
+        serviceLevelChargeDetail:
+          type: array
+          description: List of ServiceLevelChargeDetail
+          items:
+            $ref: '#/components/schemas/ServiceLevelChargeDetail'
+    ServiceLevelChargeDetail:
+      type: object
+      properties:
+        invoiceNumber:
+          type: string
+          description: A unique identifier of the customer invoice.
+          example: '672472478'
+        billingAccountNumber:
+          type: string
+          description: A unique identifier for the billing account.
+          example: 5-RHQBGCGK
+        billingAccountName:
+          type: string
+          description: Company name
+          example: Bob's Auto Supply
+        statementDate:
+          type: string
+          description: The date when Lumen generated a statement.
+          example: '2024-02-28'
+        paymentDueDate:
+          type: string
+          description: The date when payment for a statement is due.
+          example: '2024-03-28'
+        isInterimBill:
+          type: boolean
+          description: Interim bill indicator.
+          example: false
+          default: false
+        currencyCode:
+          type: string
+          description: ISO4217 currency code (e.g., USD, etc.)
+          example: USD
+        serviceLevelCharge:
+          type: array
+          description: List of ServiceLevelCharge
+          items:
+            $ref: '#/components/schemas/ServiceLevelCharge'
+        reportTotal:
+          type: array
+          description: List of ReportTotal
+          items:
+            $ref: '#/components/schemas/ReportTotal'
+      description: A customer bill displays service level charge details created before or during the billing process.
+    ServiceLevelCharge:
+      type: object
+      properties:
+        chargeType:
+          type: string
+          description: Charge type identifier (i.e., MRC, NRC)
+          example: MRC
+          enum:
+            - MRC
+            - NRC
+        invoiceGroupingId:
+          type: string
+          description: The identifier for related services that are grouped together on an invoice.
+          example: '441234567'
+        productInstanceId:
+          type: string
+          description: The unique service ID for a component of a Lumen service, such as the local access, port, or IP logical.
+          example: '333456789'
+        billingServiceId:
+          type: string
+          description: The service ID or that corresponds to a given charge.
+          example: '333456789'
+        chargeDescription1:
+          type: string
+          description: First charge description
+          example: 'CPE:  1234 for up to 1G Data IR'
+        chargeDescription2:
+          type: string
+          description: Second charge description
+          example: WAN
+        serviceLocationA:
+          type: string
+          description: Service location A
+          example: 5432 80TH AVE SE, MERCER ISLAND, KY
+        serviceLocationZ:
+          type: string
+          description: Service location Z
+          example: ZBART
+        chargeFromDate:
+          type: string
+          description: Date billing begins for current charge
+          example: 2025-02-29T15:22:54.620Z
+        chargeToDate:
+          type: string
+          description: Date billing ends for current charge
+          example: 2025-02-29T15:22:54.620Z
+        units:
+          type: string
+          description: Number of current charges
+          example: '1'
+        charge:
+          $ref: '#/components/schemas/Charge'
+        recordTypeIndicator:
+          type: string
+          description: Detail record indicator (i.e., DetailRecord)
+          example: DetailRecord
+          enum:
+            - DetailRecord
+      description: Service level charge
+    Charge:
+      type: object
+      properties:
+        chargeAmount:
+          type: number
+          description: Charge amount
+          format: double
+          example: 5.1234567
+        discountAmount:
+          type: number
+          description: Discount amount
+          format: double
+          example: 1.1234567
+        taxAmount:
+          type: number
+          description: Tax amount
+          format: double
+          example: 1.1234567
+        netAmount:
+          type: number
+          description: Net amount
+          format: double
+          example: 5.1234567
+      description: Charge
+    ReportTotal:
+      type: object
+      properties:
+        recordTypeIndicator:
+          type: string
+          description: GrandTotal or InvoiceGroupingIdTotal
+          example: GrandTotal
+          enum:
+            - GrandTotal
+            - InvoiceGroupingIdTotal
+        charge:
+          $ref: '#/components/schemas/Charge'
+        chargeType:
+          type: string
+          description: Charge type identifier (i.e., MRC, NRC)
+          example: MRC
+          enum:
+            - MRC
+            - NRC
+        invoiceGroupingId:
+          type: string
+          description: The unique service ID for a configured Lumen service. Will be null for GrandTotal.
+          example: '441234567'
+      description: Total value accumulators
+    ProblemDetail:
+      required:
+        - type
+      type: object
+      properties:
+        type:
+          type: string
+          description: |
+            A URI reference that uniquely identifies the problem type only in the context of the provided API. Opposed to the specification in RFC-9457, it is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.
+          format: uri-reference
+          example: /problems/uri-reference
+          default: about:blank
+        title:
+          type: string
+          description: |
+            A short summary of the problem type. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
+          example: some title for the error situation
+        status:
+          maximum: 600
+          exclusiveMaximum: true
+          minimum: 100
+          type: integer
+          description: |
+            The HTTP status code generated by the origin server for this occurrence of the problem.
+          format: int32
+        detail:
+          type: string
+          description: |
+            A human readable explanation specific to this occurrence of the problem that is helpful to locate the problem and give advice on how to proceed. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.
+          example: some description for the error situation
+        instance:
+          type: string
+          description: |
+            A URI reference that identifies the specific occurrence of the problem, e.g. by adding a fragment identifier or sub-path to the problem type. May be used to locate the root of this problem in the source code.
+          format: uri-reference
+          example: /some/uri-reference#specific-occurrence-context
+        errors:
+          type: array
+          description: |
+            Array that describes the details of multiple related errors.  Each member is an object containing "detail" to describe the issue and "pointer" to locate the problem within the request's content using a JSON Pointer.
+          items:
+            $ref: '#/components/schemas/ErrorDetail'
+    ErrorDetail:
+      type: object
+      properties:
+        detail:
+          type: string
+        pointer:
+          type: string
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /oauth/v2/token
+          scopes: {}

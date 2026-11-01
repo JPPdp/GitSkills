@@ -1,0 +1,604 @@
+Api.V2.GET.System.Networks:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.System.Networks:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - name
+    additionalProperties: false
+    properties:
+      name:
+        type: string
+        description: Name of the network
+        minLength: 1
+        maxLength: 64
+      managed_account:
+        type: string
+Api.V2.DELETE.System.Networks:
+  parameters:
+    - in: path
+      required: true
+      name: nid
+      schema:
+        description: name of the network
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}
+Api.V2.PUT.System.Networks:
+  parameters:
+    - in: path
+      required: true
+      name: nid
+      schema:
+        description: name of the network
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - name
+    additionalProperties: false
+    properties:
+      name:
+        type: string
+        description: Name of the network
+        minLength: 1
+        maxLength: 64
+      managed_account:
+        type: string
+        description: Managed account ID
+Api.V2.GET.System.Towers:
+  parameters:
+    - in: query
+      name: network
+      schema:
+        type: string
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.System.Towers:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - name
+    additionalProperties: false
+    properties:
+      latitude:
+        type: number
+        description: Latitude coordinate (in decimal format) of the Tower
+        minimum: -90
+        maximum: 90
+      longitude:
+        type: number
+        description: Longitude coordinate (in decimal format) of the Tower
+        minimum: -180
+        maximum: 180
+      name:
+        type: string
+        description: Name of the tower
+        minLength: 1
+        maxLength: 64
+      managed_account:
+        type: string
+Api.V2.DELETE.System.Towers:
+  parameters:
+    - in: path
+      required: true
+      name: nid
+      schema:
+        description: name of the network
+        type: string
+    - in: path
+      required: true
+      name: tid
+      schema:
+        description: name of the tower
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}
+Api.V2.PUT.System.Towers:
+  parameters:
+    - in: path
+      required: true
+      name: nid
+      schema:
+        description: name of the network
+        type: string
+    - in: path
+      required: true
+      name: tid
+      schema:
+        description: name of the tower
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      latitude:
+        type: number
+        description: Latitude coordinate (in decimal format) of the Tower
+        minimum: -90
+        maximum: 90
+      longitude:
+        type: number
+        description: Longitude coordinate (in decimal format) of the Tower
+        minimum: -180
+        maximum: 180
+      name:
+        type: string
+        description: Name of the tower
+        minLength: 1
+        maxLength: 64
+      managed_account:
+        type: string
+        description: Managed account ID
+    minProperties: 1
+Api.V2.GET.System.Sites:
+  parameters:
+    - in: query
+      name: network
+      schema:
+        type: string
+    - in: query
+      name: type
+      schema:
+        type: string
+    - in: query
+      name: tower
+      schema:
+        type: string
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: query
+      name: start_time
+      schema:
+        type: string
+    - in: query
+      name: stop_time
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.System.Sites:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - name
+    additionalProperties: false
+    properties:
+      type:
+        type: string
+        description: type of the site (enterprise by default.)
+        enum:
+          - home
+          - enterprise
+      address:
+        type: string
+        description: Address of the Site
+        minLength: 1
+      id:
+        type: string
+        description: ID of the site
+        minLength: 1
+        maxLength: 64
+      latitude:
+        type: number
+        description: Latitude coordinate (in decimal format) of the Site
+        minimum: -90
+        maximum: 90
+      longitude:
+        type: number
+        description: Longitude coordinate (in decimal format) of the Site
+        minimum: -180
+        maximum: 180
+      name:
+        type: string
+        description: Name of the site
+        minLength: 1
+        maxLength: 64
+      managed_account:
+        type: string
+    minProperties: 1
+Api.V2.DELETE.System.Sites:
+  parameters:
+    - in: path
+      required: true
+      name: nid
+      schema:
+        description: name of the network
+        type: string
+    - in: path
+      required: true
+      name: tid
+      schema:
+        description: name of the site
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}
+Api.V2.PUT.System.Sites:
+  parameters:
+    - in: path
+      required: true
+      name: nid
+      schema:
+        description: name of the network
+        type: string
+    - in: path
+      required: true
+      name: tid
+      schema:
+        description: name of the site
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties:
+      address:
+        type: string
+        description: Address of the Site
+        minLength: 1
+      id:
+        type: string
+        description: ID of the site
+        minLength: 1
+        maxLength: 64
+      latitude:
+        type: number
+        description: Latitude coordinate (in decimal format) of the Site
+        minimum: -90
+        maximum: 90
+      longitude:
+        type: number
+        description: Longitude coordinate (in decimal format) of the Site
+        minimum: -180
+        maximum: 180
+      name:
+        type: string
+        description: Name of the site
+        minLength: 1
+        maxLength: 64
+      managed_account:
+        type: string
+        description: Managed account ID
+    minProperties: 1
+Api.V2.GET.Network.cnwave60.Controller:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+Api.V2.POST.System.floorplan:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - name
+    additionalProperties: false
+    properties:
+      managed_account:
+        type: string
+        description: Name of the managed_account
+      name:
+        type: string
+        description: Name of the floorplan
+        minLength: 1
+        maxLength: 64
+      content_type:
+        type: string
+        description: File type
+      file_name:
+        type: string
+        description: File name
+      level:
+        type: integer
+        description: Floor level
+      type:
+        type: string
+        description: Type of Environment - OfficeCubicle / Apartment / Hospital etc
+      adjustment:
+        type: integer
+        description: Adjustment values in dB
+      ap_height:
+        type: array
+        description: >-
+          enter height of AP as array , first is length and then the unit which
+          can be "mtr" for meter or "ft" for feet.
+        additionalProperties: false
+        minItems: 2
+        maxItems: 2
+        prefixItems:
+          - type: number
+            errorMessage: Invalid AP height
+          - type: string
+            enum:
+              - mtr
+              - ft
+            errorMessage: Invalid AP height unit
+      dimensions:
+        type: array
+        description: >-
+          enter floor Dimensions as array , first is length then width and then
+          unit which can be "mtr" for meter or "ft" for feet.
+        additionalProperties: false
+        minItems: 3
+        maxItems: 3
+        prefixItems:
+          - type: number
+            errorMessage: Invalid floor length
+          - type: number
+            errorMessage: Invalid floor width
+          - type: string
+            enum:
+              - mtr
+              - ft
+            errorMessage: Invalid floor length/width unit
+      size:
+        type: array
+        description: Uploaded File resolution in pixels, first is length then width.
+        maxItems: 2
+        items:
+          type: integer
+Api.V2.PUT.System.floorplan:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    required:
+      - name
+    additionalProperties: false
+    properties:
+      managed_account:
+        type: string
+        description: Name of the managed_account
+      name:
+        type: string
+        description: Name of the floorplan
+        minLength: 1
+        maxLength: 64
+      content_type:
+        type: string
+        description: File type
+      file_name:
+        type: string
+        description: File name
+      level:
+        type: integer
+        description: Floor level
+      type:
+        type: string
+        description: Type of Environment - OfficeCubicle / Apartment / Hospital etc
+      adjustment:
+        type: integer
+        description: Adjustment values in dB
+      ap_height:
+        type: array
+        description: >-
+          enter height of AP as array , first is length and then the unit which
+          can be "mtr" for meter or "ft" for feet.
+        additionalProperties: false
+        minItems: 2
+        maxItems: 2
+        prefixItems:
+          - type: number
+            errorMessage: Invalid AP height
+          - type: string
+            enum:
+              - mtr
+              - ft
+            errorMessage: Invalid AP height unit
+      dimensions:
+        type: array
+        description: >-
+          enter floor Dimensions as array , first is length then width and then
+          unit which can be "mtr" for meter or "ft" for feet.
+        additionalProperties: false
+        minItems: 3
+        maxItems: 3
+        prefixItems:
+          - type: number
+            errorMessage: Invalid floor length
+          - type: number
+            errorMessage: Invalid floor width
+          - type: string
+            enum:
+              - mtr
+              - ft
+            errorMessage: Invalid floor length/width unit
+      size:
+        type: array
+        description: Uploaded File resolution in pixels, first is length then width.
+        maxItems: 2
+        items:
+          type: integer
+Api.V2.DELETE.System.floorplan:
+  parameters:
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
+    properties: {}
+Api.V2.GET.System.floorplan:
+  parameters:
+    - in: query
+      name: fields
+      schema:
+        type: string
+    - in: query
+      name: offset
+      schema:
+        type: string
+    - in: query
+      name: limit
+      schema:
+        type: string
+    - in: query
+      name: managed_account
+      schema:
+        type: string
+    - in: query
+      name: partial_name
+      schema:
+        type: string
+    - in: header
+      required: true
+      name: authorization
+      schema:
+        type: string
+  body:
+    type: object
+    additionalProperties: false
